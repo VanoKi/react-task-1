@@ -15,3 +15,11 @@
 - **Decision & justification:** The parent will receive the search data and render the result, because it needs that data to draw the result.
 - **Concepts explained:** Child-to-parent communication can pass submitted data upward through a callback; this is separate from deciding where the form's in-progress state lives.
 - **TODO:** Decide whether `city` and `units` state live in `SearchBar` or `App` before implementing the form.
+
+## 2026-12-08 — Search form state ownership
+
+- **Did:** Chose where the in-progress city and units values will live.
+- **Options considered:** Keep them inside `SearchBar` and send the submitted values to `App`, or keep them in `App` and pass values plus change handlers down; considered whether the parent needs the draft values before submission. Reading: `docs/hooks.md` → Basic Hooks (`useState`).
+- **Decision & justification:** Keep the values in `SearchBar` so the parent is not overloaded with form state.
+- **Concepts explained:** The parent can receive the submitted search data while the search component owns the draft input state.
+- **TODO:** Implement the form in `SearchBar` and render the submitted result from `App`.
