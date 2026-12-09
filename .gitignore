@@ -1,6 +1,9 @@
 # Dependencies
 node_modules
 
+# Local Russian translation of the course task
+/docs/TASK.ru.md
+
 # Build output
 dist
 dist-ssr

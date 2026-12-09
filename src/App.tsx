@@ -1,3 +1,5 @@
+import { SearchBar } from './components/SearchBar';
+
 /**
  * Placeholder starting point.
  *
@@ -6,6 +8,11 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+export const onSearch = () => {
+  console.log('search');
+};
+
 export function App() {
   return (
     <main>
@@ -15,6 +22,7 @@ export function App() {
         assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
+      <SearchBar onSearch={onSearch} />
     </main>
   );
 }
