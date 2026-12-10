@@ -100,3 +100,59 @@
 - **Decision & justification:** Use a checkbox because the student wants a single switch control.
 - **Concepts explained:** The stored value remains `metric` or `imperial`; the checkbox's checked state can map to one of those values.
 - **TODO:** Student to implement the controlled checkbox and decide which checked state corresponds to imperial.
+
+## 2026-12-09 — Extract units toggle component
+
+- **Did:** Student decided to extract the units toggle from `SearchBar` into its own component.
+- **Options considered:** Keep toggle markup and behavior inside `SearchBar`, or extract a dedicated component; considered component responsibility and reuse. Reading: `docs/TASK.md` → Feature 2; `docs/hooks.md` → `useState`.
+- **Decision & justification:** Extract into a separate component; justification not yet stated.
+- **Concepts explained:** The component boundary should make clear which component owns the selected units state.
+- **TODO:** Decide whether the toggle owns its state or receives `units` and a change callback from `SearchBar`, and give a one-line reason.
+
+## 2026-12-09 — Units state ownership
+
+- **Did:** Chose which component owns the selected units after extracting the toggle.
+- **Options considered:** Toggle owns its own state, or `SearchBar` owns state and passes the value/change callback to the toggle; considered where the selected value is needed when submitting a search. Reading: `docs/TASK.md` → Feature 2; `docs/hooks.md` → `useState`.
+- **Decision & justification:** `SearchBar` owns the selected units. Justification still to be stated by the student.
+- **Concepts explained:** A child control can display a value and report changes while the parent keeps the source of truth.
+- **TODO:** Student to give a one-line reason, then define the toggle's props and implement the component.
+
+## 2026-12-09 — Units state ownership justification
+
+- **Did:** Recorded the reason `SearchBar` owns the units selection while the toggle is a separate component.
+- **Options considered:** Keep state in the toggle or keep it in `SearchBar`; considered which component needs the value when submitting the search.
+- **Decision & justification:** Keep units in `SearchBar` because it sends the search request data onward to its parent.
+- **Concepts explained:** The parent form can own the value used for submission while a child toggle renders and updates it.
+- **TODO:** Define the toggle component props (`units` and a change callback) and build it in a small step.
+
+## 2026-12-09 — Component-local CSS structure
+
+- **Did:** Chose where the units toggle's CSS will live.
+- **Options considered:** A shared stylesheet or a dedicated directory and stylesheet for each component; considered whether styles are component-specific and how the project should be organized as it grows.
+- **Decision & justification:** Use a directory per component and a separate CSS file for each component.
+- **Concepts explained:** A component can import its own plain CSS file; styles can be colocated with the component they affect.
+- **TODO:** Student to create the toggle component and its directory-local CSS file.
+
+## 2026-12-10 — Units flow architecture (open)
+
+- **Did:** Considered whether the units toggle should notify `App` directly or update `SearchBar`, which then submits search data to `App`.
+- **Options considered:** Send every units change to `App`, or keep the current selection in `SearchBar` and send it with the city when search is submitted; considered whether changing units should immediately trigger a request or only affect the next search. Reading: `docs/TASK.md` → Feature 2 and search behavior.
+- **Decision & justification:** Unresolved (not student's call) — student raised the design question; choice not yet made.
+- **Concepts explained:** Data can be lifted to a common owner, or a child can report changes to its direct parent; submit timing affects whether a change causes a request.
+- **TODO:** Student to choose whether selecting units alone triggers a search, or units are submitted with the city when the user presses Search.
+
+## 2026-12-10 — Units apply on search submit
+
+- **Did:** Chose when a units change affects weather requests.
+- **Options considered:** Trigger a request immediately when units change, or apply the selected units on the next explicit Search submit; considered user intent and whether a toggle should initiate network work. Reading: `docs/TASK.md` → Feature 2 and search behavior.
+- **Decision & justification:** Defer applying units until Search is pressed; changing units alone does not trigger a request. Student chose to keep the current design for now.
+- **Concepts explained:** `SearchBar` can retain draft units and submit them with the city as one search action.
+- **TODO:** Define the `onSearch` callback payload as an object containing city and units before implementing submit behavior.
+
+## 2026-12-10 — Toggle label follows selected units
+
+- **Did:** Confirmed the display mapping for the switch label.
+- **Options considered:** Show `Metric` or `Imperial` based on the boolean toggle state; checked the existing default (`metric`) and current mapping (`true` selects metric).
+- **Decision & justification:** `true`/default displays `Metric`; `false` displays `Imperial`, consistent with the existing default units.
+- **Concepts explained:** A label can be derived from the same boolean value used to represent the toggle's selected state.
+- **TODO:** Student to add the conditional label inside `Switcher`; global background behavior remains a separate future decision.
