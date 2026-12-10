@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import type { FC } from 'react';
 
 type CityInputProps = {
   value: string;
@@ -6,5 +6,5 @@ type CityInputProps = {
 };
 
 export const CityInput: FC<CityInputProps> = ({ value, onChange }: CityInputProps) => {
-  return <input value={value} onChange={(event) => onChange(event.currentTarget.value)}/>;
+  return <input value={value} onChange={(event) => onChange(event.currentTarget.value)} />;
 };

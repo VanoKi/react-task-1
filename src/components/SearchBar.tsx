@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { Switcher } from "./switcher/switcher";
 import { CityInput } from "./cityInput/CityInput";
+import type { searchCity, Units } from "../types/types";
 
-type SearchBarProps = {
-  onSearch: () => void;
+export type SearchBarProps = {
+  onSearch: (value: searchCity) => void;
 };
-
-export type Units = "metric" | "imperial";
 
 export const SearchBar = ({ onSearch }: SearchBarProps) => {
   const [units, setUnits] = useState<Units>("metric");
@@ -22,16 +21,29 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
     }
   };
 
-  console.log(city)
+  const handleOnSearch = () => {
+    const trimCity = city.trim();
+    if (trimCity) {
+      onSearch({ city: trimCity, units });
+      setCity("");
+    }
+  };
+
+  console.log(city);
   return (
-    <form>
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        handleOnSearch();
+      }}
+    >
       <CityInput value={city} onChange={setCity} />
       <Switcher
         unitsChange={handleUnitsChange}
         label={units}
         checked={units === "metric"}
       />
-      <button onClick={onSearch}>Search</button>
+      <button type="submit">Search</button>
     </form>
   );
 };

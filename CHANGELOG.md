@@ -172,3 +172,35 @@
 - **Decision & justification:** Extract the input into a separate component; justification not yet stated.
 - **Concepts explained:** A controlled input's state should live where the submitted city is needed; an extracted input can receive a value and change callback from its parent.
 - **TODO:** Clarify why extraction is useful here and decide whether `SearchBar` owns the city state or the input component does, before implementation.
+
+## 2026-12-10 — Empty city input behavior
+
+- **Did:** Chose what the search form does when the city field is empty.
+- **Options considered:** Show a validation message, do not submit silently, or disable Search while the field is empty; considered the desired user feedback and preventing invalid searches.
+- **Decision & justification:** Disable the Search button when the input is empty.
+- **Concepts explained:** A disabled submit control can prevent an empty search from being submitted; whitespace-only input may need normalization before checking emptiness.
+- **TODO:** Clarify trimming and allowed city characters, then implement the controlled submit payload to `App`.
+
+## 2026-12-10 — Weather API choice
+
+- **Did:** Chose the weather data API for the dashboard.
+- **Options considered:** Open-Meteo (no key) or another free public API / local mock, as allowed by `docs/TASK.md`.
+- **Decision & justification:** Use Open-Meteo for city geocoding and weather data.
+- **Concepts explained:** Open-Meteo geocoding resolves a city name to coordinates; the forecast request then uses coordinates and selected measurement units.
+- **TODO:** Define the search submit payload and display it in `App` before implementing network requests.
+
+## 2026-12-10 — Centralize shared types
+
+- **Did:** Decided to move shared types out of component files into a separate types file.
+- **Options considered:** Keep types near each component, create one shared `src/types.ts`, or group them in a domain-specific types module; considered discoverability and avoiding scattered shared declarations.
+- **Decision & justification:** Centralize types in a separate file because the student wants them gathered rather than scattered across files.
+- **Concepts explained:** Shared types can be imported with `import type` from a dedicated module.
+- **TODO:** Choose the file organization (`src/types.ts` or a domain subfolder) and move the existing city-search and units types there.
+
+## 2026-12-10 — Search form data flow verified
+
+- **Did:** Student verified that submitting the form passes the trimmed city and selected units to `App`, then clears the input.
+- **Options considered:** Manual browser check of the submit path after connecting `SearchBar` to `App`.
+- **Decision & justification:** Confirmed working by the student.
+- **Concepts explained:** Controlled input state, submit handling, parent callback data flow, and resetting the input after submit.
+- **TODO:** Disable Search when `city.trim()` is empty; remove temporary console diagnostics.
