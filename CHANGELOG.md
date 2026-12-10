@@ -204,3 +204,11 @@
 - **Decision & justification:** Confirmed working by the student.
 - **Concepts explained:** Controlled input state, submit handling, parent callback data flow, and resetting the input after submit.
 - **TODO:** Disable Search when `city.trim()` is empty; remove temporary console diagnostics.
+
+## 2026-12-10 — Disable empty city search
+
+- **Did:** Disabled the Search button when the trimmed city input is empty.
+- **Options considered:** Allow submit and handle empty input in the submit handler, show an error, or disable the button based on `city.trim()`; considered preventing blank and whitespace-only searches before submission.
+- **Decision & justification:** Disable Search for an empty trimmed value; student manually verified empty, whitespace-only, and non-empty input behavior.
+- **Concepts explained:** `trim()` removes leading/trailing whitespace; a boolean expression can drive the button's `disabled` prop.
+- **TODO:** Remove temporary debug console logs and continue toward Open-Meteo search.

@@ -3,5 +3,4 @@ export type searchCity = {
   units: Units;
 };
 
-
 export type Units = 'metric' | 'imperial';

@@ -10,6 +10,7 @@ export type SearchBarProps = {
 export const SearchBar = ({ onSearch }: SearchBarProps) => {
   const [units, setUnits] = useState<Units>("metric");
   const [city, setCity] = useState<string>("");
+  const trimCity = city.trim();
 
   console.log("SearchBar rendered at:", new Date().toLocaleTimeString());
 
@@ -22,7 +23,6 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
   };
 
   const handleOnSearch = () => {
-    const trimCity = city.trim();
     if (trimCity) {
       onSearch({ city: trimCity, units });
       setCity("");
@@ -43,7 +43,9 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
         label={units}
         checked={units === "metric"}
       />
-      <button type="submit">Search</button>
+      <button type="submit" disabled={!trimCity}>
+        Search
+      </button>
     </form>
   );
 };
