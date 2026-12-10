@@ -156,3 +156,19 @@
 - **Decision & justification:** `true`/default displays `Metric`; `false` displays `Imperial`, consistent with the existing default units.
 - **Concepts explained:** A label can be derived from the same boolean value used to represent the toggle's selected state.
 - **TODO:** Student to add the conditional label inside `Switcher`; global background behavior remains a separate future decision.
+
+## 2026-12-10 — SearchBar state rerender note
+
+- **Did:** Explained that updating `units` in `SearchBar` causes React to render the component again, and suggested ways to describe that during development.
+- **Options considered:** A code comment, a console message, or describing it as React re-rendering after state changes; considered whether the note is temporary debugging output or lasting documentation.
+- **Decision & justification:** Unresolved (not student's call) — asked for suggestions; no preferred form chosen yet.
+- **Concepts explained:** `setUnits` schedules a re-render; the updated state is available on the following render.
+- **TODO:** Student to choose whether the note should be temporary console output or a comment, then remove temporary debug output before completion.
+
+## 2026-12-10 — Extract city input component
+
+- **Did:** Student chose to make the city input a separate component.
+- **Options considered:** Keep the input in `SearchBar` or extract a dedicated component; considered component responsibilities and whether it needs its own behavior or styling.
+- **Decision & justification:** Extract the input into a separate component; justification not yet stated.
+- **Concepts explained:** A controlled input's state should live where the submitted city is needed; an extracted input can receive a value and change callback from its parent.
+- **TODO:** Clarify why extraction is useful here and decide whether `SearchBar` owns the city state or the input component does, before implementation.

@@ -14,6 +14,7 @@ export const onSearch = () => {
 };
 
 export function App() {
+  console.log('App rendered at:', new Date().toLocaleTimeString());
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
