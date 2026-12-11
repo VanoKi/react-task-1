@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import type {searchCity} from './types/types';
 import {SearchBar} from './components/SearchBar';
+import type {GeocoderResponse} from './types/types';
 
 /**
  * Placeholder starting point.
@@ -20,27 +21,40 @@ export function App() {
 
   useEffect(() => {
     if (!value) return;
-    const params = new URLSearchParams({name: value.city})
-    let ignore = false
+    const params = new URLSearchParams({name: value.city});
+    let ignore = false;
 
     async function findCity() {
       try {
-        const responce = await fetch(
-          `https://geocoding-api.open-meteo.com/v1/search?${params}`
-        )
-        const data = await responce.json()
-        if (!ignore) console.log(data)
-
+        const responce = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+        const data: GeocoderResponse = await responce.json();
+        if (ignore) return;
+        const location = data.results[0];
+        if (!location) {
+          console.error('City not found');
+          return;
+        }
+        console.log(location.name);
+        console.log(location.latitude);
+        console.log(location.longitude);
+        const geoparams = new URLSearchParams({
+          latitude: location.latitude.toString(),
+          longitude: location.longitude.toString(),
+          current: "temperature_2m"
+        });
+        const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
+        const dataWeather = await findWeather.json();
+        console.log(dataWeather);
       } catch (e) {
-        console.error('Error fetching city data:', e)
+        console.error('Error fetching city data:', e);
       }
     }
 
-    void findCity()
+    void findCity();
     return () => {
-      ignore = true
-    }
-  }, [value])
+      ignore = true;
+    };
+  }, [value]);
 
   return (
     <main>

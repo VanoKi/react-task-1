@@ -3,9 +3,9 @@ export type searchCity = {
   units: Units;
 };
 
-export type Units = "metric" | "imperial";
+export type Units = 'metric' | 'imperial';
 
-export type GeocoderRespponse = {
+export type GeocoderResponse = {
   results: GeocoderResult[];
 };
 
@@ -18,5 +18,5 @@ export type GeocoderResult = {
 export type WeatherResponse = {
   current: {
     temperature_2m: number;
-  }
+  };
 };

@@ -292,3 +292,11 @@
 - **Decision & justification:** Ignore stale responses rather than abort the request.
 - **Concepts explained:** Effect cleanup can mark its request as obsolete; the async continuation checks that marker before using the response.
 - **TODO:** Implement the geocoding effect with a local ignore flag and inspect the response; then define types from the fields actually used.
+
+## 2026-12-11 — Geocoding response inspected in app
+
+- **Did:** Ran the app's Open-Meteo geocoding request for Minsk and inspected the returned results.
+- **Options considered:** Inspect the complete response or focus on the first match; the earlier decision was to use the first match.
+- **Decision & justification:** Confirmed the first result contains the city name and coordinates needed for the forecast lookup.
+- **Concepts explained:** Geocoding returns a list; each result provides a name, latitude, and longitude.
+- **TODO:** Update the TypeScript response type to match the observed JSON, then use the first result coordinates in the forecast request.
