@@ -300,3 +300,11 @@
 - **Decision & justification:** Confirmed the first result contains the city name and coordinates needed for the forecast lookup.
 - **Concepts explained:** Geocoding returns a list; each result provides a name, latitude, and longitude.
 - **TODO:** Update the TypeScript response type to match the observed JSON, then use the first result coordinates in the forecast request.
+
+## 2026-12-11 — Store the current weather result as an object
+
+- **Did:** Chose to store the successful search result as an object in React state for display and later saving.
+- **Options considered:** Store only the temperature, or retain the city, coordinates, units, and temperature required by the saved-location model in `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Store the object because the task requires those fields for saved locations.
+- **Concepts explained:** The result can be passed to a paragraph now and to a weather card later.
+- **TODO:** Define the current result type/state and populate it after the forecast response.

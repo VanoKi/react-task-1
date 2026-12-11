@@ -1,7 +1,7 @@
-import {useEffect, useState} from 'react';
-import type {searchCity} from './types/types';
-import {SearchBar} from './components/SearchBar';
-import type {GeocoderResponse} from './types/types';
+import { useEffect, useState } from 'react';
+import type {dataType, searchCity} from './types/types';
+import { SearchBar } from './components/SearchBar';
+import type { GeocoderResponse } from './types/types';
 
 /**
  * Placeholder starting point.
@@ -18,10 +18,14 @@ export function App() {
     setValue(value);
   };
   const [value, setValue] = useState<searchCity | null>(null);
+  console.log('value:', value);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<Error | null>(null);
+  const [data, setData] = useState<dataType | null>(null);
 
   useEffect(() => {
     if (!value) return;
-    const params = new URLSearchParams({name: value.city});
+    const params = new URLSearchParams({ name: value.city });
     let ignore = false;
 
     async function findCity() {
@@ -34,7 +38,7 @@ export function App() {
           console.error('City not found');
           return;
         }
-        return {latitude: location.latitude, longitude: location.longitude};
+        return { latitude: location.latitude, longitude: location.longitude, name: location.name };
       } catch (e) {
         console.error('Error fetching city data:', e);
       }
@@ -47,15 +51,37 @@ export function App() {
         latitude: location.latitude.toString(),
         longitude: location.longitude.toString(),
         current: 'temperature_2m',
+        temperature_unit: value?.units === 'metric' ? 'celsius' : 'fahrenheit',
       });
       const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
       if (ignore) return;
       const dataWeather = await findWeather.json();
-      console.log(dataWeather.current.temperature_2m);
+      return {
+        temperature: dataWeather.current.temperature_2m,
+        units: value?.units,
+        name: location.name,
+        latitude: location.latitude,
+        longitude: location.longitude,
+      }
     }
-
-    runSearch()
-
+    async function loadWeather() {
+      setLoading(true)
+      setError(null)
+      try {
+        const result = await runSearch();
+        if (ignore || !result) return;
+        setData(result)
+      }   catch (caught) {
+        if (caught instanceof Error) {
+          setError(caught);
+        } else {
+          setError(new Error('Your city does not exist'));
+        }
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadWeather()
     return () => {
       ignore = true;
     };
@@ -69,10 +95,19 @@ export function App() {
         assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
-      <SearchBar onSearch={onSearch}/>
-      <p>
-        {value?.city} {value?.units}
-      </p>
+      <SearchBar onSearch={onSearch} />
+      <div>
+        {loading && <span>Loading...</span>}
+        {error && <span>Error: {error.message}</span>}
+        {data && (
+          <div>
+            <p>City: {data.name}</p>
+            <p>Temperature: {data.temperature}°{data.units === 'metric' ? 'C' : 'F'}</p>
+            <p>Latitude: {data.latitude}</p>
+            <p>Longitude: {data.longitude}</p>
+          </div>
+        )}
+      </div>
     </main>
   );
 }

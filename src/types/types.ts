@@ -20,3 +20,11 @@ export type WeatherResponse = {
     temperature_2m: number;
   };
 };
+
+export type dataType = {
+  temperature: number,
+  units: string
+  name: string,
+  latitude: number,
+  longitude: number,
+}
