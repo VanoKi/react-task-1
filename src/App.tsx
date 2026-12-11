@@ -34,23 +34,28 @@ export function App() {
           console.error('City not found');
           return;
         }
-        console.log(location.name);
-        console.log(location.latitude);
-        console.log(location.longitude);
-        const geoparams = new URLSearchParams({
-          latitude: location.latitude.toString(),
-          longitude: location.longitude.toString(),
-          current: "temperature_2m"
-        });
-        const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
-        const dataWeather = await findWeather.json();
-        console.log(dataWeather);
+        return {latitude: location.latitude, longitude: location.longitude};
       } catch (e) {
         console.error('Error fetching city data:', e);
       }
     }
 
-    void findCity();
+    async function runSearch() {
+      const location = await findCity();
+      if (!location) return;
+      const geoparams = new URLSearchParams({
+        latitude: location.latitude.toString(),
+        longitude: location.longitude.toString(),
+        current: 'temperature_2m',
+      });
+      const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
+      if (ignore) return;
+      const dataWeather = await findWeather.json();
+      console.log(dataWeather.current.temperature_2m);
+    }
+
+    runSearch()
+
     return () => {
       ignore = true;
     };
