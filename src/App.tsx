@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import type { searchCity } from './types/types';
-import { SearchBar } from './components/SearchBar';
+import {useEffect, useState} from 'react';
+import type {searchCity} from './types/types';
+import {SearchBar} from './components/SearchBar';
 
 /**
  * Placeholder starting point.
@@ -18,6 +18,30 @@ export function App() {
   };
   const [value, setValue] = useState<searchCity | null>(null);
 
+  useEffect(() => {
+    if (!value) return;
+    const params = new URLSearchParams({name: value.city})
+    let ignore = false
+
+    async function findCity() {
+      try {
+        const responce = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?${params}`
+        )
+        const data = await responce.json()
+        if (!ignore) console.log(data)
+
+      } catch (e) {
+        console.error('Error fetching city data:', e)
+      }
+    }
+
+    void findCity()
+    return () => {
+      ignore = true
+    }
+  }, [value])
+
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
@@ -26,7 +50,7 @@ export function App() {
         assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
-      <SearchBar onSearch={onSearch} />
+      <SearchBar onSearch={onSearch}/>
       <p>
         {value?.city} {value?.units}
       </p>

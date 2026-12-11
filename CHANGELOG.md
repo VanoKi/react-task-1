@@ -212,3 +212,83 @@
 - **Decision & justification:** Disable Search for an empty trimmed value; student manually verified empty, whitespace-only, and non-empty input behavior.
 - **Concepts explained:** `trim()` removes leading/trailing whitespace; a boolean expression can drive the button's `disabled` prop.
 - **TODO:** Remove temporary debug console logs and continue toward Open-Meteo search.
+
+## 2026-12-10 — Initial weather result fields
+
+- **Did:** Chose the minimum information to display for a successful city search.
+- **Options considered:** Show city and temperature only, or include additional weather details; considered keeping the first result view focused and small.
+- **Decision & justification:** Display the city and temperature.
+- **Concepts explained:** The result UI can start with the fields the user needs to see, while API records may contain more data internally.
+- **TODO:** Read the Open-Meteo Geocoding API response shape before implementing the lookup.
+
+## 2026-12-10 — Multiple geocoding matches
+
+- **Did:** Chose how to handle multiple matching locations from Open-Meteo geocoding.
+- **Options considered:** Automatically use the first match, or present all matches for user selection; considered simplicity versus disambiguating cities with the same name. The task does not prescribe this behavior.
+- **Decision & justification:** Use the first match because it is simpler.
+- **Concepts explained:** Geocoding may return a list of locations; selecting the first result is a deliberate simplification.
+- **TODO:** Next, define where request/loading/error state belongs and how the lookup is triggered through `useEffect`.
+
+## 2026-12-10 — Geocoding no-match message
+
+- **Did:** Chose the user-facing message when Open-Meteo geocoding returns no matching locations.
+- **Options considered:** “Город не найден. Проверьте название и попробуйте снова.” or “Не удалось найти этот город. Попробуйте уточнить название или страну.”; considered brevity and guidance for retrying.
+- **Decision & justification:** Use “Город не найден. Проверьте название и попробуйте снова.” Student selected the first, shorter option.
+- **Concepts explained:** A successful HTTP response with an empty `results` list is a no-match case, distinct from a network/server failure.
+- **TODO:** Next, decide where search/loading/error state will live and how the fetch will be triggered through `useEffect`.
+
+## 2026-12-10 — Initial fetch logic location
+
+- **Did:** Chose where the initial weather-search effect will live first.
+- **Options considered:** Keep the effect in `App` or extract it into a custom hook now; considered keeping the current flow easy to follow versus extracting reusable stateful logic. Reading: `docs/hooks.md` → `useEffect` and Custom Hooks.
+- **Decision & justification:** Start with the effect in `App`, then likely extract it into a custom hook later.
+- **Concepts explained:** `useEffect` performs external synchronization and supports cleanup; a custom hook can later package stateful logic for reuse.
+- **TODO:** Identify the search request state that should trigger the effect, then define loading/error/result state before implementing the fetch.
+
+## 2026-12-10 — Search request state triggers effect
+
+- **Did:** Confirmed the submitted search object in `App` will be the state that triggers the weather effect.
+- **Options considered:** Trigger the effect from the submitted `{ city, units }` object or introduce a separate trigger state; considered which state represents a real search request and avoids unrelated effect runs.
+- **Decision & justification:** Use the submitted search object as the effect trigger; student agreed.
+- **Concepts explained:** Updating request state in `onSearch` causes a render; an effect depending on that state can react to submitted searches.
+- **TODO:** Define explicit loading, error, and weather-result state before adding the effect implementation.
+
+## 2026-12-10 — Current search request state shape
+
+- **Did:** Chose separate state variables for the current weather result, loading flag, and error message in `App`.
+- **Options considered:** Three separate `useState` values or one state object/discriminated request status; considered ease of understanding and coordinating request UI states. Reading: `docs/TASK.md` → Features 3 and 6; `docs/hooks.md` → `useState` and `useEffect`.
+- **Decision & justification:** Use three separate states because this is clearer to the student.
+- **Concepts explained:** `useReducer` is optional for the saved-locations collection with per-item fetch lifecycle; it is not required for the initial weather search. Network effects are a separate requirement.
+- **TODO:** Define the weather-result data shape, then add the three `useState` declarations in `App` before implementing the effect.
+
+## 2026-12-10 — Current weather result data shape
+
+- **Did:** Chose which fields the current weather result should retain.
+- **Options considered:** Store only city and temperature for the first display, or retain city, coordinates, selected units, and temperature so the result can support the saved-location requirements; considered immediate display needs versus later saving needs. Reading: `docs/TASK.md` → Features 3 and 4.
+- **Decision & justification:** Retain city, coordinates, units, and temperature because those fields will be needed for the saved location.
+- **Concepts explained:** Display fields and the full result model can differ; keeping coordinates allows later refetch by location.
+- **TODO:** Define the current weather result type and corresponding result/loading/error states in `App`.
+
+## 2026-12-10 — Inspect API response before modeling it
+
+- **Did:** Chose to make and inspect an API request before defining the final weather result type or building the card.
+- **Options considered:** Define the result model from the docs first, or inspect a real response and then model the fields actually used; considered learning from the concrete response before choosing types.
+- **Decision & justification:** Inspect the request result first, then define types and the card.
+- **Concepts explained:** API response structure can be inspected before creating a TypeScript model; the app's fetch still needs to follow the task's `useEffect` requirement.
+- **TODO:** Start with the Open-Meteo geocoding request and inspect its response; then define the matching type and proceed to weather data.
+
+## 2026-12-10 — Inspect app request before finalizing API types
+
+- **Did:** Corrected the implementation order for the Open-Meteo integration.
+- **Options considered:** Finalize response types before making an in-app request, or first make the request from the app and inspect its output, then finalize types and the card.
+- **Decision & justification:** Make the app request first; the student expected to inspect the actual response before writing the types.
+- **Concepts explained:** Types should describe the response fields the app actually reads; the earlier manual browser examples were for understanding the API, not a substitute for seeing the app request.
+- **TODO:** Add only the initial geocoding request in `App` through `useEffect` and inspect its response before revisiting type definitions.
+
+## 2026-12-11 — Ignore stale geocoding responses
+
+- **Did:** Chose the cleanup strategy for the initial geocoding effect.
+- **Options considered:** Abort an in-flight request with `AbortController`, or let it finish and ignore its response when the effect is stale; considered cancellation versus a simpler validity flag. Reading: `docs/TASK.md` → Feature 6; React `useEffect` docs → Fetching data with Effects.
+- **Decision & justification:** Ignore stale responses rather than abort the request.
+- **Concepts explained:** Effect cleanup can mark its request as obsolete; the async continuation checks that marker before using the response.
+- **TODO:** Implement the geocoding effect with a local ignore flag and inspect the response; then define types from the fields actually used.
