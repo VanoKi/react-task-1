@@ -1,8 +1,9 @@
-import {useEffect, useState} from 'react';
-import type {dataType, searchCity} from './types/types';
-import {SearchBar} from './components/SearchBar';
-import {WeatherCard} from './components/WeatherCard/WeatherCard.tsx';
-import {findCity} from "./api/geocoding.ts";
+import { useEffect, useState } from 'react';
+import type { dataType, searchCity } from './types/types';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
+import { findCity } from './api/geocoding.ts';
+import {findWeather} from "./api/weather.ts";
 
 /**
  * Placeholder starting point.
@@ -28,27 +29,13 @@ export function App() {
     let ignore = false;
 
     async function runSearch() {
-      const location = await findCity(value.city);
+      const location = await findCity(search.city);
       if (!location) {
         setError(new Error('City not found'));
         return;
       }
-      const geoparams = new URLSearchParams({
-        latitude: location.latitude.toString(),
-        longitude: location.longitude.toString(),
-        current: 'temperature_2m',
-        temperature_unit: search.units === 'metric' ? 'celsius' : 'fahrenheit',
-      });
-      const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
-      if (ignore) return;
-      const dataWeather = await findWeather.json();
-      return {
-        temperature: dataWeather.current.temperature_2m,
-        units: search.units,
-        name: location.name,
-        latitude: location.latitude,
-        longitude: location.longitude,
-      };
+      const weatherData = await findWeather({location, units: search.units});
+      return weatherData;
     }
     async function loadWeather() {
       setLoading(true);

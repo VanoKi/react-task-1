@@ -1,7 +1,6 @@
-import type {GeocoderResponse} from "../types/types.ts";
+import type { GeocoderResponse } from '../types/types.ts';
 
-
-export async function findCity(city:string) {
+export async function findCity(city: string) {
   const params = new URLSearchParams({ name: city });
 
   try {
