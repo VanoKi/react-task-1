@@ -3,7 +3,7 @@ import type { dataType, searchCity } from './types/types';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
 import { findCity } from './api/geocoding.ts';
-import {findWeather} from "./api/weather.ts";
+import { findWeather } from './api/weather.ts';
 
 /**
  * Placeholder starting point.
@@ -34,7 +34,7 @@ export function App() {
         setError(new Error('City not found'));
         return;
       }
-      const weatherData = await findWeather({location, units: search.units});
+      const weatherData = await findWeather({ location, units: search.units });
       return weatherData;
     }
     async function loadWeather() {

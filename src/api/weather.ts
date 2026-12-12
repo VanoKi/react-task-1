@@ -1,14 +1,14 @@
-import type {GeocoderResult, Units} from "../types/types.ts";
+import type { GeocoderResult, Units } from '../types/types.ts';
 
-export async function findWeather({location, units}:{location: GeocoderResult, units: Units}) {
+export async function findWeather({ location, units }: { location: GeocoderResult; units: Units }) {
   const geoparams = new URLSearchParams({
     latitude: location.latitude.toString(),
     longitude: location.longitude.toString(),
     current: 'temperature_2m',
     temperature_unit: units === 'metric' ? 'celsius' : 'fahrenheit',
   });
-  const findWeather = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
-  const dataWeather = await findWeather.json();
+  const response = await fetch(`https://api.open-meteo.com/v1/forecast?${geoparams}`);
+  const dataWeather = await response.json();
   return {
     temperature: dataWeather.current.temperature_2m,
     units: units,
