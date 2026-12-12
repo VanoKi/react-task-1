@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import type { dataType, searchCity } from './types/types';
-import { SearchBar } from './components/SearchBar';
-import type { GeocoderResponse } from './types/types';
-import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
+import {useEffect, useState} from 'react';
+import type {dataType, searchCity} from './types/types';
+import {SearchBar} from './components/SearchBar';
+import {WeatherCard} from './components/WeatherCard/WeatherCard.tsx';
+import {findCity} from "./api/geocoding.ts";
 
 /**
  * Placeholder starting point.
@@ -25,27 +25,10 @@ export function App() {
   useEffect(() => {
     if (!value) return;
     const search = value;
-    const params = new URLSearchParams({ name: value.city });
     let ignore = false;
 
-    async function findCity() {
-      try {
-        const responce = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
-        const data: GeocoderResponse = await responce.json();
-        if (ignore) return;
-        const location = data.results[0];
-        if (!location) {
-          setError(new Error('City not found'));
-          return;
-        }
-        return { latitude: location.latitude, longitude: location.longitude, name: location.name };
-      } catch {
-        setError(new Error('Error fetching city data'));
-      }
-    }
-
     async function runSearch() {
-      const location = await findCity();
+      const location = await findCity(value.city);
       if (!location) {
         setError(new Error('City not found'));
         return;

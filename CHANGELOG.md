@@ -356,3 +356,19 @@
 - **Decision & justification:** Use `useReducer` because the student wants to challenge themselves and learn it.
 - **Concepts explained:** A reducer receives current state and an action, then returns the next state; React applies it through `dispatch`.
 - **TODO:** After the current weather-card step, define saved-location actions and state transitions before implementing the reducer.
+
+## 2026-12-12 — Consider a shared weather-fetching hook
+
+- **Did:** Connected the task's initial search and per-location refetch requirements to the current large effect.
+- **Options considered:** Keep separate effects/flows in `App` and saved-location items, or extract shared fetching orchestration into a custom hook; considered avoiding duplicated request logic while supporting two callers. Reading: `docs/TASK.md` → Features 3, 4, and 6; `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Unresolved (not student's call) — the student proposed extracting the effect to serve both search and saved-city refetch, but has not yet chosen the hook's inputs/outputs or boundary.
+- **Concepts explained:** A custom hook can share React state/effect logic between components; a plain API function can share request logic without owning state.
+- **TODO:** Before implementation, compare a shared hook with a shared API function and decide what state each caller needs to own.
+
+## 2026-12-12 — Extract request functions only
+
+- **Did:** Chose the first scope for breaking up the large effect.
+- **Options considered:** Extract only the API request functions, or also move effect/state orchestration into a custom hook; considered keeping the refactor incremental and understandable.
+- **Decision & justification:** Extract request functions only for now; revisit broader hook extraction later.
+- **Concepts explained:** Plain async functions can be reused by multiple effect owners; React state/effects can remain where they are.
+- **TODO:** Start with one request function, preserving current behavior, then review before extracting the next.
