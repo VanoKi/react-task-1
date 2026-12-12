@@ -12,8 +12,6 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
   const [city, setCity] = useState<string>('');
   const trimCity = city.trim();
 
-  console.log('SearchBar rendered at:', new Date().toLocaleTimeString());
-
   const handleUnitsChange = (e: boolean) => {
     if (e) {
       setUnits('metric');
@@ -29,7 +27,6 @@ export const SearchBar = ({ onSearch }: SearchBarProps) => {
     }
   };
 
-  console.log(city);
   return (
     <form
       onSubmit={(event) => {

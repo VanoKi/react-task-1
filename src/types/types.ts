@@ -22,9 +22,9 @@ export type WeatherResponse = {
 };
 
 export type dataType = {
-  temperature: number,
-  units: string
-  name: string,
-  latitude: number,
-  longitude: number,
-}
+  temperature: number;
+  units: Units;
+  name: string;
+  latitude: number;
+  longitude: number;
+};

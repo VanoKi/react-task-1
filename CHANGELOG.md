@@ -308,3 +308,51 @@
 - **Decision & justification:** Store the object because the task requires those fields for saved locations.
 - **Concepts explained:** The result can be passed to a paragraph now and to a weather card later.
 - **TODO:** Define the current result type/state and populate it after the forecast response.
+
+## 2026-12-11 — Defer refactoring the search effect
+
+- **Did:** Discussed splitting the large search effect into smaller responsibilities.
+- **Options considered:** Extract API request functions, separate state handling, or keep the current flow temporarily; considered readability and keeping each change understandable.
+- **Decision & justification:** Deferred by student — the student is unsure which piece to extract and wants to return to the refactor later.
+- **Concepts explained:** An effect can orchestrate a request flow while helper functions or a custom hook hold reusable logic.
+- **TODO:** Revisit the effect refactor later; for now, take one small step the student can explain.
+
+## 2026-12-11 — Unit switch triggers a new weather request
+
+- **Did:** Chose the behavior when changing units after a search.
+- **Options considered:** Convert the displayed value locally, or send a new request using the newly selected units; considered whether the displayed result should come from the API in the selected unit.
+- **Decision & justification:** Trigger a new request when the switch changes, because the student wants the displayed information refreshed from the API.
+- **Concepts explained:** An effect can rerun when a dependency changes; the current request effect depends on submitted search data, while the switch currently keeps units inside `SearchBar`.
+- **TODO:** Decide how the selected units should reach the effect and change its trigger without making city submission unexpectedly repeat.
+
+## 2026-12-11 — Defer refetching when units change
+
+- **Did:** Revisited whether changing the units switch after a search should trigger another weather request.
+- **Options considered:** Lift units to `App` and trigger a new fetch on each switch change, or keep units local to `SearchBar` and apply them on the next Search submit; compared extra state/data-flow complexity with the assignment's stated behavior.
+- **Decision & justification:** Deferred by student — revisit the optional automatic refetch behavior later; for now, follow the assignment's explicit search-submit flow.
+- **Concepts explained:** The task requires selected units to apply to a search, but does not require an automatic refetch when the switch changes afterward.
+- **TODO:** Continue implementing required task features; revisit automatic refetch only if desired.
+
+## 2026-12-11 — Remember theme toggle idea
+
+- **Did:** Recorded that the units switch may later also control the site's theme.
+- **Options considered:** Keep the switch limited to units, or revisit its state ownership and connect the same control to theme behavior later; this is a future enhancement rather than a Task 1 requirement.
+- **Decision & justification:** Deferred by student — revisit connecting the switch to theme changes later.
+- **Concepts explained:** One control can influence more than one app behavior, but the state and meaning should be revisited when implementing the theme.
+- **TODO:** Return to theme-toggle behavior after required task features are complete.
+
+## 2026-12-11 — Extract weather result card
+
+- **Did:** Chose to begin App decomposition by extracting the weather result display into a `WeatherCard` component.
+- **Options considered:** Extract visible result JSX, extract request functions, or move request/state logic into a custom hook; considered which responsibility to isolate first. Reading: `docs/TASK.md` → Technical Requirements, component decomposition.
+- **Decision & justification:** Extract the weather card first; student selected this as the next manageable step.
+- **Concepts explained:** A presentational component receives result data via props; request state can remain in `App` for now.
+- **TODO:** Student to create the component file and draft its props/rendered fields; review before wiring it into `App`.
+
+## 2026-12-12 — Choose useReducer for saved locations
+
+- **Did:** Chose the state tool for the saved-locations collection.
+- **Options considered:** `useState` with separate update handlers, or `useReducer` with explicit actions; considered add/remove/refetch transitions, per-location loading and error status, and keeping update logic pure and testable. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`); `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Use `useReducer` because the student wants to challenge themselves and learn it.
+- **Concepts explained:** A reducer receives current state and an action, then returns the next state; React applies it through `dispatch`.
+- **TODO:** After the current weather-card step, define saved-location actions and state transitions before implementing the reducer.
