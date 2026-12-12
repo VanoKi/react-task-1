@@ -1,1 +1,374 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-08 — State tool for saved locations
+
+- **Did:** Chose the state tool for the saved-locations collection before implementation.
+- **Options considered:** `useState` or `useReducer`; considered familiarity, how per-item fetch status changes will be expressed, and how update logic can be tested. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** `useState`, because it is more familiar to me.
+- **Concepts explained:** The task permits either tool for this collection; the choice should be justified and the update logic kept pure and testable.
+- **TODO:** Decide the SearchBar state/props boundary before implementing it; later plan the reducer/state update tests.
+
+## 2026-12-08 — Search result ownership
+
+- **Did:** Planned the search flow so the parent receives the submitted search data and renders the result.
+- **Options considered:** Render the search result inside `SearchBar` or pass the submitted search data to the parent for rendering; considered which component owns the result display.
+- **Decision & justification:** The parent will receive the search data and render the result, because it needs that data to draw the result.
+- **Concepts explained:** Child-to-parent communication can pass submitted data upward through a callback; this is separate from deciding where the form's in-progress state lives.
+- **TODO:** Decide whether `city` and `units` state live in `SearchBar` or `App` before implementing the form.
+
+## 2026-12-08 — Search form state ownership
+
+- **Did:** Chose where the in-progress city and units values will live.
+- **Options considered:** Keep them inside `SearchBar` and send the submitted values to `App`, or keep them in `App` and pass values plus change handlers down; considered whether the parent needs the draft values before submission. Reading: `docs/hooks.md` → Basic Hooks (`useState`).
+- **Decision & justification:** Keep the values in `SearchBar` so the parent is not overloaded with form state.
+- **Concepts explained:** The parent can receive the submitted search data while the search component owns the draft input state.
+- **TODO:** Implement the form in `SearchBar` and render the submitted result from `App`.
+
+## 2026-12-08 — Initial SearchBar scaffold review
+
+- **Did:** Reviewed the student's new `SearchBar.tsx` scaffold; no application code was changed.
+- **Options considered:** Review focused on whether the file currently has a valid TypeScript/React component declaration and whether its name and props match the planned search responsibility.
+- **Decision & justification:** Unresolved (not student's call) — this review identified compile blockers; no new design decision was reached.
+- **Concepts explained:** Type-only imports, valid TypeScript prop types, and aligning a component's name/props with its responsibility.
+- **TODO:** Student to correct the scaffold and send the updated file for review.
+- **Skills used:** /composition-review
+
+## 2026-12-08 — SearchBar re-check
+
+- **Did:** Re-reviewed the updated `SearchBar.tsx`; the file still contains compile blockers and placeholder props.
+- **Options considered:** Read-only review of the component's TypeScript declarations, props, and required search controls.
+- **Decision & justification:** Unresolved (not student's call) — the implementation is not ready for a design review until the placeholders and type errors are corrected.
+- **Concepts explained:** A TypeScript component needs a defined props type and a valid component declaration; the search form requires a city field, unit selector, and submit action.
+- **TODO:** Student to finish the SearchBar scaffold, then request another review.
+- **Skills used:** /composition-review
+
+## 2026-12-08 — SearchBar type re-check
+
+- **Did:** Re-checked `SearchBar.tsx` with Oxlint and the TypeScript build; no application code was changed.
+- **Options considered:** Read-only check of the props declaration and destructuring against the agreed child-to-parent search callback.
+- **Decision & justification:** Unresolved (not student's call) — the current props declaration does not yet express the planned callback.
+- **Concepts explained:** A prop's declared name and type must match what the component destructures; TypeScript catches unknown names, while Oxlint catches unused variables.
+- **TODO:** Define a typed callback prop for the submitted city and units, destructure that same prop, and use it in the form submit handler.
+- **Skills used:** /composition-review
+
+## 2026-12-08 — SearchBar declaration review
+
+- **Did:** Reviewed the student's latest function declaration; no application code was changed.
+- **Options considered:** Findings-only review of the type declaration and function parameter syntax against the chosen no-`FC` style.
+- **Decision & justification:** Unresolved (not student's call) — the current declarations are incomplete and do not yet implement the agreed callback prop.
+- **Concepts explained:** Type aliases use assignment syntax; function parameters need a variable name with a type annotation; an interface can describe component props.
+- **TODO:** Student to correct the type declaration and parameter annotation, then send the component again.
+- **Skills used:** /composition-review
+
+## 2026-12-08 — Parent callbacks
+
+- **Did:** Explained how a child component can invoke a function supplied by its parent; no application code was changed.
+- **Options considered:** Not a design-choice step; used a small unrelated parent/child example to explain callback flow.
+- **Decision & justification:** Unresolved (not student's call) — explanation only; the student has not yet described the concept back.
+- **Concepts explained:** A parent can create a function, pass it to a child as a prop, and the child can call it with data; the function runs in the parent's scope.
+- **TODO:** Student to restate the callback flow in their own words.
+- **Skills used:** /explain
+
+## 2026-12-08 — Search request ownership
+
+- **Did:** Chose which component owns the weather request and current search result.
+- **Options considered:** `SearchBar` performs the request and sends the result upward, or `SearchBar` sends submitted input upward and `App` performs the request; considered component responsibilities, result ownership, and where request loading/error state belongs. Reading: `docs/TASK.md` → Features 3 and 6; `docs/hooks.md` → `useEffect`.
+- **Decision & justification:** `App` owns the request and result because I think components should stay simple and not contain logic.
+- **Concepts explained:** The search form can own its draft input while passing submitted data to the parent; the parent can own fetching and rendering the current result.
+- **TODO:** Clarify why the callback payload is grouped into one object before implementing the prop contract.
+
+## 2026-12-08 — Search callback payload
+
+- **Did:** Chose the shape of the data `SearchBar` sends to its parent on submit.
+- **Options considered:** Pass city and units as separate arguments, or group them in one object; considered how clearly each value is identified and whether argument order can be mixed up.
+- **Decision & justification:** Pass one object because then their order cannot be confused.
+- **Concepts explained:** Named object properties identify values independently of their position in a function call.
+- **TODO:** Student to define the callback prop and submit data using this shape.
+
+## 2026-12-08 — Default units selection
+
+- **Did:** Chose the initial units value for the search form.
+- **Options considered:** Initialize the selector to `metric` or `imperial`; considered which unit system should be selected when the dashboard first opens.
+- **Decision & justification:** `metric`.
+- **Concepts explained:** The selected units belong to the controlled form state and will be passed with the city on submit.
+- **TODO:** Student to add the `useState` value and the two radio options.
+
+## 2026-12-08 — Units selector control
+
+- **Did:** Chose the control style for switching between metric and imperial units.
+- **Options considered:** Two radio options styled as a segmented switch, or one checkbox/toggle; considered the desired visual interaction and how the control expresses a two-way choice.
+- **Decision & justification:** Use a checkbox because the student wants a single switch control.
+- **Concepts explained:** The stored value remains `metric` or `imperial`; the checkbox's checked state can map to one of those values.
+- **TODO:** Student to implement the controlled checkbox and decide which checked state corresponds to imperial.
+
+## 2026-12-09 — Extract units toggle component
+
+- **Did:** Student decided to extract the units toggle from `SearchBar` into its own component.
+- **Options considered:** Keep toggle markup and behavior inside `SearchBar`, or extract a dedicated component; considered component responsibility and reuse. Reading: `docs/TASK.md` → Feature 2; `docs/hooks.md` → `useState`.
+- **Decision & justification:** Extract into a separate component; justification not yet stated.
+- **Concepts explained:** The component boundary should make clear which component owns the selected units state.
+- **TODO:** Decide whether the toggle owns its state or receives `units` and a change callback from `SearchBar`, and give a one-line reason.
+
+## 2026-12-09 — Units state ownership
+
+- **Did:** Chose which component owns the selected units after extracting the toggle.
+- **Options considered:** Toggle owns its own state, or `SearchBar` owns state and passes the value/change callback to the toggle; considered where the selected value is needed when submitting a search. Reading: `docs/TASK.md` → Feature 2; `docs/hooks.md` → `useState`.
+- **Decision & justification:** `SearchBar` owns the selected units. Justification still to be stated by the student.
+- **Concepts explained:** A child control can display a value and report changes while the parent keeps the source of truth.
+- **TODO:** Student to give a one-line reason, then define the toggle's props and implement the component.
+
+## 2026-12-09 — Units state ownership justification
+
+- **Did:** Recorded the reason `SearchBar` owns the units selection while the toggle is a separate component.
+- **Options considered:** Keep state in the toggle or keep it in `SearchBar`; considered which component needs the value when submitting the search.
+- **Decision & justification:** Keep units in `SearchBar` because it sends the search request data onward to its parent.
+- **Concepts explained:** The parent form can own the value used for submission while a child toggle renders and updates it.
+- **TODO:** Define the toggle component props (`units` and a change callback) and build it in a small step.
+
+## 2026-12-09 — Component-local CSS structure
+
+- **Did:** Chose where the units toggle's CSS will live.
+- **Options considered:** A shared stylesheet or a dedicated directory and stylesheet for each component; considered whether styles are component-specific and how the project should be organized as it grows.
+- **Decision & justification:** Use a directory per component and a separate CSS file for each component.
+- **Concepts explained:** A component can import its own plain CSS file; styles can be colocated with the component they affect.
+- **TODO:** Student to create the toggle component and its directory-local CSS file.
+
+## 2026-12-10 — Units flow architecture (open)
+
+- **Did:** Considered whether the units toggle should notify `App` directly or update `SearchBar`, which then submits search data to `App`.
+- **Options considered:** Send every units change to `App`, or keep the current selection in `SearchBar` and send it with the city when search is submitted; considered whether changing units should immediately trigger a request or only affect the next search. Reading: `docs/TASK.md` → Feature 2 and search behavior.
+- **Decision & justification:** Unresolved (not student's call) — student raised the design question; choice not yet made.
+- **Concepts explained:** Data can be lifted to a common owner, or a child can report changes to its direct parent; submit timing affects whether a change causes a request.
+- **TODO:** Student to choose whether selecting units alone triggers a search, or units are submitted with the city when the user presses Search.
+
+## 2026-12-10 — Units apply on search submit
+
+- **Did:** Chose when a units change affects weather requests.
+- **Options considered:** Trigger a request immediately when units change, or apply the selected units on the next explicit Search submit; considered user intent and whether a toggle should initiate network work. Reading: `docs/TASK.md` → Feature 2 and search behavior.
+- **Decision & justification:** Defer applying units until Search is pressed; changing units alone does not trigger a request. Student chose to keep the current design for now.
+- **Concepts explained:** `SearchBar` can retain draft units and submit them with the city as one search action.
+- **TODO:** Define the `onSearch` callback payload as an object containing city and units before implementing submit behavior.
+
+## 2026-12-10 — Toggle label follows selected units
+
+- **Did:** Confirmed the display mapping for the switch label.
+- **Options considered:** Show `Metric` or `Imperial` based on the boolean toggle state; checked the existing default (`metric`) and current mapping (`true` selects metric).
+- **Decision & justification:** `true`/default displays `Metric`; `false` displays `Imperial`, consistent with the existing default units.
+- **Concepts explained:** A label can be derived from the same boolean value used to represent the toggle's selected state.
+- **TODO:** Student to add the conditional label inside `Switcher`; global background behavior remains a separate future decision.
+
+## 2026-12-10 — SearchBar state rerender note
+
+- **Did:** Explained that updating `units` in `SearchBar` causes React to render the component again, and suggested ways to describe that during development.
+- **Options considered:** A code comment, a console message, or describing it as React re-rendering after state changes; considered whether the note is temporary debugging output or lasting documentation.
+- **Decision & justification:** Unresolved (not student's call) — asked for suggestions; no preferred form chosen yet.
+- **Concepts explained:** `setUnits` schedules a re-render; the updated state is available on the following render.
+- **TODO:** Student to choose whether the note should be temporary console output or a comment, then remove temporary debug output before completion.
+
+## 2026-12-10 — Extract city input component
+
+- **Did:** Student chose to make the city input a separate component.
+- **Options considered:** Keep the input in `SearchBar` or extract a dedicated component; considered component responsibilities and whether it needs its own behavior or styling.
+- **Decision & justification:** Extract the input into a separate component; justification not yet stated.
+- **Concepts explained:** A controlled input's state should live where the submitted city is needed; an extracted input can receive a value and change callback from its parent.
+- **TODO:** Clarify why extraction is useful here and decide whether `SearchBar` owns the city state or the input component does, before implementation.
+
+## 2026-12-10 — Empty city input behavior
+
+- **Did:** Chose what the search form does when the city field is empty.
+- **Options considered:** Show a validation message, do not submit silently, or disable Search while the field is empty; considered the desired user feedback and preventing invalid searches.
+- **Decision & justification:** Disable the Search button when the input is empty.
+- **Concepts explained:** A disabled submit control can prevent an empty search from being submitted; whitespace-only input may need normalization before checking emptiness.
+- **TODO:** Clarify trimming and allowed city characters, then implement the controlled submit payload to `App`.
+
+## 2026-12-10 — Weather API choice
+
+- **Did:** Chose the weather data API for the dashboard.
+- **Options considered:** Open-Meteo (no key) or another free public API / local mock, as allowed by `docs/TASK.md`.
+- **Decision & justification:** Use Open-Meteo for city geocoding and weather data.
+- **Concepts explained:** Open-Meteo geocoding resolves a city name to coordinates; the forecast request then uses coordinates and selected measurement units.
+- **TODO:** Define the search submit payload and display it in `App` before implementing network requests.
+
+## 2026-12-10 — Centralize shared types
+
+- **Did:** Decided to move shared types out of component files into a separate types file.
+- **Options considered:** Keep types near each component, create one shared `src/types.ts`, or group them in a domain-specific types module; considered discoverability and avoiding scattered shared declarations.
+- **Decision & justification:** Centralize types in a separate file because the student wants them gathered rather than scattered across files.
+- **Concepts explained:** Shared types can be imported with `import type` from a dedicated module.
+- **TODO:** Choose the file organization (`src/types.ts` or a domain subfolder) and move the existing city-search and units types there.
+
+## 2026-12-10 — Search form data flow verified
+
+- **Did:** Student verified that submitting the form passes the trimmed city and selected units to `App`, then clears the input.
+- **Options considered:** Manual browser check of the submit path after connecting `SearchBar` to `App`.
+- **Decision & justification:** Confirmed working by the student.
+- **Concepts explained:** Controlled input state, submit handling, parent callback data flow, and resetting the input after submit.
+- **TODO:** Disable Search when `city.trim()` is empty; remove temporary console diagnostics.
+
+## 2026-12-10 — Disable empty city search
+
+- **Did:** Disabled the Search button when the trimmed city input is empty.
+- **Options considered:** Allow submit and handle empty input in the submit handler, show an error, or disable the button based on `city.trim()`; considered preventing blank and whitespace-only searches before submission.
+- **Decision & justification:** Disable Search for an empty trimmed value; student manually verified empty, whitespace-only, and non-empty input behavior.
+- **Concepts explained:** `trim()` removes leading/trailing whitespace; a boolean expression can drive the button's `disabled` prop.
+- **TODO:** Remove temporary debug console logs and continue toward Open-Meteo search.
+
+## 2026-12-10 — Initial weather result fields
+
+- **Did:** Chose the minimum information to display for a successful city search.
+- **Options considered:** Show city and temperature only, or include additional weather details; considered keeping the first result view focused and small.
+- **Decision & justification:** Display the city and temperature.
+- **Concepts explained:** The result UI can start with the fields the user needs to see, while API records may contain more data internally.
+- **TODO:** Read the Open-Meteo Geocoding API response shape before implementing the lookup.
+
+## 2026-12-10 — Multiple geocoding matches
+
+- **Did:** Chose how to handle multiple matching locations from Open-Meteo geocoding.
+- **Options considered:** Automatically use the first match, or present all matches for user selection; considered simplicity versus disambiguating cities with the same name. The task does not prescribe this behavior.
+- **Decision & justification:** Use the first match because it is simpler.
+- **Concepts explained:** Geocoding may return a list of locations; selecting the first result is a deliberate simplification.
+- **TODO:** Next, define where request/loading/error state belongs and how the lookup is triggered through `useEffect`.
+
+## 2026-12-10 — Geocoding no-match message
+
+- **Did:** Chose the user-facing message when Open-Meteo geocoding returns no matching locations.
+- **Options considered:** “Город не найден. Проверьте название и попробуйте снова.” or “Не удалось найти этот город. Попробуйте уточнить название или страну.”; considered brevity and guidance for retrying.
+- **Decision & justification:** Use “Город не найден. Проверьте название и попробуйте снова.” Student selected the first, shorter option.
+- **Concepts explained:** A successful HTTP response with an empty `results` list is a no-match case, distinct from a network/server failure.
+- **TODO:** Next, decide where search/loading/error state will live and how the fetch will be triggered through `useEffect`.
+
+## 2026-12-10 — Initial fetch logic location
+
+- **Did:** Chose where the initial weather-search effect will live first.
+- **Options considered:** Keep the effect in `App` or extract it into a custom hook now; considered keeping the current flow easy to follow versus extracting reusable stateful logic. Reading: `docs/hooks.md` → `useEffect` and Custom Hooks.
+- **Decision & justification:** Start with the effect in `App`, then likely extract it into a custom hook later.
+- **Concepts explained:** `useEffect` performs external synchronization and supports cleanup; a custom hook can later package stateful logic for reuse.
+- **TODO:** Identify the search request state that should trigger the effect, then define loading/error/result state before implementing the fetch.
+
+## 2026-12-10 — Search request state triggers effect
+
+- **Did:** Confirmed the submitted search object in `App` will be the state that triggers the weather effect.
+- **Options considered:** Trigger the effect from the submitted `{ city, units }` object or introduce a separate trigger state; considered which state represents a real search request and avoids unrelated effect runs.
+- **Decision & justification:** Use the submitted search object as the effect trigger; student agreed.
+- **Concepts explained:** Updating request state in `onSearch` causes a render; an effect depending on that state can react to submitted searches.
+- **TODO:** Define explicit loading, error, and weather-result state before adding the effect implementation.
+
+## 2026-12-10 — Current search request state shape
+
+- **Did:** Chose separate state variables for the current weather result, loading flag, and error message in `App`.
+- **Options considered:** Three separate `useState` values or one state object/discriminated request status; considered ease of understanding and coordinating request UI states. Reading: `docs/TASK.md` → Features 3 and 6; `docs/hooks.md` → `useState` and `useEffect`.
+- **Decision & justification:** Use three separate states because this is clearer to the student.
+- **Concepts explained:** `useReducer` is optional for the saved-locations collection with per-item fetch lifecycle; it is not required for the initial weather search. Network effects are a separate requirement.
+- **TODO:** Define the weather-result data shape, then add the three `useState` declarations in `App` before implementing the effect.
+
+## 2026-12-10 — Current weather result data shape
+
+- **Did:** Chose which fields the current weather result should retain.
+- **Options considered:** Store only city and temperature for the first display, or retain city, coordinates, selected units, and temperature so the result can support the saved-location requirements; considered immediate display needs versus later saving needs. Reading: `docs/TASK.md` → Features 3 and 4.
+- **Decision & justification:** Retain city, coordinates, units, and temperature because those fields will be needed for the saved location.
+- **Concepts explained:** Display fields and the full result model can differ; keeping coordinates allows later refetch by location.
+- **TODO:** Define the current weather result type and corresponding result/loading/error states in `App`.
+
+## 2026-12-10 — Inspect API response before modeling it
+
+- **Did:** Chose to make and inspect an API request before defining the final weather result type or building the card.
+- **Options considered:** Define the result model from the docs first, or inspect a real response and then model the fields actually used; considered learning from the concrete response before choosing types.
+- **Decision & justification:** Inspect the request result first, then define types and the card.
+- **Concepts explained:** API response structure can be inspected before creating a TypeScript model; the app's fetch still needs to follow the task's `useEffect` requirement.
+- **TODO:** Start with the Open-Meteo geocoding request and inspect its response; then define the matching type and proceed to weather data.
+
+## 2026-12-10 — Inspect app request before finalizing API types
+
+- **Did:** Corrected the implementation order for the Open-Meteo integration.
+- **Options considered:** Finalize response types before making an in-app request, or first make the request from the app and inspect its output, then finalize types and the card.
+- **Decision & justification:** Make the app request first; the student expected to inspect the actual response before writing the types.
+- **Concepts explained:** Types should describe the response fields the app actually reads; the earlier manual browser examples were for understanding the API, not a substitute for seeing the app request.
+- **TODO:** Add only the initial geocoding request in `App` through `useEffect` and inspect its response before revisiting type definitions.
+
+## 2026-12-11 — Ignore stale geocoding responses
+
+- **Did:** Chose the cleanup strategy for the initial geocoding effect.
+- **Options considered:** Abort an in-flight request with `AbortController`, or let it finish and ignore its response when the effect is stale; considered cancellation versus a simpler validity flag. Reading: `docs/TASK.md` → Feature 6; React `useEffect` docs → Fetching data with Effects.
+- **Decision & justification:** Ignore stale responses rather than abort the request.
+- **Concepts explained:** Effect cleanup can mark its request as obsolete; the async continuation checks that marker before using the response.
+- **TODO:** Implement the geocoding effect with a local ignore flag and inspect the response; then define types from the fields actually used.
+
+## 2026-12-11 — Geocoding response inspected in app
+
+- **Did:** Ran the app's Open-Meteo geocoding request for Minsk and inspected the returned results.
+- **Options considered:** Inspect the complete response or focus on the first match; the earlier decision was to use the first match.
+- **Decision & justification:** Confirmed the first result contains the city name and coordinates needed for the forecast lookup.
+- **Concepts explained:** Geocoding returns a list; each result provides a name, latitude, and longitude.
+- **TODO:** Update the TypeScript response type to match the observed JSON, then use the first result coordinates in the forecast request.
+
+## 2026-12-11 — Store the current weather result as an object
+
+- **Did:** Chose to store the successful search result as an object in React state for display and later saving.
+- **Options considered:** Store only the temperature, or retain the city, coordinates, units, and temperature required by the saved-location model in `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Store the object because the task requires those fields for saved locations.
+- **Concepts explained:** The result can be passed to a paragraph now and to a weather card later.
+- **TODO:** Define the current result type/state and populate it after the forecast response.
+
+## 2026-12-11 — Defer refactoring the search effect
+
+- **Did:** Discussed splitting the large search effect into smaller responsibilities.
+- **Options considered:** Extract API request functions, separate state handling, or keep the current flow temporarily; considered readability and keeping each change understandable.
+- **Decision & justification:** Deferred by student — the student is unsure which piece to extract and wants to return to the refactor later.
+- **Concepts explained:** An effect can orchestrate a request flow while helper functions or a custom hook hold reusable logic.
+- **TODO:** Revisit the effect refactor later; for now, take one small step the student can explain.
+
+## 2026-12-11 — Unit switch triggers a new weather request
+
+- **Did:** Chose the behavior when changing units after a search.
+- **Options considered:** Convert the displayed value locally, or send a new request using the newly selected units; considered whether the displayed result should come from the API in the selected unit.
+- **Decision & justification:** Trigger a new request when the switch changes, because the student wants the displayed information refreshed from the API.
+- **Concepts explained:** An effect can rerun when a dependency changes; the current request effect depends on submitted search data, while the switch currently keeps units inside `SearchBar`.
+- **TODO:** Decide how the selected units should reach the effect and change its trigger without making city submission unexpectedly repeat.
+
+## 2026-12-11 — Defer refetching when units change
+
+- **Did:** Revisited whether changing the units switch after a search should trigger another weather request.
+- **Options considered:** Lift units to `App` and trigger a new fetch on each switch change, or keep units local to `SearchBar` and apply them on the next Search submit; compared extra state/data-flow complexity with the assignment's stated behavior.
+- **Decision & justification:** Deferred by student — revisit the optional automatic refetch behavior later; for now, follow the assignment's explicit search-submit flow.
+- **Concepts explained:** The task requires selected units to apply to a search, but does not require an automatic refetch when the switch changes afterward.
+- **TODO:** Continue implementing required task features; revisit automatic refetch only if desired.
+
+## 2026-12-11 — Remember theme toggle idea
+
+- **Did:** Recorded that the units switch may later also control the site's theme.
+- **Options considered:** Keep the switch limited to units, or revisit its state ownership and connect the same control to theme behavior later; this is a future enhancement rather than a Task 1 requirement.
+- **Decision & justification:** Deferred by student — revisit connecting the switch to theme changes later.
+- **Concepts explained:** One control can influence more than one app behavior, but the state and meaning should be revisited when implementing the theme.
+- **TODO:** Return to theme-toggle behavior after required task features are complete.
+
+## 2026-12-11 — Extract weather result card
+
+- **Did:** Chose to begin App decomposition by extracting the weather result display into a `WeatherCard` component.
+- **Options considered:** Extract visible result JSX, extract request functions, or move request/state logic into a custom hook; considered which responsibility to isolate first. Reading: `docs/TASK.md` → Technical Requirements, component decomposition.
+- **Decision & justification:** Extract the weather card first; student selected this as the next manageable step.
+- **Concepts explained:** A presentational component receives result data via props; request state can remain in `App` for now.
+- **TODO:** Student to create the component file and draft its props/rendered fields; review before wiring it into `App`.
+
+## 2026-12-12 — Choose useReducer for saved locations
+
+- **Did:** Chose the state tool for the saved-locations collection.
+- **Options considered:** `useState` with separate update handlers, or `useReducer` with explicit actions; considered add/remove/refetch transitions, per-location loading and error status, and keeping update logic pure and testable. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`); `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Use `useReducer` because the student wants to challenge themselves and learn it.
+- **Concepts explained:** A reducer receives current state and an action, then returns the next state; React applies it through `dispatch`.
+- **TODO:** After the current weather-card step, define saved-location actions and state transitions before implementing the reducer.
+
+## 2026-12-12 — Consider a shared weather-fetching hook
+
+- **Did:** Connected the task's initial search and per-location refetch requirements to the current large effect.
+- **Options considered:** Keep separate effects/flows in `App` and saved-location items, or extract shared fetching orchestration into a custom hook; considered avoiding duplicated request logic while supporting two callers. Reading: `docs/TASK.md` → Features 3, 4, and 6; `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Unresolved (not student's call) — the student proposed extracting the effect to serve both search and saved-city refetch, but has not yet chosen the hook's inputs/outputs or boundary.
+- **Concepts explained:** A custom hook can share React state/effect logic between components; a plain API function can share request logic without owning state.
+- **TODO:** Before implementation, compare a shared hook with a shared API function and decide what state each caller needs to own.
+
+## 2026-12-12 — Extract request functions only
+
+- **Did:** Chose the first scope for breaking up the large effect.
+- **Options considered:** Extract only the API request functions, or also move effect/state orchestration into a custom hook; considered keeping the refactor incremental and understandable.
+- **Decision & justification:** Extract request functions only for now; revisit broader hook extraction later.
+- **Concepts explained:** Plain async functions can be reused by multiple effect owners; React state/effects can remain where they are.
+- **TODO:** Start with one request function, preserving current behavior, then review before extracting the next.

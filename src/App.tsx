@@ -1,3 +1,10 @@
+import { useEffect, useState } from 'react';
+import type { dataType, searchCity } from './types/types';
+import { SearchBar } from './components/SearchBar';
+import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
+import { findCity } from './api/geocoding.ts';
+import { findWeather } from './api/weather.ts';
+
 /**
  * Placeholder starting point.
  *
@@ -6,7 +13,53 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
 export function App() {
+  const onSearch = (value: searchCity) => {
+    setValue(value);
+  };
+  const [value, setValue] = useState<searchCity | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<Error | null>(null);
+  const [data, setData] = useState<dataType | null>(null);
+
+  useEffect(() => {
+    if (!value) return;
+    const search = value;
+    let ignore = false;
+
+    async function runSearch() {
+      const location = await findCity(search.city);
+      if (!location) {
+        setError(new Error('City not found'));
+        return;
+      }
+      const weatherData = await findWeather({ location, units: search.units });
+      return weatherData;
+    }
+    async function loadWeather() {
+      setLoading(true);
+      setError(null);
+      try {
+        const result = await runSearch();
+        if (ignore || !result) return;
+        setData(result);
+      } catch (caught) {
+        if (caught instanceof Error) {
+          setError(caught);
+        } else {
+          setError(new Error('Your city does not exist'));
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadWeather();
+    return () => {
+      ignore = true;
+    };
+  }, [value]);
+
   return (
     <main>
       <h1>Weather Dashboard — start here</h1>
@@ -15,6 +68,12 @@ export function App() {
         assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
+      <SearchBar onSearch={onSearch} />
+      <div>
+        {loading && <span>Loading...</span>}
+        {error && <span>Error: {error.message}</span>}
+        {data && <WeatherCard data={data} />}
+      </div>
     </main>
   );
 }
