@@ -18,13 +18,34 @@ export type GeocoderResult = {
 export type WeatherResponse = {
   current: {
     temperature_2m: number;
+    weather_code: number;
   };
 };
 
 export type dataType = {
   temperature: number;
+  weather_code: number;
   units: Units;
   name: string;
   latitude: number;
   longitude: number;
 };
+
+export type SavedLocation = {
+  id: string
+  name: string
+  latitude: number
+  longitude: number
+  units: Units
+  weather: weather
+  status: Status
+  error?: string
+}
+
+export type weather = {
+  tempC: number
+  code: number
+  fetchedAt: number
+}
+
+export type Status = 'idle' | 'loading' | 'success' | 'error'

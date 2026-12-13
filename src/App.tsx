@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
-import type { dataType, searchCity } from './types/types';
-import { SearchBar } from './components/SearchBar';
-import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
-import { findCity } from './api/geocoding.ts';
-import { findWeather } from './api/weather.ts';
+import {useEffect, useReducer, useState} from 'react';
+import type {SavedLocation, searchCity} from './types/types';
+import {SearchBar} from './components/SearchBar';
+import {findCity} from './api/geocoding.ts';
+import {findWeather} from './api/weather.ts';
+import {SavedLocations} from "./components/SavedLocations/SavedLocations.tsx";
+import {SavedLocationsReducers} from "./reducers/SavedLocationsReducers.ts";
 
 /**
  * Placeholder starting point.
@@ -21,7 +22,8 @@ export function App() {
   const [value, setValue] = useState<searchCity | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
-  const [data, setData] = useState<dataType | null>(null);
+  // const [data, setData] = useState<dataType | null>(null);
+  const [savedLocations, dispatch] = useReducer(SavedLocationsReducers, []);
 
   useEffect(() => {
     if (!value) return;
@@ -34,8 +36,7 @@ export function App() {
         setError(new Error('City not found'));
         return;
       }
-      const weatherData = await findWeather({ location, units: search.units });
-      return weatherData;
+      return await findWeather({ location, units: search.units });
     }
     async function loadWeather() {
       setLoading(true);
@@ -43,7 +44,21 @@ export function App() {
       try {
         const result = await runSearch();
         if (ignore || !result) return;
-        setData(result);
+        console.log('Weather data fetched:', result);
+        const newItem:SavedLocation = {
+          id: Date.now().toString(),
+          name: result.name,
+          latitude: result.latitude,
+          longitude: result.longitude,
+          units: result.units,
+          weather: {
+            tempC: result.temperature,
+            code: result.weather_code,
+            fetchedAt: Date.now()
+          },
+          status: 'success'
+        };
+        dispatch({ type: 'ADD_SAVED_LOCATION', payload: newItem });
       } catch (caught) {
         if (caught instanceof Error) {
           setError(caught);
@@ -72,8 +87,8 @@ export function App() {
       <div>
         {loading && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
-        {data && <WeatherCard data={data} />}
       </div>
+      <SavedLocations savedLocations={savedLocations} />
     </main>
   );
 }

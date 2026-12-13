@@ -372,3 +372,91 @@
 - **Decision & justification:** Extract request functions only for now; revisit broader hook extraction later.
 - **Concepts explained:** Plain async functions can be reused by multiple effect owners; React state/effects can remain where they are.
 - **TODO:** Start with one request function, preserving current behavior, then review before extracting the next.
+
+## 2026-12-12 — Automatically add searched cities
+
+- **Did:** Chose the behavior for adding successful searches to the saved-locations list.
+- **Options considered:** Add every successful search automatically, or require a separate Save action; considered the desired search-to-list flow and the task's requirement to add the current result to the list. Reading: `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Automatically add every city that is searched, because the student wants each viewed city to appear in the list.
+- **Concepts explained:** The current weather result can be converted into a `SavedLocation` after the forecast succeeds; the collection can then be updated through the chosen reducer.
+- **TODO:** Define how automatic additions interact with duplicate searches, then decide the reducer action payload and dispatch point.
+
+## 2026-12-12 — Move repeated searches to the top
+
+- **Did:** Chose ordering and duplicate behavior for automatically saved searches.
+- **Options considered:** Keep duplicates, update an existing item in place, or remove the old item and add a fresh one at the top; considered list recency and avoiding duplicate city entries.
+- **Decision & justification:** On each search, place that city at the top; if it is already present, remove its old entry and add the new result at the top.
+- **Concepts explained:** The reducer can implement this as one atomic list update: filter any matching entry, then prepend the new result.
+- **TODO:** Decide what defines a duplicate (same city name or same coordinates) before implementing the reducer action.
+
+## 2026-12-12 — Identify duplicate saved cities by name
+
+- **Did:** Chose the duplicate matching rule for new search results.
+- **Options considered:** Compare city names or compare coordinates; considered matching the user's searched city despite possible geocoding differences.
+- **Decision & justification:** Compare by city name.
+- **Concepts explained:** The reducer's add/update action can remove an existing matching name before prepending the latest result.
+- **TODO:** Define whether name matching should ignore capitalization and surrounding whitespace before coding the reducer.
+
+## 2026-12-12 — Normalize names for duplicate matching
+
+- **Did:** Chose case- and whitespace-insensitive matching for saved city names.
+- **Options considered:** Compare names exactly, or normalize capitalization and surrounding whitespace before comparing; considered treating obvious spelling-format variants as the same city.
+- **Decision & justification:** Normalize capitalization and trim surrounding whitespace when matching; student agreed.
+- **Concepts explained:** Normalize both names before comparison, while preserving the original display name in the saved item.
+- **TODO:** Add the reducer action that replaces a matching saved item and places the new result at the top.
+
+## 2026-12-12 — Require matching name and location for duplicate removal
+
+- **Did:** Refined the duplicate rule for automatic saved searches.
+- **Options considered:** Remove an old entry by normalized name alone, or only when both the API-returned name and location match; considered avoiding deletion when two different places share a city name.
+- **Decision & justification:** Remove the prior entry only if both the API city name and location match; otherwise retain both entries.
+- **Concepts explained:** A location can be distinguished by comparing both its name and geographic coordinates; the exact location comparison still needs clarification.
+- **TODO:** Clarify what counts as the same location (exact coordinates or a distance tolerance) before implementing matching.
+
+## 2026-12-12 — Add country to weather card wishlist
+
+- **Did:** Recorded a future enhancement to show the country's name in the weather card.
+- **Options considered:** Keep the card to current fields or later add country from the geocoder response; considered the student's desired additional location context.
+- **Decision & justification:** Deferred by student — return later to include the country in the weather card.
+- **Concepts explained:** The geocoder response includes country data, which may need to be carried through the result type to the card.
+- **TODO:** Add country to the result type, API mapping, and card when revisiting UI enhancements.
+
+## 2026-12-12 — Expand forecast response for saved-location data
+
+- **Did:** Chose how to obtain the weather fields required by `SavedLocation` when a search succeeds.
+- **Options considered:** Extend the existing forecast request/response data or derive/save fields from the current result; considered the required Celsius temperature, weather code, fetch time, and selected-unit display. Reading: `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Extend the existing request so its result includes the fields needed for the saved location.
+- **Concepts explained:** Open-Meteo's `current` parameter can request multiple current fields; the result model for display and the stored weather shape may differ.
+- **TODO:** Inspect the forecast API fields and decide how to preserve selected-unit display while storing `tempC`, `code`, and `fetchedAt`.
+
+## 2026-12-12 — Keep API temperature in Celsius
+
+- **Did:** Chose the temperature unit used by the forecast request and saved data.
+- **Options considered:** Always request Celsius and convert for Fahrenheit display, or request selected units and convert Fahrenheit to Celsius when saving; considered the saved model's `tempC` field and where conversion should happen.
+- **Decision & justification:** Choose Celsius for the API result and convert only when displaying Fahrenheit; student selected option A.
+- **Concepts explained:** Store one canonical temperature value in Celsius, then derive the display value for the selected units.
+- **TODO:** Adjust the forecast request to always ask for Celsius, keep `tempC` for storage, and derive Fahrenheit only in the presentation layer.
+
+## 2026-12-12 — Convert selected-unit result when saving
+
+- **Did:** Clarified how the current-search temperature and the saved-location `tempC` field will coexist.
+- **Options considered:** Always request Celsius and convert for Fahrenheit display, or request in selected units and convert to Celsius when constructing the saved record; considered Feature 3's selected-unit fetch and Feature 4's fixed Celsius storage field.
+- **Decision & justification:** Fetch in the selected units for the current result; when saving, check the selected unit and convert Fahrenheit to Celsius as needed.
+- **Concepts explained:** The display result and persisted weather cache can use different representations; unit conversion belongs at the boundary where building `SavedLocation`.
+- **TODO:** Implement the selected-unit forecast result and, on automatic list insertion, convert its temperature to `tempC` and attach `code` and `fetchedAt`.
+
+## 2026-12-12 — Exact-coordinate duplicate matching
+
+- **Did:** Finalized what counts as the same location when replacing an existing saved search.
+- **Options considered:** Treat coordinates as matching only when latitude and longitude are exactly equal, or allow a small geographic tolerance; considered exact API result identity versus minor coordinate variation.
+- **Decision & justification:** Require exact equality for both coordinates, in addition to the API city name.
+- **Concepts explained:** Duplicate detection will compare the API-returned name and both coordinates; the latest matching result is prepended after filtering the previous entry.
+- **TODO:** Define reducer state/action types and implement add behavior with this matching rule.
+
+## 2026-12-13 — Keep saved-list reducer state in App
+
+- **Did:** Chose which component owns the saved-locations `useReducer` state.
+- **Options considered:** Call `useReducer` in `App`, or in a dedicated saved-locations container; considered where the search result and list actions need to meet.
+- **Decision & justification:** `App`; justification not stated.
+- **Concepts explained:** The component calling `useReducer` owns the state and dispatch; the reducer itself can live in a separate module.
+- **TODO:** Define the reducer's initial state and first action before wiring dispatch to successful search.
