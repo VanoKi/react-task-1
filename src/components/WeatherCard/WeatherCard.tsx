@@ -1,9 +1,10 @@
-import type {SavedLocation} from '../../types/types.ts';
+import type { SavedLocation } from '../../types/types.ts';
 
 type Props = {
   data: SavedLocation | null;
+  removeCard: (data: SavedLocation) => void
 };
-export const WeatherCard = ({data}: Props) => {
+export const WeatherCard = ({ data, removeCard }: Props) => {
   return (
     <div>
       {data && (
@@ -14,6 +15,9 @@ export const WeatherCard = ({data}: Props) => {
           </p>
           <p>Latitude: {data.latitude}</p>
           <p>Longitude: {data.longitude}</p>
+          <button onClick={() => removeCard(data)}>
+            X
+          </button>
         </div>
       )}
     </div>

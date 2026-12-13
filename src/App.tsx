@@ -1,10 +1,10 @@
-import {useEffect, useReducer, useState} from 'react';
-import type {SavedLocation, searchCity} from './types/types';
-import {SearchBar} from './components/SearchBar';
-import {findCity} from './api/geocoding.ts';
-import {findWeather} from './api/weather.ts';
-import {SavedLocations} from "./components/SavedLocations/SavedLocations.tsx";
-import {SavedLocationsReducers} from "./reducers/SavedLocationsReducers.ts";
+import { useEffect, useReducer, useState } from 'react';
+import type { SavedLocation, searchCity } from './types/types';
+import { SearchBar } from './components/SearchBar';
+import { findCity } from './api/geocoding.ts';
+import { findWeather } from './api/weather.ts';
+import { SavedLocations } from './components/SavedLocations/SavedLocations.tsx';
+import { SavedLocationsReducers } from './reducers/SavedLocationsReducers.ts';
 
 /**
  * Placeholder starting point.
@@ -22,8 +22,11 @@ export function App() {
   const [value, setValue] = useState<searchCity | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
-  // const [data, setData] = useState<dataType | null>(null);
   const [savedLocations, dispatch] = useReducer(SavedLocationsReducers, []);
+
+  const removeCard = (data:SavedLocation) => {
+    dispatch({ type: 'REMOVE_SAVED_LOCATION', payload: data });
+  };
 
   useEffect(() => {
     if (!value) return;
@@ -45,8 +48,8 @@ export function App() {
         const result = await runSearch();
         if (ignore || !result) return;
         console.log('Weather data fetched:', result);
-        const newItem:SavedLocation = {
-          id: Date.now().toString(),
+        const newItem: SavedLocation = {
+          id: crypto.randomUUID(),
           name: result.name,
           latitude: result.latitude,
           longitude: result.longitude,
@@ -54,9 +57,9 @@ export function App() {
           weather: {
             tempC: result.temperature,
             code: result.weather_code,
-            fetchedAt: Date.now()
+            fetchedAt: Date.now(),
           },
-          status: 'success'
+          status: 'success',
         };
         dispatch({ type: 'ADD_SAVED_LOCATION', payload: newItem });
       } catch (caught) {
@@ -88,7 +91,7 @@ export function App() {
         {loading && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
       </div>
-      <SavedLocations savedLocations={savedLocations} />
+      <SavedLocations savedLocations={savedLocations} removeCard={removeCard} />
     </main>
   );
 }

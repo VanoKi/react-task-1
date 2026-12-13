@@ -1,6 +1,9 @@
-import type {SavedLocation} from "../types/types.ts";
+import type { SavedLocation } from '../types/types.ts';
 
-export const SavedLocationsReducers = (items: SavedLocation[], action: { type: string; payload: SavedLocation }) => {
+export const SavedLocationsReducers = (
+  items: SavedLocation[],
+  action: { type: string; payload: SavedLocation},
+) => {
   switch (action.type) {
     case 'ADD_SAVED_LOCATION':
       return [action.payload, ...items];

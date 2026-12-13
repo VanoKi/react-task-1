@@ -460,3 +460,11 @@
 - **Decision & justification:** `App`; justification not stated.
 - **Concepts explained:** The component calling `useReducer` owns the state and dispatch; the reducer itself can live in a separate module.
 - **TODO:** Define the reducer's initial state and first action before wiring dispatch to successful search.
+
+## 2026-12-13 — Prioritize saved-location removal and refetch
+
+- **Did:** Set the next implementation order for saved-location behavior.
+- **Options considered:** Finish Celsius conversion, duplicate replacement, removal, refetch, and persistence in the earlier planned order, or prioritize removal/refetch first and return to the other work afterward; considered the student's immediate learning focus.
+- **Decision & justification:** Work on remove and per-location refetch now; revisit Celsius conversion, duplicate comparison, and localStorage afterward.
+- **Concepts explained:** Removal dispatches a reducer action from a list item; refetch needs per-item lifecycle status and an effect as required by `docs/TASK.md` → Features 4 and 6.
+- **TODO:** Implement removal first, then per-item refetch; afterward return to deferred conversion, duplicate matching, and `useLocalStorage`.

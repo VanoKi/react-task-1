@@ -32,20 +32,20 @@ export type dataType = {
 };
 
 export type SavedLocation = {
-  id: string
-  name: string
-  latitude: number
-  longitude: number
-  units: Units
-  weather: weather
-  status: Status
-  error?: string
-}
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather: weather;
+  status: Status;
+  error?: string;
+};
 
 export type weather = {
-  tempC: number
-  code: number
-  fetchedAt: number
-}
+  tempC: number;
+  code: number;
+  fetchedAt: number;
+};
 
-export type Status = 'idle' | 'loading' | 'success' | 'error'
+export type Status = 'idle' | 'loading' | 'success' | 'error';
