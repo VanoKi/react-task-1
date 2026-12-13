@@ -492,3 +492,20 @@
 - **Decision & justification:** Keep `useReducer` because the student has already built the collection around it and wants to use that work.
 - **Concepts explained:** A custom hook can call React hooks internally and return the same state/dispatch pair to its component.
 - **TODO:** Define the hook's arguments and return value, then move reducer initialization and localStorage synchronization into it.
+
+## 2026-12-13 — Connect localStorage reducer hook
+
+- **Did:** Added `useLocalStorage` to initialize reducer state from localStorage, persist updates, and replaced the direct `useReducer` call in `App` with the hook.
+- **Options considered:** Keep reducer state in `App` and split persistence logic, or wrap the existing reducer in the custom hook; followed the student's recorded choice to preserve `useReducer`.
+- **Decision & justification:** Keep `useReducer` because the student had already built the collection around it and wanted to use that work.
+- **Concepts explained:** The hook reads a stored JSON value through the `useReducer` initializer and writes state changes in an effect.
+- **TODO:** Manually verify that saved locations remain after reloading the app; add hook tests later.
+
+## 2026-12-13 — Clear search error after finding a city
+
+- **Did:** Chose when to clear the global search error after a previous city lookup failed.
+- **Options considered:** Clear when a new search starts, or clear only after geocoding confirms a valid city; considered whether the old error should remain visible until a successful lookup.
+- **Decision & justification:** Clear the error after the city is found, as the student specified.
+- **Concepts explained:** React state keeps the previous error until code explicitly updates it; a valid search must clear that state.
+- **TODO:** Add `setError(null)` after the not-found early return in the search effect, then verify invalid search followed by valid search.
+- **Skills used:** /debug-coach

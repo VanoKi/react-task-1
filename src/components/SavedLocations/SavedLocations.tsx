@@ -6,11 +6,20 @@ type SavedLocationsProps = {
   removeCard: (data: SavedLocation) => void;
   refetchCity: (data: SavedLocation) => void;
 };
-export const SavedLocations = ({ savedLocations, removeCard, refetchCity }: SavedLocationsProps) => {
+export const SavedLocations = ({
+  savedLocations,
+  removeCard,
+  refetchCity,
+}: SavedLocationsProps) => {
   return (
     <div>
       {savedLocations.map((location) => (
-        <WeatherCard data={location} key={location.id} removeCard={removeCard} refetchLocation={refetchCity} />
+        <WeatherCard
+          data={location}
+          key={location.id}
+          removeCard={removeCard}
+          refetchLocation={refetchCity}
+        />
       ))}
     </div>
   );
