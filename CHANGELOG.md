@@ -468,3 +468,27 @@
 - **Decision & justification:** Work on remove and per-location refetch now; revisit Celsius conversion, duplicate comparison, and localStorage afterward.
 - **Concepts explained:** Removal dispatches a reducer action from a list item; refetch needs per-item lifecycle status and an effect as required by `docs/TASK.md` → Features 4 and 6.
 - **TODO:** Implement removal first, then per-item refetch; afterward return to deferred conversion, duplicate matching, and `useLocalStorage`.
+
+## 2026-12-13 — Place refetch action on each weather card
+
+- **Did:** Chose to put an individual weather refresh button on each saved location card.
+- **Options considered:** Individual refresh per card or one shared list refresh; checked `docs/TASK.md` → Feature 4, which requires refetching each item individually.
+- **Decision & justification:** Put refresh on every city card, because each city's weather should be refreshed separately.
+- **Concepts explained:** The card action will need to identify which saved location should be refetched.
+- **TODO:** Decide how a card click identifies a location and triggers its fetch lifecycle through `useEffect`.
+
+## 2026-12-13 — Use one weather-fetch flow
+
+- **Did:** Chose one effect-driven flow for fetching weather for both newly searched and previously saved locations.
+- **Options considered:** Keep the new-city weather request separate from saved-city refetch, or have one effect process locations marked `loading`; considered whether both kinds of requests can share the same per-location lifecycle. Reading: `docs/TASK.md` → Features 3, 4, and 6; `docs/hooks.md` → `useEffect`.
+- **Decision & justification:** Use one shared flow; the student proposed that the effect process all locations with `loading` status and that new locations enter the list with that status.
+- **Concepts explained:** A state change can signal an effect to start a request; the result then updates the matching list item.
+- **TODO:** Adjust the new-city search path to create a loading location, then have the effect fetch and update that location.
+
+## 2026-12-13 — Persist reducer state through a custom hook
+
+- **Did:** Chose to keep the saved-locations collection on `useReducer` while adding localStorage persistence through a custom hook.
+- **Options considered:** Use a simple `useLocalStorage` hook backed by `useState`, or let the custom hook wrap the existing reducer and persist its state; considered preserving the reducer work already completed and the hook's reuse boundary. Reading: `docs/hooks.md` → Custom Hooks and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Keep `useReducer` because the student has already built the collection around it and wants to use that work.
+- **Concepts explained:** A custom hook can call React hooks internally and return the same state/dispatch pair to its component.
+- **TODO:** Define the hook's arguments and return value, then move reducer initialization and localStorage synchronization into it.

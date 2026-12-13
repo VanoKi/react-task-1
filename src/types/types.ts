@@ -37,7 +37,7 @@ export type SavedLocation = {
   latitude: number;
   longitude: number;
   units: Units;
-  weather: weather;
+  weather?: weather;
   status: Status;
   error?: string;
 };
@@ -49,3 +49,8 @@ export type weather = {
 };
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
+
+export type UpdatePayload = {
+  id: string;
+  weather: weather;
+}

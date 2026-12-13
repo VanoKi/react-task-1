@@ -8,10 +8,10 @@ export async function findCity(city: string) {
     const data: GeocoderResponse = await response.json();
     const location = data.results[0];
     if (!location) {
-      return;
+      return null;
     }
     return { latitude: location.latitude, longitude: location.longitude, name: location.name };
   } catch {
-    return;
+    return null;
   }
 }

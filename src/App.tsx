@@ -1,10 +1,11 @@
-import { useEffect, useReducer, useState } from 'react';
-import type { SavedLocation, searchCity } from './types/types';
-import { SearchBar } from './components/SearchBar';
-import { findCity } from './api/geocoding.ts';
-import { findWeather } from './api/weather.ts';
-import { SavedLocations } from './components/SavedLocations/SavedLocations.tsx';
-import { SavedLocationsReducers } from './reducers/SavedLocationsReducers.ts';
+import {useEffect, useState} from 'react';
+import type {SavedLocation, searchCity} from './types/types';
+import {SearchBar} from './components/SearchBar';
+import {findCity} from './api/geocoding.ts';
+import {findWeather} from './api/weather.ts';
+import {SavedLocations} from './components/SavedLocations/SavedLocations.tsx';
+import {SavedLocationsReducers} from './reducers/SavedLocationsReducers.ts';
+import {useLocalStorage} from "./hooks/useLocalStorage.ts";
 
 /**
  * Placeholder starting point.
@@ -20,13 +21,17 @@ export function App() {
     setValue(value);
   };
   const [value, setValue] = useState<searchCity | null>(null);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, ] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
-  const [savedLocations, dispatch] = useReducer(SavedLocationsReducers, []);
+  const [savedLocations, dispatch] = useLocalStorage('savedLocations', SavedLocationsReducers, []);
 
-  const removeCard = (data:SavedLocation) => {
-    dispatch({ type: 'REMOVE_SAVED_LOCATION', payload: data });
+  const removeCard = (data: SavedLocation) => {
+    dispatch({type: 'REMOVE_SAVED_LOCATION', payload: data});
   };
+
+  const refetchCity = (data: SavedLocation) => {
+    dispatch({type: 'REFETCH_LOCATION', payload: data});
+  }
 
   useEffect(() => {
     if (!value) return;
@@ -35,63 +40,66 @@ export function App() {
 
     async function runSearch() {
       const location = await findCity(search.city);
+      if (ignore) return;
       if (!location) {
         setError(new Error('City not found'));
         return;
       }
-      return await findWeather({ location, units: search.units });
+      const response: SavedLocation = {
+        id: crypto.randomUUID(),
+        name: location.name,
+        latitude: location.latitude,
+        longitude: location.longitude,
+        units: search.units,
+        status: 'loading',
+      };
+      dispatch({type: 'ADD_SAVED_LOCATION', payload: response});
     }
-    async function loadWeather() {
-      setLoading(true);
-      setError(null);
-      try {
-        const result = await runSearch();
-        if (ignore || !result) return;
-        console.log('Weather data fetched:', result);
-        const newItem: SavedLocation = {
-          id: crypto.randomUUID(),
-          name: result.name,
-          latitude: result.latitude,
-          longitude: result.longitude,
-          units: result.units,
-          weather: {
-            tempC: result.temperature,
-            code: result.weather_code,
-            fetchedAt: Date.now(),
-          },
-          status: 'success',
-        };
-        dispatch({ type: 'ADD_SAVED_LOCATION', payload: newItem });
-      } catch (caught) {
-        if (caught instanceof Error) {
-          setError(caught);
-        } else {
-          setError(new Error('Your city does not exist'));
-        }
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadWeather();
+
+    runSearch()
+
     return () => {
       ignore = true;
     };
   }, [value]);
 
-  return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-      <SearchBar onSearch={onSearch} />
-      <div>
-        {loading && <span>Loading...</span>}
-        {error && <span>Error: {error.message}</span>}
-      </div>
-      <SavedLocations savedLocations={savedLocations} removeCard={removeCard} />
-    </main>
-  );
-}
+  useEffect(() => {
+    async function loadWeather() {
+      const loadingLocations = savedLocations.filter(
+        (location) => location.status === 'loading',
+      );
+
+      const results = await Promise.all(
+        loadingLocations.map(async (location: SavedLocation) => {
+          const forecast = await findWeather({ location, units: location.units });
+          return {
+            id: location.id,
+            weather: {
+              tempC: forecast.temperature,
+              code: forecast.weather_code,
+              fetchedAt: Date.now(),
+            },
+          };
+        }),
+      );
+
+      results.forEach((result) => {
+        dispatch({ type: 'UPDATE_LOCATION', payload: result });
+      });
+    }
+
+    loadWeather();
+  }, [savedLocations]);
+
+    return (
+      <main>
+        <h1>Weather Dashboard — start here</h1>
+        <SearchBar onSearch={onSearch}/>
+        <div>
+          {loading && <span>Loading...</span>}
+          {error && <span>Error: {error.message}</span>}
+        </div>
+        <SavedLocations savedLocations={savedLocations} removeCard={removeCard} refetchCity={refetchCity}/>
+      </main>
+    );
+  }
