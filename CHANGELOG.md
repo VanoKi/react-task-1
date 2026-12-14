@@ -767,3 +767,19 @@
 - **Decision & justification:** Chose the explicit status result because it corresponds to the assignment requirement.
 - **Concepts explained:** A missing search result and a failed network request are different outcomes and should lead to different human-readable messages.
 - **TODO:** Student defines and implements the result type in `findCity`, then handles each outcome in `useCitySearch`.
+
+## 2026-12-14 — Type the weather API response
+
+- **Did:** Chose to type the parsed weather response with the existing `WeatherResponse` type.
+- **Options considered:** Apply the existing TypeScript response type, or also validate the JSON shape at runtime; considered using the already defined API type versus adding runtime validation. Reading: `docs/TASK.md` → Feature 3: Fetch, loading & error.
+- **Decision & justification:** Chose option 1 because the project already has a ready type.
+- **Concepts explained:** A TypeScript annotation checks field usage during compilation; it does not validate JSON at runtime.
+- **TODO:** Apply `WeatherResponse` to `response.json()` in `findWeather`; separately check non-success HTTP responses.
+
+## 2026-12-14 — Type and check weather responses
+
+- **Did:** Applied the existing `WeatherResponse` type to parsed weather JSON and added a `response.ok` check that throws for unsuccessful HTTP responses.
+- **Options considered:** Follow the previously selected TypeScript typing approach; detect unsuccessful HTTP responses before parsing the body.
+- **Decision & justification:** As previously selected, use the existing response type because it is already defined.
+- **Concepts explained:** `fetch` rejects on network failures but generally resolves for HTTP error statuses; `response.ok` must be checked explicitly.
+- **TODO:** Continue with the next review finding: inspect the `WeatherCard` callback prop contract.
