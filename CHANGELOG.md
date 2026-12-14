@@ -927,3 +927,75 @@
 - **Decision & justification:** Started with temperature display as selected.
 - **Concepts explained:** Asserted the composed visible temperature text, including its unit.
 - **TODO:** Test the imperial temperature display and Fahrenheit unit.
+
+## 2026-12-15 — Choose GitHub Pages deployment
+
+- **Did:** Chose GitHub Pages for deployment.
+- **Options considered:** GitHub Pages, Netlify, or Vercel; considered the existing GitHub repository and the deployment workflow needed.
+- **Decision & justification:** Choose GitHub Pages because it is connected to the repository.
+- **Concepts explained:** This is a project site at `/<repository>/`, so Vite's `base` must match the repository path; GitHub Actions will build and publish `dist`.
+- **TODO:** Set Vite base to `/react-task-1/`, then configure a GitHub Pages Actions workflow and Pages source.
+
+## 2026-12-15 — Configure Vite base path for Pages
+
+- **Did:** Set `base: '/react-task-1/'` in Vite config for the repository project-site path.
+- **Options considered:** Root path for a user site/custom domain or repository subpath for a project site; the origin repository is `VanoKi/react-task-1`.
+- **Decision & justification:** Use the repository subpath because this deployment is tied to the `react-task-1` repository.
+- **Concepts explained:** Vite prefixes built asset URLs with `base`; GitHub project pages are served beneath the repository name.
+- **TODO:** Configure the deploy workflow and GitHub Pages source; choose which branch push should trigger deployment.
+
+## 2026-12-15 — Set Pages deployment trigger branch
+
+- **Did:** Chose automatic deployment on every push to `functional-components_VanoKi`.
+- **Options considered:** Trigger deployments from pushes to the active feature branch or to the course branch; considered which branch should publish the current work.
+- **Decision & justification:** Choose the current branch so its pushed updates are published automatically.
+- **Concepts explained:** A Pages workflow can filter push events by branch; GitHub Pages must use Actions as its publishing source for this workflow.
+- **TODO:** Set the repository Pages source to GitHub Actions; then add the deploy workflow.
+
+## 2026-12-15 — Select GitHub Actions as Pages source
+
+- **Did:** Set the repository's GitHub Pages publishing source to GitHub Actions.
+- **Options considered:** Publish from a branch/folder or use a custom GitHub Actions workflow; the selected workflow will build Vite and upload `dist`.
+- **Decision & justification:** Use GitHub Actions so it can build the Vite app before publishing it.
+- **Concepts explained:** Pages needs an Actions workflow as the source for this build-and-deploy flow.
+- **TODO:** Create `.github/workflows/deploy.yml` and add a workflow that builds and publishes the app on pushes to the selected branch.
+
+## 2026-12-15 — Create deployment workflow file
+
+- **Did:** Created `.github/workflows/deploy.yml` for the Pages deployment workflow.
+- **Options considered:** Add the workflow structure in small pieces, beginning with its trigger and allowing manual runs.
+- **Decision & justification:** Student created the workflow file as the next deployment step.
+- **Concepts explained:** GitHub Actions workflow files are YAML files under `.github/workflows`.
+- **TODO:** Add workflow name, push trigger for `functional-components_VanoKi`, and `workflow_dispatch`; then add permissions and build/deploy jobs.
+
+## 2026-12-15 — Grant Pages workflow permissions
+
+- **Did:** Added workflow permissions to read repository contents and publish through GitHub Pages.
+- **Options considered:** Follow the permissions required by the GitHub Pages deployment actions.
+- **Decision & justification:** Apply the Pages workflow permissions so Actions can build and publish the site.
+- **Concepts explained:** `pages: write` and `id-token: write` authorize the Pages deployment actions; `contents: read` permits checkout.
+- **TODO:** Define workflow jobs for dependency installation, Vite build, artifact upload, and Pages deployment.
+
+## 2026-12-15 — Add Pages build job
+
+- **Did:** Added a build job using the repository's existing pnpm and Node setup, then ran `pnpm build`.
+- **Options considered:** Reuse the established CI setup for dependency installation and Vite production build.
+- **Decision & justification:** Reuse `.github/workflows/ci.yml` setup to keep deployment aligned with the project's package manager and Node version.
+- **Concepts explained:** The build output is placed in `dist`; Pages actions need that directory uploaded as an artifact before deploying it.
+- **TODO:** Configure Pages and upload `dist`, then add a deployment job that publishes the artifact.
+
+## 2026-12-15 — Upload Pages artifact
+
+- **Did:** Added Pages setup and uploaded the Vite `dist` directory as an Actions artifact after the build.
+- **Options considered:** Follow the Vite GitHub Pages workflow pattern: configure Pages, upload the build output, then deploy it in a dependent job.
+- **Decision & justification:** Use the existing build job to create and upload the artifact for the deploy job.
+- **Concepts explained:** `upload-pages-artifact` transfers the static build output between workflow jobs; `dist` is the Vite build directory.
+- **TODO:** Add a separate deployment job that waits for `build` and publishes the artifact.
+
+## 2026-12-15 — Complete Pages workflow structure
+
+- **Did:** Added a separate `deploy` job that waits for `build` and publishes the uploaded Pages artifact; verified its YAML placement by inspection.
+- **Options considered:** Build and publish in separate dependent jobs, as in the Vite Pages workflow pattern.
+- **Decision & justification:** Keep build and deployment separate so publishing happens only after a successful artifact build.
+- **Concepts explained:** `needs: build` orders the jobs, and the deployment action consumes the artifact uploaded by the build job.
+- **TODO:** Commit the Pages workflow and Vite base configuration, push the current branch, then inspect the Actions run and resulting Pages URL.
