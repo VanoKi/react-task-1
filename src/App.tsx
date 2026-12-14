@@ -50,7 +50,13 @@ export function App() {
         {loading && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
         <ErrorBoundary onRetry={onRetry} key={preview?.id}>
-          <WeatherCard data={preview} isPreview={true} onAdd={AddPreview} />
+          <WeatherCard
+            data={preview}
+            isPreview={true}
+            onAdd={AddPreview}
+            removeCard={() => {}}
+            refetchLocation={() => {}}
+          />
         </ErrorBoundary>
       </div>
       <SavedLocations

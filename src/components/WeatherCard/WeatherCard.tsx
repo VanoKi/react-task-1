@@ -5,8 +5,8 @@ import { useState } from 'react';
 
 type Props = {
   data: SavedLocation | null;
-  removeCard?: (data: SavedLocation) => void;
-  refetchLocation?: (data: SavedLocation) => void;
+  removeCard: (data: SavedLocation) => void;
+  refetchLocation: (data: SavedLocation) => void;
   isPreview: boolean;
   onAdd?: (data: SavedLocation) => void;
 };
@@ -22,8 +22,6 @@ export const WeatherCard = ({ data, removeCard, refetchLocation, isPreview, onAd
         <div>
           {data.status === 'loading' && <span>Loading...</span>}
           {data.status === 'error' && <span>Error: {data.error}</span>}
-          {/*<p>Latitude: {data.latitude}</p>*/}
-          {/*<p>Longitude: {data.longitude}</p>*/}
           <p>
             City: <span className={'weather-card__text'}>{data.name}</span>
           </p>

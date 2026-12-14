@@ -783,3 +783,59 @@
 - **Decision & justification:** As previously selected, use the existing response type because it is already defined.
 - **Concepts explained:** `fetch` rejects on network failures but generally resolves for HTTP error statuses; `response.ok` must be checked explicitly.
 - **TODO:** Continue with the next review finding: inspect the `WeatherCard` callback prop contract.
+
+## 2026-12-14 — Defer WeatherCard callback contract
+
+- **Did:** Deferred choosing between optional callbacks, placeholder callbacks, and mode-specific props for preview versus saved cards.
+- **Options considered:** Keep callbacks optional, pass placeholders to preview, or model preview/saved cards with distinct prop types; criteria include prop clarity and avoiding irrelevant handlers.
+- **Decision & justification:** Deferred by student — revisit after continuing through the review findings.
+- **Concepts explained:** Required props make TypeScript require callbacks at every usage site, including preview cards.
+- **TODO:** Revisit the `WeatherCard` callback contract after the next review findings.
+
+## 2026-12-14 — Review current test coverage
+
+- **Did:** Compared the existing test files and coverage configuration with Feature 8.
+- **Options considered:** Continue from the already selected test sequence: reducer, user-visible components, then `useLocalStorage`; keep the starter heading smoke test as setup verification only.
+- **Decision & justification:** Follow the previously selected sequence, beginning with reducer behavior tests.
+- **Concepts explained:** The current single heading smoke test checks setup/rendering only; it does not cover reducer actions, component behavior, or the custom hook. The configured line threshold is 80%, while the task minimum for lines is 50%.
+- **TODO:** Student writes the first reducer behavior test for `ADD_SAVED_LOCATION`; review it before proceeding.
+
+## 2026-12-14 — Close WeatherCard prop discussion
+
+- **Did:** Recorded that the student clarified the WeatherCard prop question is already resolved and should not be revisited.
+- **Options considered:** None; this was a correction to the review notes.
+- **Decision & justification:** Resolved by student — do not return to the card prop question.
+- **Concepts explained:** None.
+- **TODO:** None for this item.
+
+## 2026-12-14 — Correct remaining work summary
+
+- **Did:** Corrected the remaining-work list to include the planned source-file decomposition/refactor, which was omitted in the previous summary.
+- **Options considered:** None; this was a correction to the session summary.
+- **Decision & justification:** Student clarified that file decomposition is still outstanding.
+- **Concepts explained:** None.
+- **TODO:** Finish tests, continue file decomposition, then run final project checks; deployment remains a task requirement for later.
+
+## 2026-12-14 — Test reducer add behavior
+
+- **Did:** Added reducer tests for adding a location to an empty list and prepending one to a non-empty list; both now pass.
+- **Options considered:** Exercise the next reducer behavior in the previously selected sequence.
+- **Decision & justification:** Continue the existing reducer-first test plan.
+- **Concepts explained:** New locations are prepended, so the expected list order is `[newLocation, ...existingLocations]`.
+- **TODO:** Add a test for removing one location while preserving the others.
+
+## 2026-12-14 — Test reducer removal behavior
+
+- **Did:** Added and passed a reducer test that removes one location by ID while leaving another in the list.
+- **Options considered:** Continue the existing reducer-first test plan with another action.
+- **Decision & justification:** Continue the selected sequence through reducer actions.
+- **Concepts explained:** Removal is checked by comparing the resulting collection after targeting one item's ID.
+- **TODO:** Test that refetch changes the targeted location's status to `loading`.
+
+## 2026-12-15 — Test reducer weather error behavior
+
+- **Did:** Added and passed a reducer test for `WEATHER_ERROR` setting the selected location's error status and message.
+- **Options considered:** Complete the selected reducer-action test sequence before moving on to components and `useLocalStorage`.
+- **Decision & justification:** Continue the existing test plan in sequence.
+- **Concepts explained:** The error action updates only the matching location; other list entries remain unchanged.
+- **TODO:** Run the TypeScript build to validate test fixture types, then proceed to user-visible component tests.
