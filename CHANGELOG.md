@@ -839,3 +839,43 @@
 - **Decision & justification:** Continue the existing test plan in sequence.
 - **Concepts explained:** The error action updates only the matching location; other list entries remain unchanged.
 - **TODO:** Run the TypeScript build to validate test fixture types, then proceed to user-visible component tests.
+
+## 2026-12-15 — Start SearchBar component tests
+
+- **Did:** Chose `SearchBar` as the first component test target, focusing on entering a city and submitting the form.
+- **Options considered:** Start with SearchBar input/submission, WeatherCard display/actions, or ErrorBoundary fallback/retry; considered which user-visible scenario to cover first. Reading: `docs/README.md` → Testing links; `docs/TASK.md` → Feature 2.
+- **Decision & justification:** Choose the city-entry scenario because the student wants to test entering a city.
+- **Concepts explained:** Test the user interaction and the value passed to `onSearch`, rather than the component's internal state.
+- **TODO:** Write a SearchBar test that types a city, submits, and checks the callback value.
+
+## 2026-12-15 — Test SearchBar city submission
+
+- **Did:** Added and passed a SearchBar test that types a city, submits, and checks `onSearch` receives the city with default metric units.
+- **Options considered:** Continue testing SearchBar user-visible behaviors one at a time.
+- **Decision & justification:** Continue the selected city-input test focus.
+- **Concepts explained:** Callback assertions verify the component's observable output after a user interaction.
+- **TODO:** Test that surrounding whitespace is trimmed before the submitted city is passed to `onSearch`.
+
+## 2026-12-15 — Test SearchBar whitespace trimming
+
+- **Did:** Added and passed a SearchBar test that submits a city with surrounding whitespace and verifies the callback receives the trimmed value.
+- **Options considered:** Continue checking user-visible SearchBar submission behavior.
+- **Decision & justification:** Continue the selected city-input test focus.
+- **Concepts explained:** Assert the normalized submitted value through the callback rather than inspecting internal state.
+- **TODO:** Add a SearchBar test for selecting imperial units and submitting the city with that selection.
+
+## 2026-12-15 — Test SearchBar units selection
+
+- **Did:** Added and passed a SearchBar test that selects imperial units, submits a city, and verifies the callback receives `units: 'imperial'`.
+- **Options considered:** Continue checking user-visible SearchBar behavior after city entry and trimming.
+- **Decision & justification:** Continue the selected SearchBar input/submission test focus.
+- **Concepts explained:** Simulate the checkbox interaction before submitting and assert the resulting callback payload.
+- **TODO:** Test that the input is cleared after a successful submission.
+
+## 2026-12-15 — Test SearchBar clears submitted city
+
+- **Did:** Added and passed a SearchBar test that verifies the city input clears after submission.
+- **Options considered:** Continue checking user-visible SearchBar submission behavior.
+- **Decision & justification:** Continue the selected SearchBar input/submission test focus.
+- **Concepts explained:** Assert the resulting input value after the form interaction.
+- **TODO:** Test the empty-input behavior (Search disabled while no city is entered).
