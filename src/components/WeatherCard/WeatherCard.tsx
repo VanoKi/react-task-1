@@ -1,5 +1,5 @@
 import type { SavedLocation } from '../../types/types.ts';
-import {weatherCode} from "../../api/weatherCode.ts";
+import { weatherCode } from '../../api/weatherCode.ts';
 
 type Props = {
   data: SavedLocation | null;
