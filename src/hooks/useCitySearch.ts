@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
 import { findCity } from '../api/geocoding.ts';
 import type { SavedLocation, searchCity } from '../types/types.ts';
-import type { Action } from '../reducers/SavedLocationsReducers.ts';
 
 type UseCitySearchProps = {
   value: searchCity | null;
   setError: (error: Error | null) => void;
-  dispatch: (action: Action) => void;
+  setPreview: (location: SavedLocation | null) => void;
 };
-export function useCitySearch({ value, setError, dispatch }: UseCitySearchProps) {
+export function useCitySearch({ value, setError, setPreview }: UseCitySearchProps) {
   useEffect(() => {
     if (!value) return;
     const search = value;
@@ -31,7 +30,7 @@ export function useCitySearch({ value, setError, dispatch }: UseCitySearchProps)
         status: 'loading',
         country: location.country,
       };
-      dispatch({ type: 'ADD_SAVED_LOCATION', payload: response });
+      setPreview(response);
     }
 
     runSearch();
@@ -39,5 +38,5 @@ export function useCitySearch({ value, setError, dispatch }: UseCitySearchProps)
     return () => {
       ignore = true;
     };
-  }, [value, setError, dispatch]);
+  }, [value, setError, setPreview]);
 }

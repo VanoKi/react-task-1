@@ -7,6 +7,7 @@ import { useLocalStorage } from './hooks/useLocalStorage.ts';
 import { useCitySearch } from './hooks/useCitySearch.ts';
 import { useWeatherLoader } from './hooks/useWeatherLoader.ts';
 import './styles/App.css';
+import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
 
 export function App() {
   const onSearch = (value: searchCity) => {
@@ -16,6 +17,7 @@ export function App() {
   const [loading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
   const [savedLocations, dispatch] = useLocalStorage('savedLocations', SavedLocationsReducers, []);
+  const [preview, setPreview] = useState<SavedLocation | null>(null);
 
   const removeCard = (data: SavedLocation) => {
     dispatch({ type: 'REMOVE_SAVED_LOCATION', payload: data });
@@ -25,7 +27,12 @@ export function App() {
     dispatch({ type: 'REFETCH_LOCATION', payload: data });
   };
 
-  useCitySearch({ value, setError, dispatch });
+  const AddPreview = (data: SavedLocation) => {
+    dispatch({ type: 'ADD_SAVED_LOCATION', payload: data });
+    setPreview(null);
+  };
+
+  useCitySearch({ value, setError, setPreview });
 
   useWeatherLoader({ savedLocations, dispatch });
 
@@ -36,6 +43,7 @@ export function App() {
       <div>
         {loading && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
+        <WeatherCard data={preview} isPreview={true} onAdd={AddPreview} />
       </div>
       <SavedLocations
         savedLocations={savedLocations}

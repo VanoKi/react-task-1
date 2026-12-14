@@ -662,3 +662,59 @@
 - **Decision & justification:** The student confirmed the observed behavior matches the intended result.
 - **Concepts explained:** The console error is expected for this deliberate test because `componentDidCatch` logs caught errors, as required by the task.
 - **TODO:** Begin the testing strategy decision, then add tests for the reducer, hook, and user-visible component behavior with mocked network calls.
+
+## 2026-12-14 — Mock API functions with Vitest
+
+- **Did:** Chose Vitest `vi.mock` for replacing API functions in tests.
+- **Options considered:** Mock imported API functions directly with Vitest or intercept HTTP requests with MSW; considered whether tests should focus on component reactions to request results or exercise the HTTP boundary.
+- **Decision & justification:** Use `vi.mock` to test how components react to request results.
+- **Concepts explained:** Direct function mocks isolate UI behavior from the network and avoid real external calls.
+- **TODO:** Choose the first test target and behavior; then build tests incrementally, covering reducer, hook, and component behavior to reach the specified coverage.
+
+## 2026-12-14 — Test reducer, components, then persistence hook
+
+- **Did:** Chose to cover the required test areas sequentially: reducer, user-visible components, then `useLocalStorage`.
+- **Options considered:** Choose one test area to start with from the reducer, components, or persistence hook; the student chose to do all in sequence.
+- **Decision & justification:** All are required, so proceed through them one at a time.
+- **Concepts explained:** Tests should assert observable results for representative behavior in each required layer.
+- **TODO:** Start with a reducer test for `ADD_SAVED_LOCATION`, then cover other actions and move to components and the hook.
+
+## 2026-12-14 — Show search result before saving it
+
+- **Did:** Corrected the workflow requirement: search should fetch and display a current result first; the user decides whether to add it to saved locations.
+- **Options considered:** Automatically add each successful search to saved locations, or show it as a temporary result with an explicit save action; checked Feature 3 and Feature 4 in `docs/TASK.md`.
+- **Decision & justification:** Show the result first and save only after the user chooses, so searching does not automatically add every city to the list.
+- **Concepts explained:** Search-result state and persisted saved-location state represent different stages of the user flow.
+- **TODO:** Represent the temporary result separately from saved locations and make the reused card show the appropriate action; then refactor the fetch flow before continuing tests.
+
+## 2026-12-14 — Reuse WeatherCard for the search preview
+
+- **Did:** Chose to reuse `WeatherCard` for both the temporary search result and saved locations.
+- **Options considered:** Reuse `WeatherCard` with mode-specific actions or create a separate preview component.
+- **Decision & justification:** Chose reuse; justification still owed because the student selected an option without stating why.
+- **Concepts explained:** A shared component can render the same weather presentation while receiving different actions for preview and saved states.
+- **TODO:** Decide how the card distinguishes preview from saved mode, then make the search result flow separate from persisted locations.
+
+## 2026-12-14 — Mark preview mode explicitly on WeatherCard
+
+- **Did:** Chose an explicit boolean prop to tell `WeatherCard` whether it represents a temporary search result.
+- **Options considered:** Pass an explicit preview-mode prop or infer the mode from which callbacks are present.
+- **Decision & justification:** Use an explicit prop because the mode should be stated clearly.
+- **Concepts explained:** Explicit props make a component's rendering mode visible at the call site.
+- **TODO:** Add the prop to `WeatherCard` and conditionally show the preview save action versus saved-card actions.
+
+## 2026-12-14 — Fetch search-result weather inside city-search effect
+
+- **Did:** Chose the flow where the city-search effect finds a city, requests its weather, and updates a temporary preview; the saved-locations weather hook remains responsible for saved cities.
+- **Options considered:** Extend `useWeatherLoader` to process preview and saved locations, or let `useCitySearch` continue the new-city flow through geocoding and forecast before exposing the preview.
+- **Decision & justification:** Choose the second flow because it makes two requests and yields the city's weather, as stated by the student. Clarified that both approaches require geocoding and forecast requests; they differ in which hook orchestrates them.
+- **Concepts explained:** Search-result state is separate from persisted saved-location state; `useEffect` can sequence geocoding followed by forecast retrieval.
+- **TODO:** Change `useCitySearch` to publish a temporary preview instead of dispatching `ADD_SAVED_LOCATION`, then fetch forecast and update the preview before wiring the Add action.
+
+## 2026-12-14 — Load preview weather through useWeatherLoader
+
+- **Did:** Changed the chosen architecture: `useCitySearch` will place a temporary loading location in preview state; `useWeatherLoader` will fetch weather for both preview and saved loading locations.
+- **Options considered:** Have `useWeatherLoader` handle preview plus saved locations, or have `useCitySearch` handle the new city's forecast while `useWeatherLoader` handles saved locations.
+- **Decision & justification:** Choose the first option because it was the only one the student understood.
+- **Concepts explained:** Both flows require geocoding and forecast requests; they differ in which hook owns the forecast request for the temporary preview.
+- **TODO:** Replace the add-to-list dispatch in `useCitySearch` with a callback that sets the temporary preview, then render the preview and extend `useWeatherLoader` to update it.

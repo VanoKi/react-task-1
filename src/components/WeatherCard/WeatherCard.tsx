@@ -5,10 +5,12 @@ import { useState } from 'react';
 
 type Props = {
   data: SavedLocation | null;
-  removeCard: (data: SavedLocation) => void;
-  refetchLocation: (data: SavedLocation) => void;
+  removeCard?: (data: SavedLocation) => void;
+  refetchLocation?: (data: SavedLocation) => void;
+  isPreview: boolean;
+  onAdd?: (data: SavedLocation) => void;
 };
-export const WeatherCard = ({ data, removeCard, refetchLocation }: Props) => {
+export const WeatherCard = ({ data, removeCard, refetchLocation, isPreview, onAdd }: Props) => {
   const [testError, setTestError] = useState(false);
 
   if (testError) {
@@ -45,9 +47,16 @@ export const WeatherCard = ({ data, removeCard, refetchLocation }: Props) => {
               {data.weather ? weatherCode(data.weather.code) : ''}
             </span>
           </p>
-          <button onClick={() => removeCard(data)}>X</button>
-          <button onClick={() => refetchLocation(data)}>O</button>
           <button onClick={() => setTestError(true)}>Test Error</button>
+          {!isPreview && (
+            <>
+              <button onClick={() => (removeCard ? removeCard(data) : undefined)}>X</button>
+              <button onClick={() => (refetchLocation ? refetchLocation(data) : undefined)}>
+                O
+              </button>
+            </>
+          )}
+          {isPreview && <button onClick={() => onAdd && onAdd(data)}>Add to list</button>}
         </div>
       )}
     </div>

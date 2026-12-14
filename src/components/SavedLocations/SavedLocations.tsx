@@ -17,7 +17,12 @@ export const SavedLocations = ({
     <div className={'saved-locations'}>
       {savedLocations.map((location) => (
         <ErrorBoundary key={location.id} onRetry={() => refetchCity(location)}>
-          <WeatherCard data={location} removeCard={removeCard} refetchLocation={refetchCity} />
+          <WeatherCard
+            data={location}
+            removeCard={removeCard}
+            refetchLocation={refetchCity}
+            isPreview={false}
+          />
         </ErrorBoundary>
       ))}
     </div>
