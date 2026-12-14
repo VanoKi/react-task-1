@@ -879,3 +879,51 @@
 - **Decision & justification:** Continue the selected SearchBar input/submission test focus.
 - **Concepts explained:** Assert the resulting input value after the form interaction.
 - **TODO:** Test the empty-input behavior (Search disabled while no city is entered).
+
+## 2026-12-15 — Test SearchBar empty submission state
+
+- **Did:** Added and passed a SearchBar test that verifies the Search button is disabled when the input is empty.
+- **Options considered:** Continue the component test sequence with WeatherCard behavior or ErrorBoundary fallback/retry.
+- **Decision & justification:** SearchBar input and submission cases are covered; next component target is pending the student's choice.
+- **Concepts explained:** `toBeDisabled` asserts the user-visible availability state of the submit button.
+- **TODO:** Choose the next component test target: WeatherCard or ErrorBoundary.
+
+## 2026-12-15 — Test ErrorBoundary fallback and retry
+
+- **Did:** Chose to cover both ErrorBoundary behaviors: showing fallback after a child render error and invoking retry from the fallback button.
+- **Options considered:** Test only fallback rendering, only retry callback, or both; considered the two user-visible responsibilities of the boundary. Reading: `docs/TASK.md` → Feature 7; `docs/README.md` → Testing links.
+- **Decision & justification:** Test both behaviors; the student asked for examples of both.
+- **Concepts explained:** Error Boundary catches render errors and renders a fallback; the retry control calls its recovery callback.
+- **TODO:** Write the fallback and retry tests, then run them and inspect any console output.
+
+## 2026-12-15 — Test ErrorBoundary fallback
+
+- **Did:** Added an ErrorBoundary test with a child that throws during render and verified the fallback button appears. `pnpm build` and all 13 tests pass.
+- **Options considered:** Cover fallback rendering and retry callback as separate observable behaviors.
+- **Decision & justification:** Cover both behaviors, as selected.
+- **Concepts explained:** A render-time child exception is caught by the boundary; the fallback is observable through its accessible button.
+- **TODO:** Add and run a test that clicking the fallback invokes `onRetry`.
+
+## 2026-12-15 — Test ErrorBoundary retry callback
+
+- **Did:** Added and passed a test verifying that clicking the ErrorBoundary fallback invokes `onRetry`.
+- **Options considered:** Cover fallback display and retry as separate observable behaviors.
+- **Decision & justification:** Cover both behaviors, as selected.
+- **Concepts explained:** The test asserts the recovery callback in response to a user click.
+- **TODO:** Continue component tests with `WeatherCard`; choose its first behavior to cover.
+
+## 2026-12-15 — Test WeatherCard temperature display
+
+- **Did:** Chose temperature display as the first WeatherCard behavior to test.
+- **Options considered:** Test temperature/weather display, loading state, or an action button; considered which visible card behavior to cover first.
+- **Decision & justification:** Start with temperature because the student asked to test that display.
+- **Concepts explained:** Render representative `SavedLocation` props and assert the user-visible temperature value and unit.
+- **TODO:** Write and run the WeatherCard temperature test.
+
+## 2026-12-15 — Test WeatherCard Celsius display
+
+- **Did:** Added and passed a WeatherCard test verifying that metric data displays the temperature with `°C`.
+- **Options considered:** Continue checking another displayed temperature unit or a different card state/action.
+- **Decision & justification:** Started with temperature display as selected.
+- **Concepts explained:** Asserted the composed visible temperature text, including its unit.
+- **TODO:** Test the imperial temperature display and Fahrenheit unit.
