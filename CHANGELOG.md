@@ -542,3 +542,35 @@
 - **Decision & justification:** Use two hooks because each should perform one action: find a city or fetch its weather.
 - **Concepts explained:** Custom hooks can encapsulate effect logic while exposing needed state and callbacks to a component.
 - **TODO:** Decide the interface of the city-search hook, then extract that effect in a small step.
+
+## 2026-12-14 — Center page content in a 1000px container
+
+- **Did:** Chose a centered page content container with a maximum width of 1000px.
+- **Options considered:** Choose a maximum container width based on keeping content readable on wide screens.
+- **Decision & justification:** Use 1000px so the content does not stretch too wide on large screens.
+- **Concepts explained:** A maximum-width centered container constrains page content while allowing responsive width on smaller screens.
+- **TODO:** Add the base layout CSS and check it at desktop and narrow viewport widths.
+
+## 2026-12-14 — Convert weather codes for display
+
+- **Did:** Chose to keep the numeric weather code from the API and convert it to a human-readable description for display.
+- **Options considered:** Store a description instead of the code, or retain the code and map it when displaying; considered preserving the API value for later use.
+- **Decision & justification:** Keep and receive the code as now, then transform it for display.
+- **Concepts explained:** Open-Meteo returns WMO numeric weather codes; the app can map those codes to descriptions.
+- **TODO:** Decide where the code-to-description mapping should live and what to show for an unrecognized code.
+
+## 2026-12-14 — Put weather-code mapping in a utility module
+
+- **Did:** Chose a separate utility module that accepts a weather code and returns its display description.
+- **Options considered:** Keep mapping in `WeatherCard` or place it in a separate utility module; considered whether conversion is presentation-specific or reusable.
+- **Decision & justification:** Use a separate utility module and pass the code to it.
+- **Concepts explained:** A small mapping utility can isolate translation from numeric API codes to readable labels.
+- **TODO:** Choose the fallback description for codes missing from the mapping, then implement the utility and use it in the card.
+
+## 2026-12-14 — Use blank fallback for unknown weather codes
+
+- **Did:** Chose an empty string as the display value when a weather code has no matching description.
+- **Options considered:** Show a generic label, show the numeric code, or show an empty string for unknown codes.
+- **Decision & justification:** Use an empty string, as the student selected.
+- **Concepts explained:** A mapping function should define behavior for codes not found in its lookup table.
+- **TODO:** Implement the mapping utility and call it from `WeatherCard`.
