@@ -56,3 +56,8 @@ export type UpdatePayload = {
   id: string;
   weather: weather;
 };
+
+export type FindCityResult =
+  | { status: 'found'; location: GeocoderResult }
+  | { status: 'not-found' }
+  | { status: 'error'; error: Error };

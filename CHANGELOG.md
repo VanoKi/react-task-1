@@ -718,3 +718,52 @@
 - **Decision & justification:** Choose the first option because it was the only one the student understood.
 - **Concepts explained:** Both flows require geocoding and forecast requests; they differ in which hook owns the forecast request for the temporary preview.
 - **TODO:** Replace the add-to-list dispatch in `useCitySearch` with a callback that sets the temporary preview, then render the preview and extend `useWeatherLoader` to update it.
+
+## 2026-12-14 — Fetch weather for an unsaved search preview
+
+- **Did:** Changed city search to store a temporary preview, rendered it with the shared `WeatherCard`, added it to saved locations only on user action, and added a preview-specific weather effect in `useWeatherLoader` with success/error and stale-response handling. Preview Error Boundary retry resets its state and returns preview to `loading`.
+- **Options considered:** Follow the selected flow where `useCitySearch` creates the preview and `useWeatherLoader` handles forecast loading for both preview and saved locations.
+- **Decision & justification:** As logged above, chose this flow because it was the only variant the student understood.
+- **Concepts explained:** The preview is ephemeral state separate from persisted `savedLocations`; `setPreview` updates it, while saved-item results use reducer dispatch. Retry updates preview status to `loading`, which causes the effect to fetch again.
+- **TODO:** Manually verify preview success/error, add-to-list, and retry after the preview test error; then resume the test suite work.
+
+## 2026-12-14 — Review current implementation before tests
+
+- **Did:** Reviewed the current source, build, and lint output. Build passes; Oxlint reports three max-lines warnings in `App`, `useWeatherLoader`, and `WeatherCard`.
+- **Options considered:** Prioritize remaining functional risks and requirement gaps before writing the tests already planned.
+- **Decision & justification:** Not applicable; this was a code review checkpoint.
+- **Concepts explained:** Updating reducer state from inside each in-flight request can rerun an effect that depends on the entire collection and start duplicate requests for still-loading items.
+- **TODO:** Address the duplicate saved-weather request risk; fix misleading city-not-found handling for geocoding network errors; replace the starter smoke test with the planned reducer/component/hook behavior tests and reach the stated coverage; review optional card callbacks and remaining styling polish.
+- **Skills used:** /review
+
+## 2026-12-14 — Address review findings sequentially
+
+- **Did:** Chose to work through the review findings one at a time in the reported order, beginning with preventing duplicate weather requests.
+- **Options considered:** Choose one review finding to address now or proceed through the full list in sequence.
+- **Decision & justification:** Address all findings in plan order, as the student requested.
+- **Concepts explained:** Each finding will be handled as a small change, reviewed before moving to the next.
+- **TODO:** Select an approach for avoiding duplicate saved-weather requests, then implement and verify that behavior.
+
+## 2026-12-14 — Collect saved-weather outcomes before dispatch
+
+- **Did:** Chose to collect outcomes for the current batch of saved-city requests and dispatch only after the batch settles.
+- **Options considered:** Batch outcomes before dispatching or track in-flight request IDs separately; considered immediate per-card updates versus simpler request coordination. Reading: `docs/hooks.md` → `useEffect`; `docs/TASK.md` → Feature 6.
+- **Decision & justification:** Choose batch outcomes because it is simpler for the student.
+- **Concepts explained:** Dispatches inside individual pending requests can change the effect dependency before sibling requests finish; collecting outcomes postpones state changes until the group completes.
+- **TODO:** Update the saved-location effect to return success/error actions from each request, then dispatch the collected actions after `Promise.all` and one stale-response check.
+
+## 2026-12-14 — Dispatch saved-weather outcomes after batch settles
+
+- **Did:** Changed the saved-weather effect so each request returns an `Action`, `Promise.all` collects the batch, and dispatch occurs only after the stale-effect check. Annotated the map callback as returning `Promise<Action>`.
+- **Options considered:** Follow the selected batch-results approach while preserving success/error reducer actions for each city.
+- **Decision & justification:** As previously selected, batch outcomes are simpler for the student.
+- **Concepts explained:** Returning actions from the request callbacks does not update React state immediately; dispatching after all requests settle prevents state changes from restarting the effect while sibling requests remain pending.
+- **TODO:** Verify with multiple saved cities loading under throttled network and confirm one forecast request per city; continue to the next review finding afterward.
+
+## 2026-12-14 — Distinguish city search outcomes
+
+- **Did:** Chose an explicit result status from `findCity` to distinguish a missing city from a request failure.
+- **Options considered:** Return a distinct not-found result and throw request failures, or return an explicit status for found, not found, and request error. Reading: `docs/TASK.md` → Feature 3: Fetch, loading & error.
+- **Decision & justification:** Chose the explicit status result because it corresponds to the assignment requirement.
+- **Concepts explained:** A missing search result and a failed network request are different outcomes and should lead to different human-readable messages.
+- **TODO:** Student defines and implements the result type in `findCity`, then handles each outcome in `useCitySearch`.

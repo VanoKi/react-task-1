@@ -8,6 +8,7 @@ import { useCitySearch } from './hooks/useCitySearch.ts';
 import { useWeatherLoader } from './hooks/useWeatherLoader.ts';
 import './styles/App.css';
 import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
+import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary.tsx';
 
 export function App() {
   const onSearch = (value: searchCity) => {
@@ -32,9 +33,14 @@ export function App() {
     setPreview(null);
   };
 
+  const onRetry = () => {
+    if (!preview) return;
+    setPreview({ ...preview, status: 'loading', error: undefined });
+  };
+
   useCitySearch({ value, setError, setPreview });
 
-  useWeatherLoader({ savedLocations, dispatch });
+  useWeatherLoader({ savedLocations, dispatch, preview, setPreview });
 
   return (
     <main>
@@ -43,7 +49,9 @@ export function App() {
       <div>
         {loading && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
-        <WeatherCard data={preview} isPreview={true} onAdd={AddPreview} />
+        <ErrorBoundary onRetry={onRetry} key={preview?.id}>
+          <WeatherCard data={preview} isPreview={true} onAdd={AddPreview} />
+        </ErrorBoundary>
       </div>
       <SavedLocations
         savedLocations={savedLocations}

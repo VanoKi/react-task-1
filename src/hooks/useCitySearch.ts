@@ -14,13 +14,22 @@ export function useCitySearch({ value, setError, setPreview }: UseCitySearchProp
     let ignore = false;
 
     async function runSearch() {
-      const location = await findCity(search.city);
+      const result = await findCity(search.city);
       if (ignore) return;
-      if (!location) {
+
+      if (result.status === 'error') {
+        setError(result.error);
+        return;
+      }
+
+      if (result.status !== 'found' || !result.location) {
         setError(new Error('City not found'));
         return;
       }
+
+      const location = result.location;
       setError(null);
+
       const response: SavedLocation = {
         id: crypto.randomUUID(),
         name: location.name,
