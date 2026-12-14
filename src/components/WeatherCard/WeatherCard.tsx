@@ -16,8 +16,12 @@ export const WeatherCard = ({ data, removeCard, refetchLocation }: Props) => {
           {data.status === 'error' && <span>Error: {data.error}</span>}
           {/*<p>Latitude: {data.latitude}</p>*/}
           {/*<p>Longitude: {data.longitude}</p>*/}
-          <p>City: <span className={'weather-card__text'}>{data.name}</span></p>
-          <p>Country: <span className={'weather-card__text'}>{data.country}</span></p>
+          <p>
+            City: <span className={'weather-card__text'}>{data.name}</span>
+          </p>
+          <p>
+            Country: <span className={'weather-card__text'}>{data.country}</span>
+          </p>
           <p>
             {data.weather && (
               <span>
@@ -29,7 +33,12 @@ export const WeatherCard = ({ data, removeCard, refetchLocation }: Props) => {
               </span>
             )}
           </p>
-          <p>Weather: <span className={'weather-card__text'}>{data.weather ? weatherCode(data.weather.code) : ''}</span></p>
+          <p>
+            Weather:{' '}
+            <span className={'weather-card__text'}>
+              {data.weather ? weatherCode(data.weather.code) : ''}
+            </span>
+          </p>
           <button onClick={() => removeCard(data)}>X</button>
           <button onClick={() => refetchLocation(data)}>O</button>
         </div>

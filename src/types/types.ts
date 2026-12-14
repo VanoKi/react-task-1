@@ -41,7 +41,7 @@ export type SavedLocation = {
   weather?: weather;
   status: Status;
   error?: string;
-  country?: string
+  country?: string;
 };
 
 export type weather = {
