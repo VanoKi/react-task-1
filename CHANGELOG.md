@@ -574,3 +574,51 @@
 - **Decision & justification:** Use an empty string, as the student selected.
 - **Concepts explained:** A mapping function should define behavior for codes not found in its lookup table.
 - **TODO:** Implement the mapping utility and call it from `WeatherCard`.
+
+## 2026-12-14 — Keep CSS files in one styles directory
+
+- **Did:** Chose to store styles in one shared directory rather than alongside each component.
+- **Options considered:** Keep CSS next to components or collect CSS in one styles directory; considered whether a centralized file layout is easier for the student to navigate.
+- **Decision & justification:** Keep styles in one place because styles scattered across project folders seem less maintainable to the student.
+- **Concepts explained:** CSS organization can be component-local or centralized; either can work, and the choice should fit the project's scale and navigation preferences.
+- **TODO:** Create a styles directory and add the App layout stylesheet there.
+
+## 2026-12-14 — Show saved city cards in a scrollable horizontal strip
+
+- **Did:** Chose a horizontally scrollable strip for browsing saved city cards.
+- **Options considered:** Show cards in a grid/list, a one-at-a-time carousel with controls, or a horizontally scrollable strip.
+- **Decision & justification:** Use a scrollable strip, as the student selected.
+- **Concepts explained:** A scrollable strip can display multiple saved cards while allowing horizontal navigation.
+- **TODO:** Decide card width/gap and whether scrolling should be touch/trackpad only or include visible controls; then add layout styles.
+
+## 2026-12-14 — Set city card width near 300px
+
+- **Did:** Chose a fixed card width of approximately 300px for the horizontal strip.
+- **Options considered:** Fixed card width or width responsive to viewport; considered how many cards should fit and consistent card sizing.
+- **Decision & justification:** Use fixed width, around 300px, as selected by the student.
+- **Concepts explained:** In a horizontal flex row, fixed-width items can be kept from shrinking so the container scrolls.
+- **TODO:** Add width and non-shrinking behavior to cards, with a gap between them; check the strip at narrow and wide viewport sizes.
+
+## 2026-12-14 — Use a gray background for weather cards
+
+- **Did:** Chose a gray card background inspired by Codewars.
+- **Options considered:** Choose a card background color that contrasts with the page while keeping text readable.
+- **Decision & justification:** Gray, like Codewars, as the student selected.
+- **Concepts explained:** Card background color can visually separate each saved location from the page.
+- **TODO:** Choose the corner radius and title emphasis, then add card styles.
+
+## 2026-12-14 — Use 8px card corner radius
+
+- **Did:** Chose an 8px border radius for weather cards as the initial styling.
+- **Options considered:** A subtle 8px radius or a more prominent 16px radius.
+- **Decision & justification:** Start with 8px, as the student selected.
+- **Concepts explained:** `border-radius` controls how rounded an element's corners appear.
+- **TODO:** Decide how to emphasize the city name; then style the card background, radius, and title.
+
+## 2026-12-14 — Emphasize city name in weather card
+
+- **Did:** Chose to make the city name both larger and bolder than surrounding card text.
+- **Options considered:** Increase font size and weight, or change only the weight.
+- **Decision & justification:** Make it larger and bolder, as the student selected.
+- **Concepts explained:** Semantic heading markup can carry the visual emphasis for a card title.
+- **TODO:** Add a semantic heading for the city name if needed, then style the gray background, 8px radius, spacing, and emphasized title.

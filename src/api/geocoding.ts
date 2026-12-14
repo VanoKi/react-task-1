@@ -10,7 +10,7 @@ export async function findCity(city: string) {
     if (!location) {
       return null;
     }
-    return { latitude: location.latitude, longitude: location.longitude, name: location.name };
+    return { latitude: location.latitude, longitude: location.longitude, name: location.name, country: location.country };
   } catch {
     return null;
   }

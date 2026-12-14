@@ -1,5 +1,6 @@
 import type { SavedLocation } from '../../types/types.ts';
 import { WeatherCard } from '../WeatherCard/WeatherCard.tsx';
+import '../../styles/SavedLocatioins.css';
 
 type SavedLocationsProps = {
   savedLocations: SavedLocation[];
@@ -12,7 +13,7 @@ export const SavedLocations = ({
   refetchCity,
 }: SavedLocationsProps) => {
   return (
-    <div>
+    <div className={'saved-locations'}>
       {savedLocations.map((location) => (
         <WeatherCard
           data={location}

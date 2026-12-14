@@ -13,6 +13,7 @@ export type GeocoderResult = {
   name: string;
   latitude: number;
   longitude: number;
+  country?: string;
 };
 
 export type WeatherResponse = {
@@ -40,6 +41,7 @@ export type SavedLocation = {
   weather?: weather;
   status: Status;
   error?: string;
+  country?: string
 };
 
 export type weather = {

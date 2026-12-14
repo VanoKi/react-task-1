@@ -6,6 +6,7 @@ import { SavedLocationsReducers } from './reducers/SavedLocationsReducers.ts';
 import { useLocalStorage } from './hooks/useLocalStorage.ts';
 import { useCitySearch } from './hooks/useCitySearch.ts';
 import { useWeatherLoader } from './hooks/useWeatherLoader.ts';
+import './styles/App.css';
 
 export function App() {
   const onSearch = (value: searchCity) => {

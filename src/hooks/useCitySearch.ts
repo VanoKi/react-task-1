@@ -29,6 +29,7 @@ export function useCitySearch({ value, setError, dispatch }: UseCitySearchProps)
         longitude: location.longitude,
         units: search.units,
         status: 'loading',
+        country: location.country
       };
       dispatch({ type: 'ADD_SAVED_LOCATION', payload: response });
     }
