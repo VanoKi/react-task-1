@@ -509,3 +509,36 @@
 - **Concepts explained:** React state keeps the previous error until code explicitly updates it; a valid search must clear that state.
 - **TODO:** Add `setError(null)` after the not-found early return in the search effect, then verify invalid search followed by valid search.
 - **Skills used:** /debug-coach
+
+## 2026-12-13 — Clear stale search error on successful lookup
+
+- **Did:** Cleared the prior search error after geocoding found a valid city; verified invalid search followed by valid search clears the message without a reload.
+- **Options considered:** Clear on search start or only after a valid city is found; the latter was chosen.
+- **Decision & justification:** Clear after the city is found, as the student specified.
+- **Concepts explained:** Error state persists across renders until explicitly changed; a successful lookup must clear it.
+- **TODO:** None for this issue.
+- **Skills used:** /debug-coach
+
+## 2026-12-13 — Defer duplicate replacement enhancement
+
+- **Did:** Lowered the priority of replacing duplicate saved cities because duplicate replacement is not required by the task specification.
+- **Options considered:** Implement the previously selected exact-location duplicate replacement now, or defer it and focus on required task features.
+- **Decision & justification:** Deferred by student — duplicate replacement is not required by the assignment, so it is lower priority.
+- **Concepts explained:** Optional enhancements can wait until required task features are complete.
+- **TODO:** Revisit duplicate replacement only after required task features are implemented.
+
+## 2026-12-13 — Ignore stale weather responses
+
+- **Did:** Chose to ignore stale weather responses rather than abort the network requests.
+- **Options considered:** Abort each request with `AbortController`, or let requests finish and ignore their results when stale; considered which cleanup behavior is easier for the student to understand with multiple saved locations. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`); `docs/TASK.md` → Feature 6.
+- **Decision & justification:** Choose ignoring stale responses because the student said this approach is easier to understand.
+- **Concepts explained:** Cleanup runs when effect dependencies change as well as on unmount; the weather effect depends on the collection it updates, so request results must be coordinated with that lifecycle.
+- **TODO:** Adjust weather-result handling so the effect can check staleness before dispatching outcomes and avoid duplicate requests.
+
+## 2026-12-14 — Split request effects into two hooks
+
+- **Did:** Chose to extract the city-search effect and weather-loading effect into separate custom hooks.
+- **Options considered:** Keep effects in `App`, combine them in one hook, or use one hook per effect; considered whether each hook should have one focused responsibility. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Use two hooks because each should perform one action: find a city or fetch its weather.
+- **Concepts explained:** Custom hooks can encapsulate effect logic while exposing needed state and callbacks to a component.
+- **TODO:** Decide the interface of the city-search hook, then extract that effect in a small step.

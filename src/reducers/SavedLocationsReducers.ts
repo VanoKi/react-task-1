@@ -20,28 +20,45 @@ export const SavedLocationsReducers = (items: SavedLocation[], action: Action) =
             }
           : item,
       );
+    case 'WEATHER_ERROR':
+      return items.map((item) =>
+        item.id === action.payload.id
+          ? {
+              ...item,
+              status: 'error' as const,
+              error: action.payload.error,
+            }
+          : item,
+      );
     default:
       return items;
   }
 };
 
-type AddAction = {
+export type AddAction = {
   type: 'ADD_SAVED_LOCATION';
   payload: SavedLocation;
 };
 
-type UpdateAction = {
+export type UpdateAction = {
   type: 'UPDATE_LOCATION';
   payload: UpdatePayload;
 };
 
-type RemoveAction = {
+export type RemoveAction = {
   type: 'REMOVE_SAVED_LOCATION';
   payload: SavedLocation;
 };
 
-type RefetchAction = {
+export type RefetchAction = {
   type: 'REFETCH_LOCATION';
   payload: SavedLocation;
 };
-type Action = AddAction | UpdateAction | RemoveAction | RefetchAction;
+export type WeatherErrorAction = {
+  type: 'WEATHER_ERROR';
+  payload: {
+    id: string;
+    error: string;
+  };
+};
+export type Action = AddAction | UpdateAction | RemoveAction | RefetchAction | WeatherErrorAction;
