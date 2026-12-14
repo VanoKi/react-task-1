@@ -1,7 +1,7 @@
 import type { SavedLocation } from '../../types/types.ts';
 import { weatherCode } from '../../api/weatherCode.ts';
 import '../../styles/WeatherCard.css';
-import {useState} from "react";
+import { useState } from 'react';
 
 type Props = {
   data: SavedLocation | null;
@@ -47,9 +47,7 @@ export const WeatherCard = ({ data, removeCard, refetchLocation }: Props) => {
           </p>
           <button onClick={() => removeCard(data)}>X</button>
           <button onClick={() => refetchLocation(data)}>O</button>
-          <button onClick={() => setTestError(true)}>
-            Test Error
-          </button>
+          <button onClick={() => setTestError(true)}>Test Error</button>
         </div>
       )}
     </div>

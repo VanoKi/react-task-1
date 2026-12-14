@@ -1,21 +1,21 @@
-import {Component, type ReactNode} from 'react';
+import { Component, type ReactNode } from 'react';
 
 type Props = {
   children: ReactNode;
-  onRetry: () => void
-}
+  onRetry: () => void;
+};
 
 type State = {
-  hasError: boolean
-}
+  hasError: boolean;
+};
 
 export class ErrorBoundary extends Component<Props, State> {
   state: State = {
-    hasError: false
-  }
+    hasError: false,
+  };
 
   static getDerivedStateFromError(): State {
-    return {hasError: true};
+    return { hasError: true };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <button
           onClick={() => {
-            this.setState({hasError: false});
+            this.setState({ hasError: false });
             this.props.onRetry();
           }}
         >
