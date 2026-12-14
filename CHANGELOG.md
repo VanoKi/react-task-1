@@ -622,3 +622,43 @@
 - **Decision & justification:** Make it larger and bolder, as the student selected.
 - **Concepts explained:** Semantic heading markup can carry the visual emphasis for a card title.
 - **TODO:** Add a semantic heading for the city name if needed, then style the gray background, 8px radius, spacing, and emphasized title.
+
+## 2026-12-14 — Scope Error Boundary to each weather card
+
+- **Did:** Chose to place an Error Boundary around each individual weather card.
+- **Options considered:** Place one boundary around the whole application, around the saved-locations list, or around each card; considered how much working UI should remain visible after a render error.
+- **Decision & justification:** Show the error only in place of the card that failed, because other cards may still be displaying correctly.
+- **Concepts explained:** An Error Boundary replaces only its descendant subtree with fallback UI.
+- **TODO:** Decide the fallback message/recovery control and how the task's test-trigger button will exercise the boundary; then implement and verify.
+
+## 2026-12-14 — Add retry control to card fallback
+
+- **Did:** Chose for the card Error Boundary fallback to show an error message and a retry button.
+- **Options considered:** Show only a message or include a recovery control in the fallback.
+- **Decision & justification:** Include a retry button, as the student selected.
+- **Concepts explained:** Error Boundary fallback is the alternate UI shown after a descendant render error; recovery typically resets the boundary state before rendering again.
+- **TODO:** Decide where the required test-trigger button belongs; implementation should reset the boundary and trigger the selected weather refetch so the fallback can clear and the card can recover.
+
+## 2026-12-14 — Make card fallback retry weather
+
+- **Did:** Chose for the fallback retry button to request the card's weather again.
+- **Options considered:** Reset the Error Boundary only, or retry the weather request; considered what the user expects from a retry control on a weather card.
+- **Decision & justification:** Retry the weather request, as the student selected.
+- **Concepts explained:** An Error Boundary remains in its fallback until reset; retrying weather alone does not clear the boundary's error state.
+- **TODO:** Decide where the required test-trigger button belongs; wire retry to both resetting the boundary and refetching the card.
+
+## 2026-12-14 — Put Error Boundary test trigger in each card
+
+- **Did:** Chose to place a test-trigger button inside each weather card.
+- **Options considered:** Put the demonstration button near the search area or inside each weather card.
+- **Decision & justification:** Put it inside each card, as the student selected.
+- **Concepts explained:** Error Boundaries catch errors thrown during descendant rendering, not directly inside event handlers; a test button needs to trigger a render-time error in a child.
+- **TODO:** Implement the class Error Boundary, per-card fallback with reset/refetch behavior, and a per-card test trigger; verify the error is logged.
+
+## 2026-12-14 — Verify per-card Error Boundary behavior
+
+- **Did:** Manually triggered the test error; the affected card was replaced by fallback, the other page content remained, and retry restored the card with a weather refetch.
+- **Options considered:** Verify the fallback and recovery in the browser against the selected per-card boundary design.
+- **Decision & justification:** The student confirmed the observed behavior matches the intended result.
+- **Concepts explained:** The console error is expected for this deliberate test because `componentDidCatch` logs caught errors, as required by the task.
+- **TODO:** Begin the testing strategy decision, then add tests for the reducer, hook, and user-visible component behavior with mocked network calls.

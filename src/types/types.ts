@@ -32,7 +32,7 @@ export type dataType = {
   longitude: number;
 };
 
-export type SavedLocation = {
+export interface SavedLocation  {
   id: string;
   name: string;
   latitude: number;
@@ -42,7 +42,7 @@ export type SavedLocation = {
   status: Status;
   error?: string;
   country?: string;
-};
+}
 
 export type weather = {
   tempC: number;

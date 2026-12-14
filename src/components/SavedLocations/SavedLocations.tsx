@@ -1,6 +1,7 @@
 import type { SavedLocation } from '../../types/types.ts';
 import { WeatherCard } from '../WeatherCard/WeatherCard.tsx';
 import '../../styles/SavedLocatioins.css';
+import {ErrorBoundary} from "../ErrorBoundary/ErrorBoundary.tsx";
 
 type SavedLocationsProps = {
   savedLocations: SavedLocation[];
@@ -15,12 +16,13 @@ export const SavedLocations = ({
   return (
     <div className={'saved-locations'}>
       {savedLocations.map((location) => (
-        <WeatherCard
-          data={location}
-          key={location.id}
-          removeCard={removeCard}
-          refetchLocation={refetchCity}
-        />
+        <ErrorBoundary key={location.id} onRetry={() => refetchCity(location)}>
+          <WeatherCard
+            data={location}
+            removeCard={removeCard}
+            refetchLocation={refetchCity}
+          />
+        </ErrorBoundary>
       ))}
     </div>
   );
