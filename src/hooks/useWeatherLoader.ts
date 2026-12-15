@@ -8,6 +8,7 @@ type UseWeatherLoaderProps = {
   dispatch: (action: Action) => void;
   preview: SavedLocation | null;
   setPreview: (location: SavedLocation | null) => void;
+  setLoading: (loading: boolean) => void;
 };
 
 export function useWeatherLoader({
@@ -15,6 +16,7 @@ export function useWeatherLoader({
   dispatch,
   preview,
   setPreview,
+  setLoading,
 }: UseWeatherLoaderProps) {
   useEffect(() => {
     let ignore = false;
@@ -87,6 +89,7 @@ export function useWeatherLoader({
             fetchedAt: Date.now(),
           },
         });
+        setLoading(false);
       } catch {
         if (ignore) return;
 
@@ -95,6 +98,7 @@ export function useWeatherLoader({
           status: 'error',
           error: 'Could not load weather',
         });
+        setLoading(false);
       }
     }
 
@@ -103,5 +107,5 @@ export function useWeatherLoader({
     return () => {
       ignore = true;
     };
-  }, [preview, setPreview]);
+  }, [preview, setPreview, setLoading]);
 }

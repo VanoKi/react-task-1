@@ -20,8 +20,9 @@ beforeEach(() => {
 it('does not search when value is null', () => {
   const setError = vi.fn();
   const setPreview = vi.fn();
+  const setLoading = vi.fn();
 
-  renderHook(() => useCitySearch({ value: null, setError, setPreview }));
+  renderHook(() => useCitySearch({ value: null, setError, setPreview, setLoading }));
 
   expect(findCity).not.toHaveBeenCalled();
   expect(setError).not.toHaveBeenCalled();
@@ -32,9 +33,15 @@ it('searches by city and creates a loading preview with the selected units', asy
   vi.mocked(findCity).mockResolvedValue({ status: 'found', location });
   const setError = vi.fn();
   const setPreview = vi.fn();
+  const setLoading = vi.fn();
 
   renderHook(() =>
-    useCitySearch({ value: { city: 'Minsk', units: 'imperial' }, setError, setPreview }),
+    useCitySearch({
+      value: { city: 'Minsk', units: 'imperial' },
+      setError,
+      setPreview,
+      setLoading,
+    }),
   );
 
   await waitFor(() => expect(setPreview).toHaveBeenCalledOnce());
@@ -52,9 +59,15 @@ it('sets an error when the city is not found', async () => {
   vi.mocked(findCity).mockResolvedValue({ status: 'not-found' });
   const setError = vi.fn();
   const setPreview = vi.fn();
+  const setLoading = vi.fn();
 
   renderHook(() =>
-    useCitySearch({ value: { city: 'Atlantis', units: 'metric' }, setError, setPreview }),
+    useCitySearch({
+      value: { city: 'Atlantis', units: 'metric' },
+      setError,
+      setPreview,
+      setLoading,
+    }),
   );
 
   await waitFor(() =>
@@ -68,9 +81,10 @@ it('passes through an error result from geocoding', async () => {
   vi.mocked(findCity).mockResolvedValue({ status: 'error', error: apiError });
   const setError = vi.fn();
   const setPreview = vi.fn();
+  const setLoading = vi.fn();
 
   renderHook(() =>
-    useCitySearch({ value: { city: 'Minsk', units: 'metric' }, setError, setPreview }),
+    useCitySearch({ value: { city: 'Minsk', units: 'metric' }, setError, setPreview, setLoading }),
   );
 
   await waitFor(() => expect(setError).toHaveBeenCalledWith(apiError));
@@ -91,9 +105,10 @@ it('ignores a pending search after its value changes', async () => {
   });
   const setError = vi.fn();
   const setPreview = vi.fn();
-
+  const setLoading = vi.fn();
   const { rerender } = renderHook(
-    ({ city }) => useCitySearch({ value: { city, units: 'metric' }, setError, setPreview }),
+    ({ city }) =>
+      useCitySearch({ value: { city, units: 'metric' }, setError, setPreview, setLoading }),
     { initialProps: { city: 'Minsk' } },
   );
 

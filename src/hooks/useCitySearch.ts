@@ -6,8 +6,9 @@ type UseCitySearchProps = {
   value: searchCity | null;
   setError: (error: Error | null) => void;
   setPreview: (location: SavedLocation | null) => void;
+  setLoading: (loading: boolean) => void;
 };
-export function useCitySearch({ value, setError, setPreview }: UseCitySearchProps) {
+export function useCitySearch({ value, setError, setPreview, setLoading }: UseCitySearchProps) {
   useEffect(() => {
     if (!value) return;
     const search = value;
@@ -19,11 +20,13 @@ export function useCitySearch({ value, setError, setPreview }: UseCitySearchProp
 
       if (result.status === 'error') {
         setError(result.error);
+        setLoading(false);
         return;
       }
 
       if (result.status !== 'found' || !result.location) {
         setError(new Error('City not found'));
+        setLoading(false);
         return;
       }
 
@@ -47,5 +50,5 @@ export function useCitySearch({ value, setError, setPreview }: UseCitySearchProp
     return () => {
       ignore = true;
     };
-  }, [value, setError, setPreview]);
+  }, [value, setError, setPreview, setLoading]);
 }

@@ -11,14 +11,16 @@ import { WeatherCard } from './components/WeatherCard/WeatherCard.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary/ErrorBoundary.tsx';
 
 export function App() {
-  const onSearch = (value: searchCity) => {
-    setValue(value);
-  };
   const [value, setValue] = useState<searchCity | null>(null);
-  const [loading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [savedLocations, dispatch] = useLocalStorage('savedLocations', SavedLocationsReducers, []);
   const [preview, setPreview] = useState<SavedLocation | null>(null);
+
+  const onSearch = (value: searchCity) => {
+    setValue(value);
+    setLoading(true);
+  };
 
   const removeCard = (data: SavedLocation) => {
     dispatch({ type: 'REMOVE_SAVED_LOCATION', payload: data });
@@ -38,16 +40,16 @@ export function App() {
     setPreview({ ...preview, status: 'loading', error: undefined });
   };
 
-  useCitySearch({ value, setError, setPreview });
+  useCitySearch({ value, setError, setPreview, setLoading });
 
-  useWeatherLoader({ savedLocations, dispatch, preview, setPreview });
+  useWeatherLoader({ savedLocations, dispatch, preview, setPreview, setLoading });
 
   return (
     <main>
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={onSearch} />
       <div>
-        {loading && <span>Loading...</span>}
+        {loading && preview?.status !== 'loading' && <span>Loading...</span>}
         {error && <span>Error: {error.message}</span>}
         <ErrorBoundary onRetry={onRetry} key={preview?.id}>
           <WeatherCard

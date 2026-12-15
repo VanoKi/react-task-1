@@ -1199,3 +1199,67 @@
 - **Decision & justification:** Completed the selected coverage step to meet the assignment coverage requirement and raise the overall percentage.
 - **Concepts explained:** The required thresholds are met: 80% statements and 50% branches, functions, and lines.
 - **TODO:** None for the coverage threshold; review remaining uncovered code only if pursuing extra coverage.
+
+## 2026-12-15 — Use one loading indicator for the full search
+
+- **Did:** Chose a single user-facing loading state spanning city lookup and weather loading.
+- **Options considered:** Show one indicator for the complete search or distinguish city lookup from weather loading; considered whether users need to see the stages separately. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and `useEffect`.
+- **Decision & justification:** Use one shared loading indicator because, in the student's words, “пользователю не нужно видеть разницу”.
+- **Concepts explained:** The user-facing loading state should cover the full asynchronous flow, including geocoding and weather lookup.
+- **TODO:** Decide how `App` and the existing request hooks coordinate the start and end of this shared loading state.
+
+## 2026-12-15 — Keep the shared loading flag in App
+
+- **Did:** Chose for `App` to own one loading boolean and pass callbacks to the request hooks.
+- **Options considered:** Keep one boolean in `App` and pass callbacks to both hooks, or have each hook expose its own request status for `App` to combine; considered ownership of request lifecycle and handling overlapping searches. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Chose the `App` boolean; justification still owed.
+- **Concepts explained:** A parent-owned flag can represent the complete user-facing search flow while the hooks perform their respective requests.
+- **TODO:** Student to give a one-line reason for keeping this shared state in `App`; then map the callbacks to request start and completion before editing.
+
+## 2026-12-15 — Justify loading-state ownership
+
+- **Did:** Recorded why the shared loading flag lives in `App`.
+- **Options considered:** Parent-owned shared boolean with callbacks, or hook-owned request statuses combined by `App`.
+- **Decision & justification:** Keep the flag in `App` because “так проще и понятнее”.
+- **Concepts explained:** `App` starts the overall search; `useCitySearch` and `useWeatherLoader` report when their asynchronous part fails or completes.
+- **TODO:** Wire loading start at form submission and clear it on geocoding failure or preview weather completion; ensure the UI does not show duplicate loading indicators.
+
+## 2026-12-15 — Switch the loading indicator to the preview card
+
+- **Did:** Chose the second display behavior: `App` shows its loading label until the preview has `status: 'loading'`, then the preview `WeatherCard` shows its own loading label.
+- **Options considered:** Keep only the App-level label throughout, or switch from the App label to the preview card label once weather loading begins; considered avoiding duplicate labels while keeping loading visible from geocoding through weather lookup. Reading: `docs/TASK.md` → Feature 3.
+- **Decision & justification:** Chose the second behavior; the reason for this display choice is still owed.
+- **Concepts explained:** `loading` in `App` covers the search; `preview.status` selects the card-level loading display after a city is found.
+- **TODO:** Later update `useWeatherLoader` tests to provide the new `setLoading` callback; continue with the other final-review fixes.
+
+## 2026-12-15 — Reuse the setLoading mock across loader tests
+
+- **Did:** Chose one shared `setLoading` mock for `UseWeatherLoader.test.ts`, reset before each test.
+- **Options considered:** Create a new callback mock in every test or reuse one file-level mock with its history reset between tests.
+- **Decision & justification:** Reuse one mock to avoid repeating the same setup in every test.
+- **Concepts explained:** `mockReset()` clears call history and mock implementation so tests remain isolated.
+- **TODO:** Finish the `beforeEach` structure and pass the shared mock to every `useWeatherLoader` call.
+
+## 2026-12-15 — Reuse one loading mock in weather-loader tests
+
+- **Did:** Fixed the test setup to reset one shared `setLoading` mock and passed it to all seven `useWeatherLoader` calls; removed the test-local shadowing mock. The focused run passes all 37 tests.
+- **Options considered:** Share the callback mock across the file with a reset hook, or create one inside each test.
+- **Decision & justification:** Reuse one mock to avoid repeating the same setup.
+- **Concepts explained:** A file-level mock is safe across tests when its call history is reset in `beforeEach`.
+- **TODO:** Add assertions for the preview effect's loading completion callback in success and error cases.
+
+## 2026-12-15 — Test loading reset after preview weather
+
+- **Did:** Added assertions that the shared loading callback receives `false` after both successful and failed preview-weather requests. The focused run passes all 37 tests.
+- **Options considered:** Verify the callback on each preview completion path (success and error), since either outcome ends the pending weather request.
+- **Decision & justification:** Assert both terminal outcomes so the shared indicator cannot remain active after a completed or failed preview request.
+- **Concepts explained:** The preview effect's `try` and `catch` paths both end the same loading lifecycle.
+- **TODO:** Verify that a stale preview response ignored by effect cleanup does not clear loading for a newer search.
+
+## 2026-12-15 — Complete the shared search loading flow
+
+- **Did:** Connected `App`'s loading flag across city geocoding and preview weather loading. Geocoding failures stop it; successful geocoding leaves it active until preview weather succeeds or fails. The App label yields to the preview card label while that card is loading. Updated loader tests to use a shared resettable mock and verify completion and stale-response behavior.
+- **Options considered:** One shared user-facing loading flow versus separate phase indicators; for display, keep the App label throughout or switch to the card label once preview weather loading starts.
+- **Decision & justification:** Use one shared flow because the user does not need to distinguish request phases; keep the state in `App` because that is simpler and clearer; switch to the preview card label to avoid duplicate indicators.
+- **Concepts explained:** The `ignore` guard must run before completion callbacks so stale requests cannot clear a newer search's loading state.
+- **TODO:** Revisit the remaining final-review items: check geocoding HTTP failures, add an accessible name to the city input, and review Oxlint warnings.

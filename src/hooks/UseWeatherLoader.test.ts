@@ -7,6 +7,13 @@ vi.mock('../api/weather.ts', () => ({
   findWeather: vi.fn(),
 }));
 
+const setLoading = vi.fn();
+
+beforeEach(() => {
+  vi.mocked(findWeather).mockReset();
+  setLoading.mockReset();
+});
+
 const location: SavedLocation = {
   id: 'minsk-1',
   name: 'Minsk',
@@ -16,10 +23,6 @@ const location: SavedLocation = {
   units: 'metric',
   status: 'loading',
 };
-
-beforeEach(() => {
-  vi.mocked(findWeather).mockReset();
-});
 
 it('does not request weather when no saved location is loading', () => {
   const dispatch = vi.fn();
@@ -31,6 +34,7 @@ it('does not request weather when no saved location is loading', () => {
       dispatch,
       preview: null,
       setPreview,
+      setLoading,
     }),
   );
 
@@ -50,7 +54,13 @@ it('dispatches updated weather for a loading saved location', async () => {
   const dispatch = vi.fn();
 
   renderHook(() =>
-    useWeatherLoader({ savedLocations: [location], dispatch, preview: null, setPreview: vi.fn() }),
+    useWeatherLoader({
+      savedLocations: [location],
+      dispatch,
+      preview: null,
+      setPreview: vi.fn(),
+      setLoading,
+    }),
   );
 
   await waitFor(() => expect(dispatch).toHaveBeenCalledOnce());
@@ -82,6 +92,7 @@ it('converts an imperial temperature to Celsius', async () => {
       dispatch,
       preview: null,
       setPreview: vi.fn(),
+      setLoading,
     }),
   );
 
@@ -100,7 +111,13 @@ it('dispatches a weather error when loading a saved location fails', async () =>
   const dispatch = vi.fn();
 
   renderHook(() =>
-    useWeatherLoader({ savedLocations: [location], dispatch, preview: null, setPreview: vi.fn() }),
+    useWeatherLoader({
+      savedLocations: [location],
+      dispatch,
+      preview: null,
+      setPreview: vi.fn(),
+      setLoading,
+    }),
   );
 
   await waitFor(() =>
@@ -124,7 +141,7 @@ it('loads preview weather and marks the preview successful', async () => {
   const setPreview = vi.fn();
 
   renderHook(() =>
-    useWeatherLoader({ savedLocations: [], dispatch: vi.fn(), preview, setPreview }),
+    useWeatherLoader({ savedLocations: [], dispatch: vi.fn(), preview, setPreview, setLoading }),
   );
 
   await waitFor(() => expect(setPreview).toHaveBeenCalledOnce());
@@ -133,15 +150,15 @@ it('loads preview weather and marks the preview successful', async () => {
     status: 'success',
     weather: { tempC: 21, code: 2, fetchedAt: expect.any(Number) },
   });
+  expect(setLoading).toHaveBeenCalledWith(false);
 });
 
 it('marks a preview as errored when its weather request fails', async () => {
   const preview = { ...location, id: 'preview-1' };
   vi.mocked(findWeather).mockRejectedValue(new Error('network error'));
   const setPreview = vi.fn();
-
   renderHook(() =>
-    useWeatherLoader({ savedLocations: [], dispatch: vi.fn(), preview, setPreview }),
+    useWeatherLoader({ savedLocations: [], dispatch: vi.fn(), preview, setPreview, setLoading }),
   );
 
   await waitFor(() =>
@@ -151,7 +168,9 @@ it('marks a preview as errored when its weather request fails', async () => {
       error: 'Could not load weather',
     }),
   );
+  expect(setLoading).toHaveBeenCalledWith(false);
 });
+
 
 it('ignores a preview response after the preview changes', async () => {
   const preview = { ...location, id: 'preview-1' };
@@ -178,6 +197,7 @@ it('ignores a preview response after the preview changes', async () => {
         dispatch: vi.fn(),
         preview: currentPreview,
         setPreview,
+        setLoading,
       }),
     { initialProps: { currentPreview: preview } },
   );
@@ -195,4 +215,5 @@ it('ignores a preview response after the preview changes', async () => {
   });
 
   expect(setPreview).not.toHaveBeenCalled();
+  expect(setLoading).not.toHaveBeenCalled();
 });
