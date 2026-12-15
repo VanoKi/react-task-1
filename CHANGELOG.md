@@ -999,3 +999,27 @@
 - **Decision & justification:** Keep build and deployment separate so publishing happens only after a successful artifact build.
 - **Concepts explained:** `needs: build` orders the jobs, and the deployment action consumes the artifact uploaded by the build job.
 - **TODO:** Commit the Pages workflow and Vite base configuration, push the current branch, then inspect the Actions run and resulting Pages URL.
+
+## 2026-12-15 — Inspect first Pages deployment run
+
+- **Did:** Checked GitHub Actions after push. The Pages build job passed, but deployment was blocked because `functional-components_VanoKi` is not allowed by the `github-pages` environment protection rules. The separate CI workflow also stopped at coverage thresholds (52.53% statements, 43.18% branches, 53.1% lines).
+- **Options considered:** Allow the selected feature branch in the Pages environment, or change which branch deploys; keep CI coverage as a separate follow-up.
+- **Decision & justification:** Keep publishing from the selected current branch; allow that branch in the deployment environment.
+- **Concepts explained:** Workflow branch filters and environment deployment-branch rules are separate gates; a successful build does not bypass environment protection.
+- **TODO:** Add `functional-components_VanoKi` to `github-pages` allowed deployment branches, rerun the Pages workflow, then address CI coverage failures.
+
+## 2026-12-15 — Verify GitHub Pages deployment
+
+- **Did:** Allowed the working branch in the `github-pages` environment and reran the Pages workflow; the deploy job passed.
+- **Options considered:** Resolve the environment branch restriction while keeping the selected current-branch deployment trigger.
+- **Decision & justification:** Keep publishing from `functional-components_VanoKi`; add this branch to the environment allowlist.
+- **Concepts explained:** Environment branch rules are a separate deployment gate from workflow push filters.
+- **TODO:** Finish test coverage and remaining decomposition before treating the PR as ready; include the live Pages URL in the PR description.
+
+## 2026-12-15 — Test WeatherCard Fahrenheit display
+
+- **Did:** Added and passed a WeatherCard test verifying that Celsius data is converted and shown with `°F` for imperial locations.
+- **Options considered:** Continue WeatherCard tests with loading/error status or card actions; considered the remaining visible behavior branches.
+- **Decision & justification:** Fahrenheit display is now covered as the second temperature-unit case.
+- **Concepts explained:** Saved weather is stored as Celsius; the card converts the value for imperial display.
+- **TODO:** Choose the next WeatherCard behavior to test, then test `useLocalStorage`.
