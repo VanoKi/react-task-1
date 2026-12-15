@@ -1023,3 +1023,43 @@
 - **Decision & justification:** Fahrenheit display is now covered as the second temperature-unit case.
 - **Concepts explained:** Saved weather is stored as Celsius; the card converts the value for imperial display.
 - **TODO:** Choose the next WeatherCard behavior to test, then test `useLocalStorage`.
+
+## 2026-12-15 — Test WeatherCard status display
+
+- **Did:** Chose visible loading/error status display as the next WeatherCard test area.
+- **Options considered:** Test status text or button callbacks for preview/saved cards; considered the card's user-visible states and actions.
+- **Decision & justification:** Choose display behavior next; the student asked to test the display.
+- **Concepts explained:** Card status is driven by the `SavedLocation.status` prop.
+- **TODO:** Add a test that `status: 'loading'` displays `Loading...`, then cover the error status.
+
+## 2026-12-15 — Test WeatherCard loading display
+
+- **Did:** Added and passed a WeatherCard test verifying that `status: 'loading'` displays `Loading...`.
+- **Options considered:** Continue the selected status-display tests with the card's error message, then cover actions and persistence.
+- **Decision & justification:** Continue checking WeatherCard display behavior, as selected.
+- **Concepts explained:** The visible loading message is driven by the location status prop.
+- **TODO:** Test the WeatherCard error message; then test remaining card actions and `useLocalStorage`, and rerun coverage.
+
+## 2026-12-15 — Test WeatherCard error display
+
+- **Did:** Added a WeatherCard test for the displayed error message; the full suite now passes (18 tests across 5 files).
+- **Options considered:** Treat the display states as covered and continue to card actions, or stop WeatherCard testing here; considered behavior coverage and remaining test thresholds.
+- **Decision & justification:** Display scenarios (metric, imperial, loading, error) are covered; button action behavior remains untested and will be revisited alongside coverage work.
+- **Concepts explained:** Error text is displayed from the location's `status` and `error` props.
+- **TODO:** Test WeatherCard actions as needed for behavior coverage, then test `useLocalStorage` and rerun coverage.
+
+## 2026-12-15 — Test WeatherCard action buttons in order
+
+- **Did:** Chose to test the WeatherCard action buttons in the order presented: preview Add, saved-card remove, then refetch.
+- **Options considered:** Test Add-to-list, remove, or refetch callbacks; considered the order of the card actions shown in the component modes. Reading: `docs/TASK.md` → Feature 4.
+- **Decision & justification:** Follow the displayed order and begin with Add to list.
+- **Concepts explained:** Button tests should assert that the user interaction calls the corresponding callback with the card's location.
+- **TODO:** Add and run the preview Add-to-list test.
+
+## 2026-12-15 — Test WeatherCard action buttons
+
+- **Did:** Added and passed tests for the preview Add button and the saved-card remove and refetch buttons. Full test suite passes (21 tests).
+- **Options considered:** Consider the card's main states and actions covered, then continue with the local-storage hook and coverage work.
+- **Decision & justification:** Follow the selected sequence of card actions: Add, remove, refetch.
+- **Concepts explained:** Each button callback is asserted with the specific location passed by the card.
+- **TODO:** Test the actual WeatherCard test-error button inside an ErrorBoundary if needed to verify the task's demo trigger; test `useLocalStorage`; rerun coverage and address remaining gaps.
