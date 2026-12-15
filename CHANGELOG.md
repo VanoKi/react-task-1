@@ -1191,3 +1191,11 @@
 - **Decision & justification:** Student's reason: “так надо по заданию для повышения процента”.
 - **Concepts explained:** Tests should cover meaningful behavior along with improving the measured coverage.
 - **TODO:** Select the first observable `useWeatherLoader` behavior to test.
+
+## 2026-12-15 — Meet the coverage thresholds
+
+- **Did:** Added seven useWeatherLoader tests for saved-location success, imperial conversion, request failure, preview success/error, no-op behavior, and ignoring a stale preview response. The coverage run passes all 37 tests and reports 81.01% statements, 78.4% branches, 78.84% functions, and 82.06% lines.
+- **Options considered:** Exercise both loader effects and their success, failure, no-op, conversion, and cleanup paths.
+- **Decision & justification:** Completed the selected coverage step to meet the assignment coverage requirement and raise the overall percentage.
+- **Concepts explained:** The required thresholds are met: 80% statements and 50% branches, functions, and lines.
+- **TODO:** None for the coverage threshold; review remaining uncovered code only if pursuing extra coverage.
