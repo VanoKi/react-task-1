@@ -8,6 +8,9 @@ dist-ssr
 # Test / coverage
 coverage
 
+# Local task translation
+/docs/TASK.ru.md
+
 # TypeScript incremental build info
 *.tsbuildinfo
 
