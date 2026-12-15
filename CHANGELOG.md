@@ -1175,3 +1175,19 @@
 - **Decision & justification:** Completed the selected `useCitySearch` target; the reason for choosing this target is still owed.
 - **Concepts explained:** Changing the hook input runs cleanup for the previous effect; the ignore flag prevents the stale response from updating callbacks.
 - **TODO:** Select the next area based on the coverage report; global statement coverage is 68.35%, below 80%.
+
+## 2026-12-15 — Select useWeatherLoader as the next test target
+
+- **Did:** Selected `useWeatherLoader` as the next area for coverage tests.
+- **Options considered:** Test `useWeatherLoader`, direct API functions, or `App`; considered the uncovered code and desired behavior coverage shown in the report. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`); `docs/README.md` → Testing.
+- **Decision & justification:** Chose `useWeatherLoader`; the reason for choosing it is still owed.
+- **Concepts explained:** The coverage report shows the loader's request and cleanup paths are largely uncovered.
+- **TODO:** Record the student's reason, inspect the hook's scenarios, and choose the first behavior to test.
+
+## 2026-12-15 — Justify useWeatherLoader test target
+
+- **Did:** Recorded the reason for selecting `useWeatherLoader`: it needs coverage for the assignment and should raise the overall coverage percentage.
+- **Options considered:** Choose the test target based on uncovered code and assignment coverage requirements.
+- **Decision & justification:** Student's reason: “так надо по заданию для повышения процента”.
+- **Concepts explained:** Tests should cover meaningful behavior along with improving the measured coverage.
+- **TODO:** Select the first observable `useWeatherLoader` behavior to test.
