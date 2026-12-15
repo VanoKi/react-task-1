@@ -1271,3 +1271,27 @@
 - **Decision & justification:** Use `_state` because those two test reducers return the action without needing prior state; type `currentPreview` as nullable because the test rerenders it with `null`.
 - **Concepts explained:** `noUnusedParameters` reports unused parameters; `renderHook` needs a props type broad enough for every value passed to `rerender`.
 - **TODO:** Return to handling non-OK HTTP responses from geocoding.
+
+## 2026-12-15 — Choose explicit geocoding HTTP error handling
+
+- **Did:** Selected checking `response.ok` in `findCity` and returning a `FindCityResult` with `status: 'error'` for a non-OK response.
+- **Options considered:** Return the error result directly after checking `response.ok`, or throw and let the existing `catch` create the result; considered how clearly the HTTP failure path is represented and how it reuses the current catch behavior. Reading: `docs/TASK.md` → Feature 3.
+- **Decision & justification:** Chose the explicit return; justification still owed.
+- **Concepts explained:** `response.ok` distinguishes a successful HTTP response from an HTTP error response; a valid JSON body alone does not mean the request succeeded.
+- **TODO:** Student to give a one-line reason; then add the HTTP status check and test it.
+
+## 2026-12-15 — Justify explicit geocoding HTTP error handling
+
+- **Did:** Recorded the reason for checking `response.ok` directly in `findCity`.
+- **Options considered:** Return an error result explicitly for a non-OK response, or throw and reuse the existing `catch` path.
+- **Decision & justification:** Choose the direct return because “мне так удобнее”.
+- **Concepts explained:** Explicit branching keeps the HTTP error result visible at the point where the response status is available.
+- **TODO:** Add the response status branch in `findCity`, then cover that API behavior with a mocked fetch test.
+
+## 2026-12-15 — Return an error result for non-OK geocoding responses
+
+- **Did:** Added an explicit `response.ok` check in `findCity`; non-OK HTTP responses now return the existing `status: 'error'` result before JSON parsing.
+- **Options considered:** Directly return the error result on a non-OK status or throw and rely on the existing catch; selected the direct-return path.
+- **Decision & justification:** Direct return because “мне так удобнее”.
+- **Concepts explained:** `response.ok` separates HTTP failure from a successful response with no matching city.
+- **TODO:** Add a mocked-fetch test for the non-OK response branch.

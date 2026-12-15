@@ -6,6 +6,9 @@ export async function findCity(city: string): Promise<FindCityResult> {
 
   try {
     const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+    if (!response.ok) {
+      return { status: 'error', error: new Error('Failed to fetch city data') };
+    }
     const data: GeocoderResponse = await response.json();
     const location = data.results[0];
     if (!location) {

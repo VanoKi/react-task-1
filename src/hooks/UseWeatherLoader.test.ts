@@ -188,7 +188,7 @@ it('ignores a preview response after the preview changes', async () => {
       }),
   );
   const setPreview = vi.fn();
-  const initialProps : {currentPreview: SavedLocation | null} = { currentPreview: preview };
+  const initialProps: { currentPreview: SavedLocation | null } = { currentPreview: preview };
   const { rerender } = renderHook(
     ({ currentPreview }) =>
       useWeatherLoader({
