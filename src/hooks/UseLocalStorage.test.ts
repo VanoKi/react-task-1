@@ -7,7 +7,7 @@ it('restores saved state from localStorage', () => {
   const savedValue = ['Minsk'];
   localStorage.setItem(key, JSON.stringify(savedValue));
 
-  const reducer = (state: string[], action: string[]) => action;
+  const reducer = (_state: string[], action: string[]) => action;
 
   const { result } = renderHook(() => useLocalStorage(key, reducer, []));
 
@@ -18,7 +18,7 @@ it('uses the initial state when localStorage is empty', () => {
   const key = 'test-key';
   localStorage.clear();
 
-  const reducer = (state: string[], action: string[]) => action;
+  const reducer = (_state: string[], action: string[]) => action;
 
   const { result } = renderHook(() => useLocalStorage(key, reducer, ['Minsk']));
 

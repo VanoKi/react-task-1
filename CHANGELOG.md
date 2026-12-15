@@ -1263,3 +1263,11 @@
 - **Decision & justification:** Use one shared flow because the user does not need to distinguish request phases; keep the state in `App` because that is simpler and clearer; switch to the preview card label to avoid duplicate indicators.
 - **Concepts explained:** The `ignore` guard must run before completion callbacks so stale requests cannot clear a newer search's loading state.
 - **TODO:** Revisit the remaining final-review items: check geocoding HTTP failures, add an accessible name to the city input, and review Oxlint warnings.
+
+## 2026-12-15 — Fix test type-checking issues
+
+- **Did:** Marked unused reducer parameters as `_state` in the local-storage hook tests and widened the loader test's `currentPreview` initial props to `SavedLocation | null`, allowing the test to rerender with `null`. `pnpm build` passes.
+- **Options considered:** For unused reducer arguments, indicate intentional non-use or make the reducer use the prior state; for rerender props, preserve the non-null inferred type or explicitly allow `null`.
+- **Decision & justification:** Use `_state` because those two test reducers return the action without needing prior state; type `currentPreview` as nullable because the test rerenders it with `null`.
+- **Concepts explained:** `noUnusedParameters` reports unused parameters; `renderHook` needs a props type broad enough for every value passed to `rerender`.
+- **TODO:** Return to handling non-OK HTTP responses from geocoding.

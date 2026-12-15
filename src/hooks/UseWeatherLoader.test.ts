@@ -171,7 +171,6 @@ it('marks a preview as errored when its weather request fails', async () => {
   expect(setLoading).toHaveBeenCalledWith(false);
 });
 
-
 it('ignores a preview response after the preview changes', async () => {
   const preview = { ...location, id: 'preview-1' };
   let resolveRequest!: (weather: {
@@ -189,7 +188,7 @@ it('ignores a preview response after the preview changes', async () => {
       }),
   );
   const setPreview = vi.fn();
-
+  const initialProps : {currentPreview: SavedLocation | null} = { currentPreview: preview };
   const { rerender } = renderHook(
     ({ currentPreview }) =>
       useWeatherLoader({
@@ -199,7 +198,7 @@ it('ignores a preview response after the preview changes', async () => {
         setPreview,
         setLoading,
       }),
-    { initialProps: { currentPreview: preview } },
+    { initialProps },
   );
 
   rerender({ currentPreview: null });
