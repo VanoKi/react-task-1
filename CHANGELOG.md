@@ -1103,3 +1103,75 @@
 - **Decision & justification:** Complete the planned third persistence behavior.
 - **Concepts explained:** `act` applies the dispatched action; the hook's effect observes the new state and serializes it into localStorage.
 - **TODO:** Run `pnpm coverage`, review remaining uncovered code against Feature 8, and add behavior tests for any remaining gaps.
+
+## 2026-12-15 — Review coverage report
+
+- **Did:** Reviewed `pnpm coverage`: all 25 tests passed, but coverage thresholds failed (56.96% statements, 56.81% branches, 67.3% functions, 57.93% lines).
+- **Options considered:** Add behavior tests for `useCitySearch`, `useWeatherLoader`, or direct API functions; considered which uncovered areas most improve meaningful statement and branch coverage. Reading: `docs/hooks.md` → `useEffect`; `docs/README.md` → Testing.
+- **Decision & justification:** Not yet selected; next coverage target needs the student's choice.
+- **Concepts explained:** Task minimums are statements ≥80%, branches/functions/lines ≥50%; this repo's config sets lines to 80%, so the 57.93% line result also fails its configured threshold. Major uncovered areas include both API functions and the request hooks.
+- **TODO:** Choose the next behavior-test target and add tests with mocked API calls; then rerun coverage.
+
+## 2026-12-15 — Align line coverage threshold with the assignment
+
+- **Did:** Chose a 50% line-coverage threshold.
+- **Options considered:** Keep the configured 80% line threshold or use the assignment's 50% minimum; considered the stated rubric versus a stricter local gate. Reading: `docs/TASK.md` → Feature 8.
+- **Decision & justification:** Set lines to 50% to match the assignment requirement.
+- **Concepts explained:** Changing the line threshold does not change the required 80% statement coverage.
+- **TODO:** Update `lines` in `vite.config.ts` to 50, rerun `pnpm coverage`, then choose the next uncovered behavior to test.
+
+## 2026-12-15 — Recheck coverage after line threshold change
+
+- **Did:** Reran coverage after setting the line threshold to 50%. All 25 tests pass; line (57.93%), branch (56.81%), and function (67.3%) thresholds pass. Statement coverage is 56.96%, below 80%.
+- **Options considered:** Add mocked behavior tests for `useCitySearch`, `useWeatherLoader`, or direct API functions; considered the zero/low-coverage areas shown in the report. Reading: `docs/hooks.md` → `useEffect`; `docs/README.md` → Testing.
+- **Decision & justification:** Not yet selected; choose a coverage target before writing the next test.
+- **Concepts explained:** Lowering the line threshold fixed that configured gate, but did not change the required 80% statements threshold.
+- **TODO:** Select a behavior area to test with mocked API calls, then rerun coverage.
+
+## 2026-12-15 — Choose useCitySearch as the next test target
+
+- **Did:** Selected `useCitySearch` as the next area for coverage tests.
+- **Options considered:** Test `useCitySearch`, `useWeatherLoader`, or direct API functions; considered the uncovered code in the coverage report. Reading: `docs/hooks.md` → _Basic Hooks_ (`useEffect`); `docs/README.md` → Testing.
+- **Decision & justification:** Chose `useCitySearch`; justification still owed.
+- **Concepts explained:** The hook has separate paths for an empty value, a failed lookup, no matching city, a successful city result, and an outdated async result ignored after cleanup.
+- **TODO:** Choose the first observable behavior to test and explain why; then write the test.
+
+## 2026-12-15 — Add empty-value useCitySearch test
+
+- **Did:** Added a test for `value: null`; the test command passed. Review found its local `findCity = vi.fn()` is not connected to the hook, so that assertion does not observe the imported API call and should be removed or replaced with a module mock.
+- **Options considered:** Check the empty-value effect path by asserting the callbacks remain untouched; optionally mock `findCity` to observe whether the API function is called. Reading: `docs/README.md` → Testing.
+- **Decision & justification:** Chose one test with the three assertions; justification still owed.
+- **Concepts explained:** A mock created inside the test only tracks calls when the code under test actually uses that mock.
+- **TODO:** Correct the disconnected `findCity` assertion, then choose the next `useCitySearch` behavior to test.
+
+## 2026-12-15 — Correct empty-value useCitySearch test
+
+- **Did:** Removed the disconnected local `findCity` mock and its assertion. The test now checks that `setError` and `setPreview` are untouched when `value` is `null`; the focused test run passes (26 total tests).
+- **Options considered:** Keep assertions limited to observable callbacks for the empty-value branch, or mock the imported API when a test needs to observe API calls.
+- **Decision & justification:** Kept callback assertions only; justification still owed.
+- **Concepts explained:** The null-value branch returns before the API lookup, while this test directly asserts the callbacks it owns.
+- **TODO:** Select and justify the next `useCitySearch` behavior to cover.
+
+## 2026-12-15 — Select successful useCitySearch behavior
+
+- **Did:** Selected the successful city-search path as the next hook behavior to test.
+- **Options considered:** Test success, not-found, or API-error behavior; considered which observable hook outcome to cover next.
+- **Decision & justification:** Chose successful search; justification still owed.
+- **Concepts explained:** `findCity` resolves asynchronously with a discriminated `FindCityResult`; on `found`, the hook clears the error and builds a loading `SavedLocation` for `setPreview`.
+- **TODO:** Mock `findCity`, assert the successful preview and cleared error, then run the focused test.
+
+## 2026-12-15 — Test successful useCitySearch result
+
+- **Did:** Added an async hook test with mocked `findCity`; it verifies that a found Minsk result is passed to `setPreview` with metric units and loading status, and that `setError(null)` is called. The focused run passes (27 total tests).
+- **Options considered:** Cover the successful result shape and observable callback behavior using `waitFor` and an API mock.
+- **Decision & justification:** Chose the successful-search scenario; justification still owed.
+- **Concepts explained:** `waitFor` waits for async effects; `objectContaining` checks relevant fields while allowing a generated ID.
+- **TODO:** Select the next hook branch: not-found, API error, or ignored stale result.
+
+## 2026-12-15 — Cover useCitySearch branches
+
+- **Did:** Added tests for null input, a successful search, not-found, geocoding error, and ignoring a pending request after the search value changes. The coverage run passes all 30 tests; `useCitySearch.ts` is at 100% statements, branches, functions, and lines.
+- **Options considered:** Exercise each observable result path and the effect cleanup path through a mocked geocoding function.
+- **Decision & justification:** Completed the selected `useCitySearch` target; the reason for choosing this target is still owed.
+- **Concepts explained:** Changing the hook input runs cleanup for the previous effect; the ignore flag prevents the stale response from updating callbacks.
+- **TODO:** Select the next area based on the coverage report; global statement coverage is 68.35%, below 80%.
