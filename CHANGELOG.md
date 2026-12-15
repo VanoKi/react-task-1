@@ -1063,3 +1063,43 @@
 - **Decision & justification:** Follow the selected sequence of card actions: Add, remove, refetch.
 - **Concepts explained:** Each button callback is asserted with the specific location passed by the card.
 - **TODO:** Test the actual WeatherCard test-error button inside an ErrorBoundary if needed to verify the task's demo trigger; test `useLocalStorage`; rerun coverage and address remaining gaps.
+
+## 2026-12-15 — Test ErrorBoundary with the card trigger
+
+- **Did:** Added and passed an integration test that clicks WeatherCard's `Test Error` button inside `ErrorBoundary` and verifies the fallback appears.
+- **Options considered:** Exercise the boundary with an isolated throwing child or through the real card trigger; considered whether the assignment's demo button actually reaches the fallback.
+- **Decision & justification:** Add the integration scenario because it verifies the task's actual test-error trigger.
+- **Concepts explained:** The click changes card state; the subsequent render throws, and the surrounding ErrorBoundary catches that render error.
+- **TODO:** Begin `useLocalStorage` tests; choose which persistence behavior to cover first.
+
+## 2026-12-15 — Start useLocalStorage tests
+
+- **Did:** Chose to test restoration of a value already present in localStorage as the first hook test.
+- **Options considered:** Test restoring stored data, using the initial value with empty storage, or persisting state after dispatch; considered the hook's initialization and persistence behaviors. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Start with restoration because it is a basic scenario.
+- **Concepts explained:** `renderHook` runs a hook without needing a component; `result.current[0]` is the state returned by the hook.
+- **TODO:** Write and run the restoration test, then test initial fallback and persistence after dispatch.
+
+## 2026-12-15 — Test useLocalStorage restoration
+
+- **Did:** Added and passed a `renderHook` test confirming that `useLocalStorage` initializes from a value already stored in localStorage.
+- **Options considered:** Continue testing the empty-storage fallback or state persistence after dispatch.
+- **Decision & justification:** Continue to the initial-value fallback case next.
+- **Concepts explained:** `renderHook` exposes the hook's returned tuple through `result.current`.
+- **TODO:** Test that empty localStorage makes the hook use the provided initial state.
+
+## 2026-12-15 — Test useLocalStorage initial fallback
+
+- **Did:** Added and passed a test verifying that empty localStorage uses the hook's provided initial state.
+- **Options considered:** Test persistence of a dispatched update after covering restore and empty-storage initialization.
+- **Decision & justification:** Continue to the third planned persistence behavior.
+- **Concepts explained:** With no stored value, the hook's lazy initializer returns the provided fallback.
+- **TODO:** Test that dispatch updates state and the updated value is written to localStorage.
+
+## 2026-12-15 — Test useLocalStorage persistence after dispatch
+
+- **Did:** Added and passed a test verifying that dispatching a location update changes hook state and writes the serialized result to localStorage.
+- **Options considered:** After testing restore and fallback initialization, validate the write path after a state update.
+- **Decision & justification:** Complete the planned third persistence behavior.
+- **Concepts explained:** `act` applies the dispatched action; the hook's effect observes the new state and serializes it into localStorage.
+- **TODO:** Run `pnpm coverage`, review remaining uncovered code against Feature 8, and add behavior tests for any remaining gaps.
