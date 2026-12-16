@@ -1,8 +1,6 @@
-// @flow
 import { Link, Outlet } from 'react-router';
 
-type Props = {};
-export const AppLayout = (_props: Props) => {
+export const AppLayout = () => {
   return (
     <>
       <header>
