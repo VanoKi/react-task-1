@@ -1,19 +1,16 @@
-import { Link, Outlet } from 'react-router';
+import { Route, Routes } from 'react-router';
+import { AppLayout } from './AppLayout.tsx';
+
+function CatalogPage() {
+  return <h2>Каталог товаров</h2>;
+}
 
 export function App() {
   return (
-    <>
-      <header>
-        <h1>Product Catalog</h1>
-        <nav>
-          <Link to="/">Catalog</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </header>
-
-      <main>
-        <Outlet />
-      </main>
-    </>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<CatalogPage />} />
+      </Route>
+    </Routes>
   );
 }
