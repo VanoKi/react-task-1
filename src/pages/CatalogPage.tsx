@@ -2,6 +2,7 @@ import { Outlet } from 'react-router';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products.ts';
 import type { Product } from '../types/products.ts';
+import { ProductCard } from '../components/ProductCard.tsx';
 
 export function CatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -34,10 +35,7 @@ export function CatalogPage() {
         <ul>
           {products.map((product) => (
             <li key={product.id}>
-              <h3>{product.title}</h3>
-              <p>{product.description}</p>
-              <p>${product.price}</p>
-              <img src={product.thumbnail} alt={product.title} />
+              <ProductCard product={product} />
             </li>
           ))}
         </ul>
