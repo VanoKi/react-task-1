@@ -50,6 +50,16 @@ export function CatalogPage() {
     }
     loadProducts();
   }, [page, query]);
+
+  useEffect(() => {
+    if (searchParams.has('page')) {
+      return;
+    }
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', '1');
+    setSearchParams(nextParams, { replace: true });
+  }, [searchParams, setSearchParams]);
+
   return (
     <div className="catalog-layout">
       <section>
