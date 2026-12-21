@@ -90,4 +90,36 @@ describe('App', () => {
     expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
     expect(fetchProducts).toHaveBeenLastCalledWith(10, 10, '');
   });
+
+  it('shows the 404 page for an unknown URL', () => {
+    render(
+      <MemoryRouter initialEntries={['/missing-page']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'Page Not Found' })).toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: 'Go to Catalog' })).toHaveAttribute('href', '/');
+  });
+
+  it('shows author information and course link on the About page', () => {
+    render(
+      <MemoryRouter initialEntries={['/about']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { name: 'About this project' })).toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: 'GitHub profile' })).toHaveAttribute(
+      'href',
+      'https://github.com/VanoKi',
+    );
+
+    expect(screen.getByRole('link', { name: 'RS School React course' })).toHaveAttribute(
+      'href',
+      'https://rs.school/courses/reactjs',
+    );
+  });
 });
