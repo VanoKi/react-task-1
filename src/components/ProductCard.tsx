@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { Product } from '../types/products.ts';
 
 type ProductCardProps = {
@@ -6,9 +6,11 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ product }: ProductCardProps) {
+  const [searchParams] = useSearchParams();
+
   return (
     <article className="product-card">
-      <Link to={`/products/${product.id}`}>
+      <Link to={`/products/${product.id}?${searchParams.toString()}`}>
         <img src={product.thumbnail} alt={product.title} />
         <h3>{product.title}</h3>
       </Link>
