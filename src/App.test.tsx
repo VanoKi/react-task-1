@@ -11,7 +11,7 @@ vi.mock('./api/products.ts', () => ({
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
 // Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
 describe('App', () => {
-  it('renders catalog heading', () => {
+  it('renders product returned by API', async () => {
     vi.mocked(fetchProducts).mockResolvedValue({
       products: [
         {
@@ -32,6 +32,6 @@ describe('App', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: /каталог товаров/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Test phone' })).toBeInTheDocument();
   });
 });
