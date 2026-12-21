@@ -15,6 +15,7 @@ export function CatalogPage() {
   const query = searchParams.get('search') ?? '';
   const limit = 10;
   const skip = (page - 1) * limit;
+
   function changePage(nextPage: number) {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set('page', String(nextPage));
@@ -87,7 +88,7 @@ export function CatalogPage() {
         </nav>
       )}
 
-      <Outlet />
+      <Outlet context={{ products, isLoading }} />
     </>
   );
 }
