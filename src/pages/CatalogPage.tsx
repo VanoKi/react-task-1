@@ -51,7 +51,7 @@ export function CatalogPage() {
   }, [page, query]);
   return (
     <>
-      <SearchBar onSearch={handleSearch} initialValue={query} />
+      <SearchBar onSearch={handleSearch} initialValue={query} key={query} />
       <h2>Каталог товаров</h2>
       {isLoading && <p>Loading products...</p>}
 
