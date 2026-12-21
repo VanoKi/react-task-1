@@ -1,7 +1,10 @@
-import { useOutletContext, useParams } from 'react-router';
+import { useOutletContext, useParams, useSearchParams, Link } from 'react-router';
 import type { Product } from '../types/products.ts';
 
 export function ProductDetailsPage() {
+  const [searchParams] = useSearchParams();
+  const queryString = searchParams.toString();
+  const catalogUrl = queryString ? `/?${queryString}` : '/';
   const { products, isLoading } = useOutletContext<{
     products: Product[];
     isLoading: boolean;
@@ -21,6 +24,7 @@ export function ProductDetailsPage() {
           <h2>{product.title}</h2>
           <p>{product.description}</p>
           <p>Price: ${product.price.toFixed(2)}</p>
+          <Link to={catalogUrl}>Close details</Link>
         </article>
       )}
     </>
