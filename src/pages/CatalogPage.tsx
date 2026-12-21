@@ -51,44 +51,46 @@ export function CatalogPage() {
     loadProducts();
   }, [page, query]);
   return (
-    <>
-      <SearchBar onSearch={handleSearch} initialValue={query} key={query} />
-      <h2>Каталог товаров</h2>
-      {isLoading && <p>Loading products...</p>}
+    <div className="catalog-layout">
+      <section>
+        <SearchBar onSearch={handleSearch} initialValue={query} key={query} />
+        <h2>Каталог товаров</h2>
+        {isLoading && <p>Loading products...</p>}
 
-      {!isLoading && error && <p role="alert">{error}</p>}
+        {!isLoading && error && <p role="alert">{error}</p>}
 
-      {!isLoading && !error && (
-        <ul>
-          {products.map((product) => (
-            <li key={product.id}>
-              <ProductCard product={product} />
-            </li>
-          ))}
-        </ul>
-      )}
+        {!isLoading && !error && (
+          <ul>
+            {products.map((product) => (
+              <li key={product.id}>
+                <ProductCard product={product} />
+              </li>
+            ))}
+          </ul>
+        )}
 
-      {!isLoading && !error && (
-        <nav aria-label="Pagination">
-          <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>
-            Previous
-          </button>
+        {!isLoading && !error && (
+          <nav aria-label="Pagination">
+            <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>
+              Previous
+            </button>
 
-          <span>
-            Page {page} of {Math.ceil(total / limit)}
-          </span>
+            <span>
+              Page {page} of {Math.ceil(total / limit)}
+            </span>
 
-          <button
-            type="button"
-            disabled={skip + limit >= total}
-            onClick={() => changePage(page + 1)}
-          >
-            Next
-          </button>
-        </nav>
-      )}
+            <button
+              type="button"
+              disabled={skip + limit >= total}
+              onClick={() => changePage(page + 1)}
+            >
+              Next
+            </button>
+          </nav>
+        )}
+      </section>
 
       <Outlet context={{ products, isLoading }} />
-    </>
+    </div>
   );
 }
