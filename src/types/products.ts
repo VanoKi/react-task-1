@@ -11,4 +11,5 @@ export type ProductsResponse = {
   total: number;
   skip: number;
   limit: number;
+  query?: string;
 };
