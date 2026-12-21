@@ -12,6 +12,7 @@ export function CatalogPage() {
   const [error, setError] = useState<string | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get('page') ?? `1`);
+  const query = searchParams.get('search') ?? '';
   const limit = 10;
   const skip = (page - 1) * limit;
   function changePage(nextPage: number) {
@@ -37,7 +38,7 @@ export function CatalogPage() {
       setIsLoading(true);
       setError(null);
       try {
-        const data = await fetchProducts(limit, skip);
+        const data = await fetchProducts(limit, skip, query);
         setProducts(data.products);
         setTotal(data.total);
       } catch {
@@ -47,7 +48,7 @@ export function CatalogPage() {
       }
     }
     loadProducts();
-  }, [page]);
+  }, [page, query]);
   return (
     <>
       <SearchBar onSearch={handleSearch} />
