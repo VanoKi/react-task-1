@@ -1,21 +1,45 @@
-import { Outlet } from 'react-router';
+import { Outlet, useSearchParams } from 'react-router';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products.ts';
 import type { Product } from '../types/products.ts';
 import { ProductCard } from '../components/ProductCard.tsx';
+import { SearchBar } from '../components/SearchBar.tsx';
 
 export function CatalogPage() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [total, setTotal] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = Number(searchParams.get('page') ?? `1`);
+  const limit = 10;
+  const skip = (page - 1) * limit;
+  function changePage(nextPage: number) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(nextPage));
+    setSearchParams(nextParams);
+  }
+
+  function handleSearch(query: string) {
+    const nextParams = new URLSearchParams(searchParams);
+
+    if (query) {
+      nextParams.set('search', query);
+    } else {
+      nextParams.delete('search');
+    }
+    nextParams.set('page', '1');
+    setSearchParams(nextParams);
+  }
 
   useEffect(() => {
     async function loadProducts() {
       setIsLoading(true);
       setError(null);
       try {
-        const data = await fetchProducts(10, 0);
+        const data = await fetchProducts(limit, skip);
         setProducts(data.products);
+        setTotal(data.total);
       } catch {
         setError('Failed to fetch products');
       } finally {
@@ -23,9 +47,10 @@ export function CatalogPage() {
       }
     }
     loadProducts();
-  }, []);
+  }, [page]);
   return (
     <>
+      <SearchBar onSearch={handleSearch} />
       <h2>Каталог товаров</h2>
       {isLoading && <p>Loading products...</p>}
 
@@ -39,6 +64,26 @@ export function CatalogPage() {
             </li>
           ))}
         </ul>
+      )}
+
+      {!isLoading && !error && (
+        <nav aria-label="Pagination">
+          <button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>
+            Previous
+          </button>
+
+          <span>
+            Page {page} of {Math.ceil(total / limit)}
+          </span>
+
+          <button
+            type="button"
+            disabled={skip + limit >= total}
+            onClick={() => changePage(page + 1)}
+          >
+            Next
+          </button>
+        </nav>
       )}
 
       <Outlet />
