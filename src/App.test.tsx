@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { App } from './App';
 import { MemoryRouter } from 'react-router';
 import { vi } from 'vitest';
@@ -58,5 +58,36 @@ describe('App', () => {
     );
 
     expect(await screen.findByRole('link', { name: 'Close details' })).toBeInTheDocument();
+  });
+
+  it('loads the next catalog page', async () => {
+    vi.mocked(fetchProducts).mockClear();
+    vi.mocked(fetchProducts).mockResolvedValue({
+      products: [
+        {
+          id: 1,
+          title: 'Test phone',
+          description: 'Phone for test',
+          price: 99,
+          thumbnail: '/test-phone.png',
+        },
+      ],
+      total: 11,
+      skip: 0,
+      limit: 10,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/?page=1']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText('Page 1 of 2')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(fetchProducts).toHaveBeenLastCalledWith(10, 10, '');
   });
 });
