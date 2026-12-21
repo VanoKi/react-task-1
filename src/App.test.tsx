@@ -34,4 +34,29 @@ describe('App', () => {
     );
     expect(await screen.findByRole('heading', { name: 'Test phone' })).toBeInTheDocument();
   });
+
+  it('shows details for the product ID in the route', async () => {
+    const product = {
+      id: 1,
+      title: 'Test phone',
+      description: 'Phone for test',
+      price: 99,
+      thumbnail: '/test-phone.png',
+    };
+
+    vi.mocked(fetchProducts).mockResolvedValue({
+      products: [product],
+      total: 1,
+      skip: 0,
+      limit: 10,
+    });
+
+    render(
+      <MemoryRouter initialEntries={['/products/1?page=1']}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('link', { name: 'Close details' })).toBeInTheDocument();
+  });
 });
