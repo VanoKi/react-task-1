@@ -150,7 +150,7 @@
 - **Options considered:** Использовать локальный Chrome через конфигурацию или продолжить добиваться скачивания Playwright Chromium; сравнивали возможность продолжить сейчас и зависимость локальной установки от сети.
 - **Decision & justification:** Declined — Иван выбрал локальный Chrome, но причину выбора не указал.
 - **Concepts explained:** Playwright поддерживает branded Chrome через `channel: 'chrome'`; переменная окружения позволяет оставить стандартный Chromium по умолчанию для CI.
-- **TODO:** Проверить деплой и SPA fallback; выполнить финальный прогон всех проверок.
+- **TODO:** Настроить GitHub Pages source на GitHub Actions, запустить публикацию и проверить прямые вложенные URL.
 
 ## 2026-12-22 — E2E-сценарии каталога
 
@@ -159,3 +159,11 @@
 - **Decision & justification:** Дополнительное решение не принималось.
 - **Concepts explained:** `page` управляет браузером, locator actions взаимодействуют с интерфейсом, а `expect` ждёт наблюдаемое состояние или URL.
 - **TODO:** Проверить деплой, SPA fallback и финальные требования задания.
+
+## 2026-12-22 — Workflow GitHub Pages
+
+- **Did:** В `.github/workflows/deploy.yml` настроена публикация `dist` на GitHub Pages при push в `routing_VanoKi`; добавлен `404.html` для SPA fallback.
+- **Options considered:** Продолжили с GitHub Pages, который Иван использовал в предыдущем задании; workflow использует текущие GitHub Pages artifact/deploy actions.
+- **Decision & justification:** Продолжаем с GitHub Pages на основе выбора Ивана для предыдущего задания.
+- **Concepts explained:** Vite `base` задаёт путь assets, `BrowserRouter basename` задаёт префикс маршрутов, а GitHub Pages workflow собирает и публикует artifact из `dist`.
+- **TODO:** В настройках репозитория выбрать GitHub Actions как Pages source, затем проверить опубликованный сайт и прямые URL.
