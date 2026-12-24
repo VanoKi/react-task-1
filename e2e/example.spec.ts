@@ -44,8 +44,11 @@ test('opens and closes product details while preserving the catalog URL', async 
 });
 
 test('shows 404 page for an unknown route', async ({ page }) => {
-  await page.goto('/this-route-does-not-exist');
+  await page.goto('react-task-1/this-route-does-not-exist');
 
   await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Go to Catalog' })).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: 'Go to Catalog' })).toHaveAttribute(
+    'href',
+    '/react-task-1/',
+  );
 });
