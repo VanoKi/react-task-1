@@ -35,21 +35,34 @@ export function CatalogPage() {
   }
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadProducts() {
       setIsLoading(true);
       setError(null);
+
       try {
-        const data = await fetchProducts(limit, skip, query);
+        const data = await fetchProducts(limit, skip, query, controller.signal);
+
+        if (controller.signal.aborted) return;
+
         setProducts(data.products);
         setTotal(data.total);
       } catch {
-        setError('Failed to fetch products');
+        if (!controller.signal.aborted) {
+          setError('Failed to fetch products');
+        }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     }
+
     loadProducts();
-  }, [page, query]);
+
+    return () => controller.abort();
+  }, [skip, query]);
 
   useEffect(() => {
     if (searchParams.has('page')) {
