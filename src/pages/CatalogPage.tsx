@@ -1,4 +1,4 @@
-import { Outlet, useSearchParams } from 'react-router';
+import { Outlet, useSearchParams, useNavigate } from 'react-router';
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../api/products.ts';
 import type { Product } from '../types/products.ts';
@@ -15,11 +15,15 @@ export function CatalogPage() {
   const query = searchParams.get('search') ?? '';
   const limit = 10;
   const skip = (page - 1) * limit;
+  const navigate = useNavigate();
 
   function changePage(nextPage: number) {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set('page', String(nextPage));
-    setSearchParams(nextParams);
+    navigate({
+      pathname: '/',
+      search: `?${nextParams.toString()}`,
+    });
   }
 
   function handleSearch(query: string) {

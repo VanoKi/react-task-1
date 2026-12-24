@@ -104,3 +104,16 @@ test('keeps search results when a previous page request resolves late', async ({
   await expect(page.getByText('Phone search result')).toBeVisible();
   await expect(page.getByText('Late page two result')).not.toBeVisible();
 });
+
+test('closes product details when moving to the next page', async ({ page }) => {
+  await page.goto('/?page=1');
+
+  const firstProduct = page.getByRole('listitem').first();
+  await expect(firstProduct).toBeVisible();
+  await firstProduct.getByRole('link').click();
+  await expect(page.getByRole('link', { name: 'Close details' })).toBeVisible();
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await expect(page).toHaveURL(/page=2/u);
+  await expect(page.getByRole('link', { name: 'Close details' })).toHaveCount(0);
+});
