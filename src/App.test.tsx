@@ -88,7 +88,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
 
     expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
-    expect(fetchProducts).toHaveBeenLastCalledWith(10, 10, '');
+    expect(fetchProducts).toHaveBeenLastCalledWith(10, 10, '', expect.any(AbortSignal));
   });
 
   it('shows the 404 page for an unknown URL', () => {
