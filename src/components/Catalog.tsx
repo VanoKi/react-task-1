@@ -1,0 +1,42 @@
+import { useEffect, useState } from 'react';
+import type { Product } from '../types/types';
+import { fetchProducts } from '../api/products';
+
+export const Catalog = () => {
+  const [load, setLoad] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    async function loadProducts() {
+      setLoad(true);
+      setError(null);
+      try {
+        const data = await fetchProducts();
+        setProducts(data);
+      } catch {
+        setError('Failed to fetch products');
+      } finally {
+        setLoad(false);
+      }
+    }
+    loadProducts();
+  }, []);
+
+  return (
+    <section>
+      <h2>Catalog</h2>
+      {load && <p>Loading products...</p>}
+      {!load && error && <p role="alert">{error}</p>}
+      {!load && !error && (
+        <ul>
+          {products.map((product) => (
+            <li key={product.id}>
+              <h4>{product.title}</h4>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+};
