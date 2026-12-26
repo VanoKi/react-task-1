@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Product } from '../types/types';
 import { fetchProducts } from '../api/products';
+import { ProductCard } from './ProductCard';
 
 export const Catalog = () => {
   const [load, setLoad] = useState<boolean>(true);
@@ -32,7 +33,7 @@ export const Catalog = () => {
         <ul>
           {products.map((product) => (
             <li key={product.id}>
-              <h4>{product.title}</h4>
+              <ProductCard product={product} />
             </li>
           ))}
         </ul>
