@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, nanoid } from '@reduxjs/toolkit';
 import type { CartItem, Product } from '../types/types';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
@@ -8,8 +8,17 @@ export const cartSlice = createSlice({
   name: 'cart',
   initialState,
   reducers: {
-    addProduct: (state, action: PayloadAction<Product>) => {
-      state.unshift({ ...action.payload, quantity: 1 });
+    addProduct: {
+      reducer: (state, action: PayloadAction<CartItem>) => {
+        state.unshift(action.payload);
+      },
+      prepare: (product: Product) => ({
+        payload: {
+          ...product,
+          cartItemId: nanoid(),
+          quantity: 1,
+        },
+      }),
     },
   },
 });

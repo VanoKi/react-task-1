@@ -11,5 +11,6 @@ export type Product = {
   };
 };
 export type CartItem = Product & {
+  cartItemId: string;
   quantity: number;
 };
