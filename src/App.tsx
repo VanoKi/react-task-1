@@ -1,3 +1,4 @@
+import { Cart } from './components/Cart';
 import { Catalog } from './components/Catalog';
 
 /**
@@ -17,6 +18,7 @@ export function App() {
         assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
         <code>CHANGELOG.md</code>.
       </p>
+      <Cart />
       <Catalog />
     </main>
   );
