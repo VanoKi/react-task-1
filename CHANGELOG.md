@@ -351,3 +351,51 @@
 - **Decision & justification:** Реализованы ранее выбранные механизмы; обоснование этих выборов отмечено выше.
 - **Concepts explained:** `getItem` возвращает строку, JSON нужно разбирать при чтении; `JSON.stringify` сериализует массив для записи; подписка получает свежий store state.
 - **TODO:** Проверить полный цикл при добавлении/удалении товара и перезагрузке; рассмотреть поведение при повреждённой сохранённой строке.
+
+## 2026-12-28 — Зачем Context нужен для темы
+
+- **Did:** Сформулировали назначение Context для темы.
+- **Options considered:** Передавать тему по props или дать компонентам приложения доступ к значению через Context; критерий — сколько уровней компонентов должны получить тему.
+- **Decision & justification:** Использовать Context, «чтобы прокинуть тему по всем компонентам».
+- **Concepts explained:** Provider предоставляет значение вложенным компонентам без ручной передачи через каждый промежуточный компонент; само состояние обычно хранится в Provider.
+- **TODO:** Выбрать место для ThemeProvider и определить его значение.
+
+## 2026-12-28 — Размещение ThemeProvider
+
+- **Did:** Выбрали обернуть приложение в `ThemeProvider` в `main.tsx`.
+- **Options considered:** Разместить Provider в `main.tsx` вокруг `App` или внутри `App`; критерий — какие части React-дерева должны получать тему.
+- **Decision & justification:** В `main.tsx`, «прям все компоненты» должны получать тему.
+- **Concepts explained:** Компоненты внутри Provider могут читать его Context.
+- **TODO:** Определить значение Context и создать Provider.
+
+## 2026-12-28 — Значение Theme Context
+
+- **Did:** Для значения Context выбрали текущее поле `theme` и функцию `setTheme`.
+- **Options considered:** Передать функцию-переключатель или setter, которому задают целевую тему; критерий — как компонент управления меняет значение.
+- **Decision & justification:** Выбран `setTheme`; отдельное обоснование пока не сформулировано.
+- **Concepts explained:** Context value может содержать текущее состояние и функцию для его изменения.
+- **TODO:** Создать тип `Theme` для значений `light`/`dark`, затем тип значения Context и Provider.
+
+## 2026-12-28 — Папка для Context
+
+- **Did:** Выбрали отдельную папку `src/context` для файлов контекста.
+- **Options considered:** Файл `ThemeContext.tsx` в корне `src` или в отдельной папке `context`; критерий — организация общих контекстов приложения.
+- **Decision & justification:** Declined by student — выбрана отдельная папка, но причина выбора не дана; обоснование остаётся должным.
+- **Concepts explained:** Папка `context` отделяет Context-файлы от компонентов, Redux store и API-кода.
+- **TODO:** Создать `src/context/ThemeContext.tsx`, затем добавить тип темы.
+
+## 2026-12-28 — Значение по умолчанию Theme Context
+
+- **Did:** Для значения по умолчанию Context выбрали `null`.
+- **Options considered:** `null` для заметного отсутствия Provider или fallback-объект со светлой темой; критерии — обнаружение ошибки Provider и поведение без него. См. `docs/context-api.md` → `createContext`.
+- **Decision & justification:** Unresolved (not student's call) — студент выбрал `null`, но обоснование выбора не было запрошено.
+- **Concepts explained:** При `null` тип Context должен допускать `ThemeContextValue | null`.
+- **TODO:** Подключить `ThemeProvider` в `main.tsx`, затем добавить управление темой в интерфейсе.
+
+## 2026-12-28 — Реализация ThemeProvider
+
+- **Did:** В `ThemeProvider` добавили состояние темы с начальным значением `light` и передачу `theme`/`setTheme` через Context.
+- **Options considered:** Provider может держать состояние и отдавать его потребителям; выбрана форма Context value, записанная выше.
+- **Decision & justification:** Начальное значение сейчас `light`; почему начинать со светлой темы отдельно не обсуждали.
+- **Concepts explained:** `useState` хранит текущее значение, а `ThemeContext.Provider` делает значение доступным вложенным компонентам.
+- **TODO:** Подключить `ThemeProvider` в `main.tsx` и сделать компонент управления темой.
