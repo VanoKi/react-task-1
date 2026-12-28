@@ -30,7 +30,7 @@ export const Catalog = () => {
       {load && <p>Loading products...</p>}
       {!load && error && <p role="alert">{error}</p>}
       {!load && !error && (
-        <ul>
+        <ul className="catalog-list">
           {products.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} />
