@@ -1,3 +1,8 @@
+import { useContext } from 'react';
+import { Cart } from './components/Cart';
+import { Catalog } from './components/Catalog';
+import { ThemeContext } from './context/ThemeContext';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +12,33 @@
  * record each decision in CHANGELOG.md.
  */
 export function App() {
+  const themeContext = useContext(ThemeContext);
+  if (themeContext === null) {
+    throw new Error('ThemeProvider is missing');
+  }
+
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Mini-shop</h1>
+
+      <label className="theme-switch">
+        <span>Theme</span>
+        <input
+          type="checkbox"
+          role="switch"
+          checked={themeContext.theme === 'dark'}
+          aria-checked={themeContext.theme === 'dark'}
+          onChange={(event) =>
+            themeContext.setTheme(event.currentTarget.checked ? 'dark' : 'light')
+          }
+        />
+        <span className="theme-switch-track" aria-hidden="true" />
+      </label>
+
+      <div className="catalog-layout">
+        <Catalog />
+        <Cart />
+      </div>
     </main>
   );
 }
