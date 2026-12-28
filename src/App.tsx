@@ -12,14 +12,11 @@ import { Catalog } from './components/Catalog';
 export function App() {
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-      <Cart />
-      <Catalog />
+      <h1>Mini-shop</h1>
+      <div className="catalog-layout">
+        <Catalog />
+        <Cart />
+      </div>
     </main>
   );
 }

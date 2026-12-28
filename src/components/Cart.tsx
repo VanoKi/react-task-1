@@ -10,7 +10,7 @@ export const Cart = () => {
 
   return (
     <section>
-      <h2>Корзина</h2>
+      <h2>The Cart</h2>
       <ul>
         {cart.map((item) => (
           <li key={item.id}>
