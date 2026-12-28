@@ -1,5 +1,13 @@
 # Decision log — Mini-shop (Task 3)
 
+## 2026-12-29 — Площадка деплоя
+
+- **Did:** Выбрали GitHub Pages, задали Vite `base` как `/react-task-1/`, перенесли deploy workflow, заменили ветку на `state-management_VanoKi`, добавили `configure-pages`; локальная production-сборка прошла, пользователь настроил Pages source на GitHub Actions.
+- **Options considered:** GitHub Pages, Netlify или Vercel; критерии — переиспользование существующего workflow, место хранения репозитория и способ публикации статического Vite-приложения.
+- **Decision & justification:** Выбран GitHub Pages; обоснование пока не указано.
+- **Concepts explained:** Для project site Vite должен учитывать имя репозитория в `base`.
+- **TODO:** Отправить ветку на GitHub, дождаться успешного deploy workflow и открыть опубликованный сайт.
+
 ## 2026-12-29 — Браузер для локальных E2E
 
 - **Did:** Выбрали запуск Playwright на установленном Google Chrome после неудачной загрузки браузера Playwright.
