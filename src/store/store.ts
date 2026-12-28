@@ -7,5 +7,10 @@ export const store = configureStore({
   },
 });
 
+store.subscribe(() => {
+  const cart = store.getState().cart;
+  localStorage.setItem('cart', JSON.stringify(cart));
+});
+
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;

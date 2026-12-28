@@ -2,11 +2,16 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { CartItem, Product } from '../types/types';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
-const initialState: CartItem[] = [];
+const savedCart = localStorage.getItem('cart');
+// const initialState: CartItem[] = [];
+const localCart = () => {
+  if (!savedCart) return [];
+  return JSON.parse(savedCart) as CartItem[];
+};
 
 export const cartSlice = createSlice({
   name: 'cart',
-  initialState,
+  initialState: localCart(),
   reducers: {
     addProduct: (state, action: PayloadAction<Product>) => {
       const existingItem = state.find((item) => item.id === action.payload.id);
