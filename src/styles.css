@@ -133,17 +133,68 @@ nav a:hover {
 .cart-panel {
   position: sticky;
   top: 16px;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-row {
   padding: 16px;
   border: 1px solid #0969da;
   border-radius: 12px;
   background: #eaf2ff;
 }
 
-.cart-list {
-}
-
-.cart-row {
-}
-
 .cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.cart-quantity-button {
+  min-width: 32px;
+  padding: 6px 10px;
+  border: 1px solid #0969da;
+  border-radius: 6px;
+  background: white;
+  color: #0969da;
+  cursor: pointer;
+}
+
+.cart-remove-button {
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+}
+
+.cart-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cart-item-info p {
+  margin: 0;
+}
+.product-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-card-heading h5,
+.product-card-heading h4 {
+  margin: 0;
+}
+
+.product-card button {
+  margin-top: auto;
 }

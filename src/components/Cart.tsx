@@ -15,16 +15,31 @@ export const Cart = () => {
         {cart.map((item) => (
           <li key={item.id} className="cart-row">
             <div className="cart-item-info">
-              {item.title} — quantity: {item.quantity} - price: {item.price}
+              <p>
+                {item.title} — quantity: {item.quantity}
+              </p>
+              <p>price: {item.price}</p>
             </div>
             <div className="cart-controls">
-              <button type="button" onClick={() => dispatch(addProduct(item))}>
+              <button
+                type="button"
+                onClick={() => dispatch(addProduct(item))}
+                className="cart-quantity-button"
+              >
                 +
               </button>
-              <button type="button" onClick={() => dispatch(decreaseQuantity(item.id))}>
+              <button
+                type="button"
+                onClick={() => dispatch(decreaseQuantity(item.id))}
+                className="cart-quantity-button"
+              >
                 -
               </button>
-              <button type="button" onClick={() => dispatch(removeProduct(item.id))}>
+              <button
+                type="button"
+                onClick={() => dispatch(removeProduct(item.id))}
+                className="cart-remove-button"
+              >
                 remove
               </button>
             </div>

@@ -12,7 +12,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <article className="product-card">
       <img src={product.image} alt={product.title} />
-      <h4>{product.title}</h4>
+      <div className="product-card-heading">
+        <h5>Category: {product.category}</h5>
+        <h4>{product.title}</h4>
+      </div>
       <p>${product.price}</p>
       <button type="button" onClick={() => dispatch(addProduct(product))}>
         Add to cart
