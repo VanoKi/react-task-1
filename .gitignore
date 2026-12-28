@@ -12,6 +12,7 @@ coverage
 /docs/TASK.ru.md
 /docs/TASK-3.ru.md
 /docs/state-management.ru.md
+/docs/context-api.ru.md
 
 # TypeScript incremental build info
 *.tsbuildinfo
