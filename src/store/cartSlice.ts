@@ -19,10 +19,10 @@ export const cartSlice = createSlice({
     removeProduct: (state, action: PayloadAction<number>) =>
       state.filter((elem) => elem.id !== action.payload),
     decreaseQuantity: (state, action: PayloadAction<number>) => {
-      const item = state.find((item) => item.id === action.payload);
+      const item = state.find((elem) => elem.id === action.payload);
       if (!item) return;
       if (item.quantity === 1) {
-        return state.filter((item) => item.id !== action.payload);
+        return state.filter((elem) => elem.id !== action.payload);
       }
       item.quantity -= 1;
     },

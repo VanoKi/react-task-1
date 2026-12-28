@@ -1,15 +1,25 @@
 import { useSelector } from 'react-redux';
 import type { RootState } from '../store/store';
+import type { AppDispatch } from '../store/store';
+import { useDispatch } from 'react-redux';
+import { decreaseQuantity } from '../store/cartSlice';
 
 export const Cart = () => {
   const cart = useSelector((state: RootState) => state.cart);
+  const dispatch = useDispatch<AppDispatch>();
+
   return (
     <section>
       <h2>Корзина</h2>
       <ul>
         {cart.map((item) => (
           <li key={item.id}>
-            {item.title} — количество: {item.quantity}
+            <p>
+              {item.title} — количество: {item.quantity}
+            </p>
+            <button type="button" onClick={() => dispatch(decreaseQuantity(item.id))}>
+              -
+            </button>
           </li>
         ))}
       </ul>
