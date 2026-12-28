@@ -390,7 +390,7 @@
 - **Options considered:** `null` для заметного отсутствия Provider или fallback-объект со светлой темой; критерии — обнаружение ошибки Provider и поведение без него. См. `docs/context-api.md` → `createContext`.
 - **Decision & justification:** Unresolved (not student's call) — студент выбрал `null`, но обоснование выбора не было запрошено.
 - **Concepts explained:** При `null` тип Context должен допускать `ThemeContextValue | null`.
-- **TODO:** Подключить `ThemeProvider` в `main.tsx`, затем добавить управление темой в интерфейсе.
+- **TODO:** Добавить управление темой в интерфейсе.
 
 ## 2026-12-28 — Реализация ThemeProvider
 
@@ -398,4 +398,12 @@
 - **Options considered:** Provider может держать состояние и отдавать его потребителям; выбрана форма Context value, записанная выше.
 - **Decision & justification:** Начальное значение сейчас `light`; почему начинать со светлой темы отдельно не обсуждали.
 - **Concepts explained:** `useState` хранит текущее значение, а `ThemeContext.Provider` делает значение доступным вложенным компонентам.
-- **TODO:** Подключить `ThemeProvider` в `main.tsx` и сделать компонент управления темой.
+- **TODO:** Сделать компонент управления темой.
+
+## 2026-12-28 — Подключение ThemeProvider
+
+- **Did:** Обернули `<App />` в `ThemeProvider` внутри Redux `Provider` в `main.tsx`.
+- **Options considered:** Подключить Provider в корне приложения, чтобы его значение было доступно компонентам App.
+- **Decision & justification:** Реализовано ранее выбранное размещение в `main.tsx`, чтобы тема была доступна всем компонентам.
+- **Concepts explained:** Порядок Provider задаёт область дерева, доступную каждому Context.
+- **TODO:** Сделать переключатель темы и применить тему к стилям приложения.
