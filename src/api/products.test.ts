@@ -17,3 +17,13 @@ it('returns products from a successful response', async () => {
 
   vi.unstubAllGlobals();
 });
+
+it('throws when the server response is not ok', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false }));
+
+  try {
+    await expect(fetchProducts()).rejects.toThrow('Failed to load products');
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

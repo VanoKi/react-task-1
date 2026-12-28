@@ -30,3 +30,27 @@ it('renders products after loading', async () => {
 
   expect(await screen.findByText('Backpack')).toBeInTheDocument();
 });
+
+it('shows an error when loading products fails', async () => {
+  vi.mocked(fetchProducts).mockRejectedValue(new Error('Network error'));
+
+  render(
+    <Provider store={store}>
+      <Catalog />
+    </Provider>,
+  );
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Failed to fetch products');
+});
+
+it('shows a loading message while products are loading', () => {
+  vi.mocked(fetchProducts).mockReturnValue(new Promise(() => {}));
+
+  render(
+    <Provider store={store}>
+      <Catalog />
+    </Provider>,
+  );
+
+  expect(screen.getByText('Loading products...')).toBeInTheDocument();
+});

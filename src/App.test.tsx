@@ -27,6 +27,11 @@ it('switches the app theme', () => {
 
   expect(themeSwitch).toBeChecked();
   expect(document.documentElement.dataset.theme).toBe('dark');
+
+  fireEvent.click(themeSwitch);
+
+  expect(themeSwitch).not.toBeChecked();
+  expect(document.documentElement.dataset.theme).toBe('light');
 });
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
 // Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
@@ -41,4 +46,8 @@ describe('App', () => {
     );
     expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
   });
+});
+
+it('throws when rendered without ThemeProvider', () => {
+  expect(() => render(<App />)).toThrow('ThemeProvider is missing');
 });
