@@ -20,7 +20,9 @@ export const cartSlice = createSlice({
         },
       }),
     },
+    removeProduct: (state, action: PayloadAction<string>) =>
+      state.filter((elem) => elem.cartItemId !== action.payload),
   },
 });
 
-export const { addProduct } = cartSlice.actions;
+export const { addProduct, removeProduct } = cartSlice.actions;
