@@ -1,9 +1,33 @@
-import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { configureStore } from '@reduxjs/toolkit';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
+import { App } from './App';
 import { ThemeProvider } from './context/ThemeContext';
+import { cartSlice } from './store/cartSlice';
 import { store } from './store/store';
 
+it('switches the app theme', () => {
+  const testStore = configureStore({
+    reducer: { cart: cartSlice.reducer },
+  });
+
+  render(
+    <Provider store={testStore}>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </Provider>,
+  );
+
+  const themeSwitch = screen.getByRole('switch');
+
+  expect(themeSwitch).not.toBeChecked();
+
+  fireEvent.click(themeSwitch);
+
+  expect(themeSwitch).toBeChecked();
+  expect(document.documentElement.dataset.theme).toBe('dark');
+});
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
 // Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
