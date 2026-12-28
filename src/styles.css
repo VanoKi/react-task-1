@@ -9,6 +9,10 @@ body {
   font-family: Arial, sans-serif;
 }
 
+html[data-theme='dark'] body {
+  background: #e9edf1;
+}
+
 header,
 main {
   width: min(1100px, calc(100% - 32px));
