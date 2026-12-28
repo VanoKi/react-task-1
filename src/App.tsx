@@ -1,5 +1,7 @@
+import { useContext } from 'react';
 import { Cart } from './components/Cart';
 import { Catalog } from './components/Catalog';
+import { ThemeContext } from './context/ThemeContext';
 
 /**
  * Placeholder starting point.
@@ -10,6 +12,11 @@ import { Catalog } from './components/Catalog';
  * record each decision in CHANGELOG.md.
  */
 export function App() {
+  const themeContext = useContext(ThemeContext);
+  if (themeContext === null) {
+    throw new Error('ThemeProvider is missing');
+  }
+
   return (
     <main>
       <h1>Mini-shop</h1>
