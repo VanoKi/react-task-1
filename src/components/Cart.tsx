@@ -8,7 +8,7 @@ export const Cart = () => {
       <h2>Корзина</h2>
       <ul>
         {cart.map((item) => (
-          <li key={item.cartItemId}>
+          <li key={item.id}>
             {item.title} — количество: {item.quantity}
           </li>
         ))}
