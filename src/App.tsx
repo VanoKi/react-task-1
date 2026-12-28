@@ -20,6 +20,21 @@ export function App() {
   return (
     <main>
       <h1>Mini-shop</h1>
+
+      <label className="theme-switch">
+        <span>Theme</span>
+        <input
+          type="checkbox"
+          role="switch"
+          checked={themeContext.theme === 'dark'}
+          aria-checked={themeContext.theme === 'dark'}
+          onChange={(event) =>
+            themeContext.setTheme(event.currentTarget.checked ? 'dark' : 'light')
+          }
+        />
+        <span className="theme-switch-track" aria-hidden="true" />
+      </label>
+
       <div className="catalog-layout">
         <Catalog />
         <Cart />
